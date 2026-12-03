@@ -25,7 +25,7 @@ This repo also works as a [Claude Code plugin marketplace](https://docs.claude.c
 
 ### Install via Nix flake
 
-The repo is also a Nix flake built with [`nhooey/agent-skill-flake`](https://github.com/nhooey/agent-skill-flake). The top-level flake aggregates every skill under `skills/`.
+The repo is also a Nix flake built with [`nhooey/agent-skills-nix`](https://github.com/nhooey/agent-skills-nix). The top-level flake aggregates every skill under `skills/`.
 
 The default `nix run` is a **read-only preview** — it lists what would be installed and where, without touching your filesystem. To actually install, use the explicit `#install` app.
 
@@ -41,11 +41,11 @@ nix run github:nhooey/xtdb-skills#install -- --scope=project    # into <project>
 nix build github:nhooey/xtdb-skills                             # all skills, symlinkJoined
 ```
 
-Home Manager users can install the aggregate declaratively with `agent-skill-flake`'s `homeManagerModules.default`; see its README.
+Home Manager users can install the aggregate declaratively with `agent-skills-nix`'s `homeManagerModules.default`; see its README.
 
 ## Development
 
-`nix develop` (or direnv) enters the `xtdb-skills` devShell. On startup it reconciles the skill set pinned in the `skills-devshell/` sub-flake, skillspkgs' `skill-collections` combination with no additions, into `.claude/skills/` at project scope, so those skills never become inputs of the root flake.
+`nix develop` (or direnv) enters the `xtdb-skills` devShell. On startup it reconciles the skill set pinned in the `skills-devshell/` sub-flake, agent-skills-nixpkgs' `skill-collections` combination with no additions, into `.claude/skills/` at project scope, so those skills never become inputs of the root flake.
 
 `nix fmt` formats with treefmt (nixfmt, shfmt, yamlfmt).
 
@@ -69,7 +69,7 @@ Home Manager users can install the aggregate declaratively with `agent-skill-fla
 | `fmt` | `nix fmt` |
 | `update-flake` | Update every flake input and rewrite `flake.lock` |
 | `skill-citations` | Lock, verify or drift-check a skill's citations (see [Citing XTDB sources](#citing-xtdb-sources)) |
-| `update-skills-devshell` | Bump the `skills-devshell/` sub-flake's lock, which pins skillspkgs' `skill-collections` combination |
+| `update-skills-devshell` | Bump the `skills-devshell/` sub-flake's lock, which pins agent-skills-nixpkgs' `skill-collections` combination |
 | `reap-skills` | Remove every skill this dev shell installed into `.claude/skills/` |
 
 ## Skills in this repo
