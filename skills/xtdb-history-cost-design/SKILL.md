@@ -5,51 +5,32 @@ description: Keep XTDB 2.x history small by splitting a document's fast-changing
 
 # Splitting volatile fields (XTDB 2.x)
 
-Written from `xtdb/xtdb` at tag `v2.2.0`. Each claim's footnote points at
-the docs section it was read from or at an example in the xtdb-skills eval
-that shows it on a live node. For what each
-write keeps, see the `xtdb-erase-and-history` skill.
+Written from `xtdb/xtdb` at tag `v2.2.0`.
+Each claim's footnote points at the docs section it was read from or at an example in the xtdb-skills eval that shows it on a live node.
+For what each write keeps, see the `xtdb-erase-and-history` skill.
 
 ## Versions
 
-Each footnote says since which `xtdb/xtdb` tag, betas and release
-candidates included, its cited span has read the same ("unchanged
-since"), or since which tag the eval saw its example hold ("holds on
-every tag the eval ran since"); "differs in" and "fails on" name later
-tags off that line, such as a patch release of an older minor version.
+Each footnote says since which `xtdb/xtdb` tag, betas and release candidates included, its cited span has read the same ("unchanged since"), or since which tag the eval saw its example hold ("holds on every tag the eval ran since"); "differs in" and "fails on" name later tags off that line, such as a patch release of an older minor version.
 
-Before relying on a claim, find the project's XTDB version: the
-`com.xtdb/xtdb-api` or `com.xtdb/xtdb-core` version in `deps.edn` or the
-build file, or the `ghcr.io/xtdb/xtdb` image tag. If every footnote on a
-claim starts after that version, or names it under "differs in" or
-"fails on", the claim may not hold there: say so, and check that
-version's docs or source, rather than applying it.
+Before relying on a claim, find the project's XTDB version: the `com.xtdb/xtdb-api` or `com.xtdb/xtdb-core` version in `deps.edn` or the build file, or the `ghcr.io/xtdb/xtdb` image tag.
+If every footnote on a claim starts after that version, or names it under "differs in" or "fails on", the claim may not hold there: say so, and check that version's docs or source, rather than applying it.
 
 ## Why a whole document costs history
 
-Every put adds a version carrying the whole document, unchanged fields
-included.[^obs-whole-versions] A large product record whose price changes
-daily gains a version a day, each carrying its description.
+Every put adds a version carrying the whole document, unchanged fields included.[^obs-whole-versions] A large product record whose price changes daily gains a version a day, each carrying its description.
 
 ## The split
 
-Put the fields that change often in their own table under the same
-`:xt/id`, and the stable ones in another. Each table gets a version only
-when its own fields change: an initial price and two changes add three
-versions to the volatile table[^obs-split-volatile] and leave the stable
-one with one.[^obs-split-stable] A price change then adds a version
-carrying only the volatile fields.
+Put the fields that change often in their own table under the same `:xt/id`, and the stable ones in another.
+Each table gets a version only when its own fields change: an initial price and two changes add three versions to the volatile table[^obs-split-volatile] and leave the stable one with one.[^obs-split-stable] A price change then adds a version carrying only the volatile fields.
 
-Group fields by how often they change together, not by meaning: a field
-that changes with the price belongs with the price. Write both halves of a
-new entity in one transaction, whose operations go to the log as one
-atomic message,[^atomic-txs] and skip the put of a half whose fields did not
-change, since an identical put still adds a version.[^obs-identical-put]
+Group fields by how often they change together, not by meaning: a field that changes with the price belongs with the price.
+Write both halves of a new entity in one transaction, whose operations go to the log as one atomic message,[^atomic-txs] and skip the put of a half whose fields did not change, since an identical put still adds a version.[^obs-identical-put]
 
 ## Reading it back as of a time
 
-Join the halves on `:xt/id` in `unify`, with the same temporal filter on
-each `from`:[^unify-clauses][^temporal-filters]
+Join the halves on `:xt/id` in `unify`, with the same temporal filter on each `from`:[^unify-clauses][^temporal-filters]
 
 <!-- xtql-example: split-as-of -->
 ```clojure
@@ -58,17 +39,9 @@ each `from`:[^unify-clauses][^temporal-filters]
          (from :product-prices {:bind [{:xt/id id} price stock] :for-valid-time (at t)})))
 ```
 
-Each `from` picks the version current at `t` in its own table, so the
-result is the entity as it was at `t`, though the halves changed at
-different times.[^obs-split-as-of] Without `:for-valid-time` both read
-the current versions.[^temporal-filters] Use `:for-system-time` instead
-to ask what the database had recorded by a time, system time being when
-each version was current in the database.[^temporal-filters][^system-time]
+Each `from` picks the version current at `t` in its own table, so the result is the entity as it was at `t`, though the halves changed at different times.[^obs-split-as-of] Without `:for-valid-time` both read the current versions.[^temporal-filters] Use `:for-system-time` instead to ask what the database had recorded by a time, system time being when each version was current in the database.[^temporal-filters][^system-time]
 
-`unify` drops an entity missing either half.[^obs-split-missing] Where
-the volatile half can be absent, bring it in with `left-join`, which keeps
-the row with the volatile columns null, so absent from the returned
-map:[^joins][^obs-split-left-join]
+`unify` drops an entity missing either half.[^obs-split-missing] Where the volatile half can be absent, bring it in with `left-join`, which keeps the row with the volatile columns null, so absent from the returned map:[^joins][^obs-split-left-join]
 
 <!-- xtql-example: skip -->
 ```clojure
@@ -78,24 +51,34 @@ map:[^joins][^obs-split-left-join]
 
 ## Related skills
 
-When one of these applies and it's in your skill listing, load it
-without asking. If it isn't in your listing, tell the user which skill is
-missing and ask whether to install it from the same collection this skill
-came from; don't apply it from memory.
+When one of these applies and it's in your skill listing, load it without asking.
+If it isn't in your listing, tell the user which skill is missing and ask whether to install it from the same collection this skill came from; don't apply it from memory.
 
 - `xtdb-erase-and-history`: what each put, patch, delete and erase keeps in history.
 - `xtdb-storage-growth`: why an XTDB 2.x node's storage keeps growing, and which skill answers each cause.
 - `xtdb-storage-gc`: what the garbage collector deletes, and what it never does.
 - `xtdb-write-path`: what a block and a level-0 file are, and what each block writes.
+
 [^atomic-txs]: [txs-in-xtdb.md line 11, v2.2.0](https://github.com/xtdb/xtdb/blob/v2.2.0/docs/src/content/docs/about/txs-in-xtdb.md?plain=1#L11-L11), unchanged since v2.1.0-rc0
+
 [^joins]: [queries.md § Joins - join, left join, v2.2.0](https://github.com/xtdb/xtdb/blob/v2.2.0/docs/src/content/docs/reference/main/xtql/queries.md?plain=1#L192-L213), unchanged since v2.1.0
+
 [^obs-identical-put]: Observed on XTDB v2.2.0, holds on every tag the eval ran since v2.0.0-beta2.
+
 [^obs-split-as-of]: Observed on XTDB v2.2.0, holds on every tag the eval ran since v2.0.0-beta8.
+
 [^obs-split-left-join]: Observed on XTDB v2.2.0, holds on every tag the eval ran since v2.0.0-beta2.
+
 [^obs-split-missing]: Observed on XTDB v2.2.0, holds on every tag the eval ran since v2.0.0-beta2.
+
 [^obs-split-stable]: Observed on XTDB v2.2.0, holds on every tag the eval ran since v2.0.0-beta2.
+
 [^obs-split-volatile]: Observed on XTDB v2.2.0, holds on every tag the eval ran since v2.0.0-beta2.
+
 [^obs-whole-versions]: Observed on XTDB v2.2.0, holds on every tag the eval ran since v2.0.0-beta2.
+
 [^temporal-filters]: [queries.md § Temporal filters, v2.2.0](https://github.com/xtdb/xtdb/blob/v2.2.0/docs/src/content/docs/reference/main/xtql/queries.md?plain=1#L162-L190), unchanged since v2.1.0-rc0
+
 [^unify-clauses]: [queries.md § Unify clauses, v2.2.0](https://github.com/xtdb/xtdb/blob/v2.2.0/docs/src/content/docs/reference/main/xtql/queries.md?plain=1#L62-L78), unchanged since v2.1.0-rc0
+
 [^system-time]: [time-in-xtdb.md § System time, v2.2.0](https://github.com/xtdb/xtdb/blob/v2.2.0/docs/src/content/docs/about/time-in-xtdb.md?plain=1#L35-L81), unchanged since v2.1.0-rc0
