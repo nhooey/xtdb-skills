@@ -1,0 +1,1216 @@
+{
+  "repo" : "xtdb/xtdb",
+  "tag" : "v2.2.0",
+  "commit" : "c6c19623d90c658c15400fb46dc056f3735ed57b",
+  "files" : {
+    "api/src/main/clojure/xtdb/api.clj" : "b16685624979e87259780b9fb3ae9c6af58f040af81115d27ce8987e378acec0",
+    "core/src/main/clojure/xtdb/pgwire.clj" : "b5189f1fa27e644d609b549ce7b323b92dccf3eda43a8c79a05adf7c83d9f853",
+    "core/src/main/kotlin/xtdb/api/storage/Storage.kt" : "827018e0dc48337b8869ef7c2f4cf66c8cc24d36d37b952b1c14bf47e0ae99f2",
+    "core/src/main/kotlin/xtdb/api/ServerConfig.kt" : "221ed9d565a715314d50a334f6ed7d7df38ecdd3c605fef7f3c1b6fda2708797",
+    "docs/src/content/docs/reference/main/stdlib/predicates.md" : "5e42c091c5fbedfff041f10441e59c8e8d7934a4e7f83e17369bf7e73ee87f94",
+    "core/src/main/clojure/xtdb/xtql.clj" : "8b16aba608098aa608ea1025fa216a78d5942be3b45056103afec804cd2e3040",
+    "core/src/main/clojure/xtdb/flight_sql.clj" : "3ef8aede846c770a0192d893d400928433f3ce0aeb8dc9e195305337498464dd",
+    "docs/src/content/docs/drivers/clojure.md" : "a85045e00caaf460373ad41d46052cb00f74e3838af9a7f564eda0157ec6a2d5",
+    "gradle/libs.versions.toml" : "5821ded748c3a3415dfcba2995871de80c962e0b3a5351645089087f4656749d",
+    "api/src/main/clojure/xtdb/tx_ops.clj" : "b3d248ace6d5c89e89746e25bab6eb8c2b8505a6d25d6594a0e30f5c16539f04",
+    "docs/src/content/docs/reference/main/stdlib/other.md" : "2cb1203e20719100fea8b36234c046020f009c2ae56e60c00fa875a3dfdf1c51",
+    "docs/src/content/docs/reference/main/sql/txs.md" : "71a104fc43f42fd9137c05c0d04932c30220cbee8fb77e4afcf4e64fffefa1ef",
+    "core/src/main/java/org/apache/arrow/memory/BufferLedger.java" : "b066f02660d8f1475ff191019f7b08031aab164b942672e1e6908b25a0eb6ca1",
+    "core/src/main/clojure/xtdb/expression.clj" : "ee03eee26f16d63bc7bd27df80d675d3c65ce3b7db35e3d5d93aef872dc814f4",
+    "core/src/main/kotlin/xtdb/api/Xtdb.kt" : "b45623d110421c444bed0e14060094417d68c5f29346a4c4251536a34dcaf440",
+    "core/src/main/clojure/xtdb/buffer_pool.clj" : "39771a40952cdb10badcd78c7efca4e2246b46ee4502827476f32f82d14d71c4",
+    "docs/src/content/docs/about/txs-in-xtdb.md" : "0b6454114048ecba211fb9895bf042877acc6e9999bf1281d0fc5d0a39b70424",
+    "core/build.gradle.kts" : "246af2ebdd9ac6c1b5517ba98b2bdd441e5e39d8dc11ddf89002f527a90d9ebe",
+    "docs/src/content/docs/reference/main/xtql/txs.md" : "68c444c3aff1c1edfa66077a786588a49a814ad4e09ff6374b778bb60cdfe12a",
+    "core/src/main/clojure/xtdb/sql.clj" : "1ace785e9d1b580b3144b33a915333a5977911f01258dc093b2c8f068a7c4e1a",
+    "docs/src/content/docs/reference/main/xtql/queries.md" : "8d5836c622280ce7f041f4997735c1b930cd5b3d4b082de93d56e939b0dab701",
+    "core/src/main/clojure/xtdb/node.clj" : "2b4fff0beb7cf8d1c5cf82c80d7152568e25f2d6fbce4b707b02b598df434f93",
+    "docs/src/content/docs/reference/main/stdlib/string.md" : "e6654e3c1d98a1fa9ebe3d4e5f2200e0f87a45c02a42a89558f0a69e771a4790",
+    "core/src/main/antlr/xtdb/antlr/Sql.g4" : "46ac30b2a5b2cd94b60d4dba7f3e0e89e0bacdc05ab86f7d6367aed2d891840e",
+    "core/src/main/kotlin/xtdb/api/FlightSqlConfig.kt" : "b41eb31053035b299126d33ba9891430c9fe4098f8e7d0e9f98467e23a1576b5",
+    "core/src/main/clojure/xtdb/log.clj" : "9fbc14acf10355792b27b917c42bc05dfad6d465ff1d6674750cc30781d3d344"
+  },
+  "citations" : {
+    "unknown-query-type" : {
+      "path" : "api/src/main/clojure/xtdb/api.clj",
+      "lines" : [ 116, 116 ],
+      "sha256" : "e651c852ec6a5240fe4d8bc5eb8c347f906b1109d593cfd21100c46d9eac5bcb",
+      "since" : "v2.0.0-beta8.3",
+      "differs" : [ ]
+    },
+    "flight-sql-lib" : {
+      "path" : "gradle/libs.versions.toml",
+      "lines" : [ 45, 45 ],
+      "sha256" : "3ebe3c76a4ef84eb2b9f378e244b21ba349b565706e4799bb065f12d2a95aae0",
+      "since" : "v2.2.0-beta1",
+      "differs" : [ "v2.1.1" ]
+    },
+    "flight-port-doc" : {
+      "path" : "core/src/main/kotlin/xtdb/api/FlightSqlConfig.kt",
+      "lines" : [ 30, 30 ],
+      "sha256" : "0fbd81d01d0863983742fcfbf08667b536d2f86b51e242bde1d9fcd2fb47b395",
+      "since" : "v2.2.0-beta1",
+      "differs" : [ "v2.1.1" ]
+    },
+    "server-nil" : {
+      "path" : "core/src/main/clojure/xtdb/pgwire.clj",
+      "lines" : [ 1893, 1909 ],
+      "sha256" : "ef9ecd68e0a0d9b1c7471ee9f93e3a4c3547f8ad97e353919d89cb7b84961d59",
+      "since" : "v2.2.0-rc0",
+      "differs" : [ "v2.1.1" ]
+    },
+    "v1-pull-many" : {
+      "path" : "core/src/xtdb/api.clj",
+      "lines" : [ 220, 220 ],
+      "sha256" : "04a481ba161e9360415bcda48139cf0e8dd01f023c0c63e487e68f508489dfe8",
+      "source" : "xtdb/xtdb@1.24.5"
+    },
+    "src-recursive-cte" : {
+      "path" : "core/src/main/clojure/xtdb/sql.clj",
+      "lines" : [ 265, 265 ],
+      "sha256" : "d55d514f9a503bc8cae79ece262d7737b2d6c15e8625adf1531e044aeacaef77",
+      "since" : "v2.1.0-beta3",
+      "differs" : [ ]
+    },
+    "temporal-filters" : {
+      "path" : "docs/src/content/docs/reference/main/xtql/queries.md",
+      "lines" : [ 162, 190 ],
+      "sha256" : "8f1d04587176ec89b024c053d3548b11e7d98dc17c1ab5f3d924535ecc660b8f",
+      "since" : "v2.1.0-rc0",
+      "differs" : [ ]
+    },
+    "src-unknown-clause" : {
+      "path" : "core/src/main/clojure/xtdb/xtql.clj",
+      "lines" : [ 77, 78 ],
+      "sha256" : "3d9c1c2f6236df725b00d80a547c9fbd700e37e6801c744d6e634a76e9370659",
+      "since" : "v2.2.0-rc0",
+      "differs" : [ "v2.1.1" ]
+    },
+    "xtdb-closeable" : {
+      "path" : "core/src/main/kotlin/xtdb/api/Xtdb.kt",
+      "lines" : [ 80, 80 ],
+      "sha256" : "240a6fa7a670074a06b4dbffcb3494a71b27c55162860b13b9b04b6e2c811b20",
+      "since" : "v2.1.0-rc0",
+      "differs" : [ ]
+    },
+    "v1-evict" : {
+      "path" : "docs/language-reference/modules/ROOT/pages/datalog-transactions.adoc",
+      "lines" : [ 196, 196 ],
+      "sha256" : "a2ba5ca89113cf9a45c093acd0c701aa041d05ef7c6a8e2343a23bfe48549e11",
+      "source" : "xtdb/xtdb@1.24.5"
+    },
+    "binding-specs" : {
+      "path" : "docs/src/content/docs/reference/main/xtql/queries.md",
+      "lines" : [ 545, 588 ],
+      "sha256" : "662c26a50a8fa5a3ba7972382c64560bcd984a9cdb7d822080d04fba8463372b",
+      "since" : "v2.1.0-rc0",
+      "differs" : [ ]
+    },
+    "grammar" : {
+      "path" : "docs/src/content/docs/reference/main/xtql/queries.md",
+      "lines" : [ 7, 36 ],
+      "sha256" : "8ca008fff36718cc4f272ea7d708b5b6198232796894d04e102657754107370d",
+      "since" : "v2.1.0-rc0",
+      "differs" : [ ]
+    },
+    "unnest" : {
+      "path" : "docs/src/content/docs/reference/main/xtql/queries.md",
+      "lines" : [ 363, 402 ],
+      "sha256" : "068a4aa468bce78a8f7a8d40999247c7fa1c538d210f77d8d49d6fa4ede63965",
+      "since" : "v2.1.0-rc0",
+      "differs" : [ ]
+    },
+    "xtql-sql" : {
+      "path" : "api/src/main/clojure/xtdb/api.clj",
+      "lines" : [ 61, 71 ],
+      "sha256" : "dd7a00622e3b55e132b69c2f027e8e824234caa540de5ebb58a0937ee62c01bb",
+      "since" : "v2.0.0-beta8.3",
+      "differs" : [ ]
+    },
+    "plan-q" : {
+      "path" : "api/src/main/clojure/xtdb/api.clj",
+      "lines" : [ 94, 118 ],
+      "sha256" : "0cb498943600bd092a7151600458906aa8b6b04b20cf43affaaa02d17cdc5031",
+      "since" : "v2.2.0-rc1",
+      "differs" : [ "v2.1.1" ]
+    },
+    "uber-default-ignore" : {
+      "path" : "src/main/clojure/clojure/tools/build/tasks/uber.clj",
+      "lines" : [ 258, 258 ],
+      "sha256" : "01618136c4ef60836f940cee3ab69aa3d915e44f2ab7ca7750ea923a3221329b",
+      "source" : "clojure/tools.build@v0.10.10"
+    },
+    "src-character-length" : {
+      "path" : "core/src/main/clojure/xtdb/expression.clj",
+      "lines" : [ 1568, 1570 ],
+      "sha256" : "1fdd0436a7458fd8bbc36811939d7a9c7c56dce2a5098a4687520e80d87d48ee",
+      "since" : "v2.2.0-beta1",
+      "differs" : [ "v2.1.1" ]
+    },
+    "ledger-retain-xtdb" : {
+      "path" : "core/src/main/java/org/apache/arrow/memory/BufferLedger.java",
+      "lines" : [ 179, 179 ],
+      "sha256" : "c2dcaafd8a3fab5b5f1083f7cf8392f9d387a29b96762badd652a88fb22de0ec",
+      "since" : "v2.1.0-rc0",
+      "differs" : [ ]
+    },
+    "v1-open-q" : {
+      "path" : "core/src/xtdb/api.clj",
+      "lines" : [ 416, 433 ],
+      "sha256" : "d340389d53c0ff492cab229c75ebddd0c415bb0c061b4cc2a83f2707a19cd3cd",
+      "source" : "xtdb/xtdb@1.24.5"
+    },
+    "q-opts" : {
+      "path" : "api/src/main/clojure/xtdb/api.clj",
+      "lines" : [ 120, 164 ],
+      "sha256" : "f89bfc28496691ca63cc5ce1d0e2b52a0f9396bbd8efd6d6861fdb551b3f5ac0",
+      "since" : "v2.1.0-rc0",
+      "differs" : [ ]
+    },
+    "v1-db" : {
+      "path" : "core/src/xtdb/api.clj",
+      "lines" : [ 356, 356 ],
+      "sha256" : "e612bd55a669edbc681ab0e478468b37453975b8ef24a008229a47658898d7a0",
+      "source" : "xtdb/xtdb@1.24.5"
+    },
+    "erase-docs" : {
+      "path" : "docs/src/content/docs/reference/main/xtql/txs.md",
+      "lines" : [ 180, 208 ],
+      "sha256" : "bf33fb871b4e994cee5b9e54f07a9c1c3e55e6f11f95c261e02e8b1c234d96bd",
+      "since" : "v2.1.0-rc0",
+      "differs" : [ ]
+    },
+    "sql-op" : {
+      "path" : "api/src/main/clojure/xtdb/tx_ops.clj",
+      "lines" : [ 53, 57 ],
+      "sha256" : "89328d40e8b58312f24272f852ddce5055f3d66d761483cf14c8c8e23bc178f9",
+      "since" : "v2.2.0-rc1",
+      "differs" : [ "v2.1.1" ]
+    },
+    "delete-removed" : {
+      "path" : "api/src/main/clojure/xtdb/tx_ops.clj",
+      "lines" : [ 106, 110 ],
+      "sha256" : "2971d95566e5ece5d4f4d021c27155a6ef74087e9baa4f8d50eab33aee984588",
+      "since" : "v2.2.0-beta1",
+      "differs" : [ "v2.1.1" ]
+    },
+    "v1-tx-fns" : {
+      "path" : "docs/language-reference/modules/ROOT/pages/datalog-transactions.adoc",
+      "lines" : [ 226, 226 ],
+      "sha256" : "17c1eb1831d42effa82ed59a571ee4955b23b494baf856a227c47aa0c1ac6c68",
+      "source" : "xtdb/xtdb@1.24.5"
+    },
+    "arrow-version" : {
+      "path" : "gradle/libs.versions.toml",
+      "lines" : [ 3, 3 ],
+      "sha256" : "e46c164c39a2c9e860252830fb707d202d5afaa2cf29bb6bb490eddf31b1862b",
+      "since" : "v2.2.0-beta1",
+      "differs" : [ "v2.1.1" ]
+    },
+    "config-server-default" : {
+      "path" : "core/src/main/kotlin/xtdb/api/Xtdb.kt",
+      "lines" : [ 1629, 1629 ],
+      "sha256" : "fbf5324ac2b36e88117db9d54f0743dc9ac50895cd8d02085232f0c5d4bb06bd",
+      "since" : "v2.0.0-beta3",
+      "differs" : [ ]
+    },
+    "v1-get-attr" : {
+      "path" : "docs/language-reference/modules/ROOT/pages/datalog-queries.adoc",
+      "lines" : [ 314, 314 ],
+      "sha256" : "0b7127cbe8902a1052ed1b38a5f12c35d0933a29f4cb53a2e357a5f73cba3ea1",
+      "source" : "xtdb/xtdb@1.24.5"
+    },
+    "log-in-memory" : {
+      "path" : "core/src/main/clojure/xtdb/log.clj",
+      "lines" : [ 81, 81 ],
+      "sha256" : "fe5dca39e500354129586278a69d602b1bb5d055b238e3ce646e12a964b6d10b",
+      "since" : "v2.1.0-rc0",
+      "differs" : [ ]
+    },
+    "v1-not" : {
+      "path" : "docs/language-reference/modules/ROOT/pages/datalog-queries.adoc",
+      "lines" : [ 436, 436 ],
+      "sha256" : "98cb32d8e8c80730803818dfea086ef5e973270d7ee265cb8a758a2159bf8e2d",
+      "source" : "xtdb/xtdb@1.24.5"
+    },
+    "config-flight-default" : {
+      "path" : "core/src/main/kotlin/xtdb/api/Xtdb.kt",
+      "lines" : [ 1630, 1630 ],
+      "sha256" : "0329593824ac18744b660aadd1d1d25847d417c6a84e428adbf9ee264b580300",
+      "since" : "v2.2.0-beta1",
+      "differs" : [ "v2.1.1" ]
+    },
+    "core-artifact" : {
+      "path" : "docs/src/content/docs/drivers/clojure.md",
+      "lines" : [ 65, 65 ],
+      "sha256" : "0b8b9b4cc7d2a328e4b0a4ebcf3f629dc0ff7f28493d6a110030d2d471351ce4",
+      "since" : "v2.1.0-rc0",
+      "differs" : [ ]
+    },
+    "jvm-opts-why" : {
+      "path" : "docs/src/content/docs/drivers/clojure.md",
+      "lines" : [ 85, 85 ],
+      "sha256" : "add2008df8e5ab85d56c710930d81c1ad49fc396b6f2c478520534c3b870c5ec",
+      "since" : "v2.1.0-rc0",
+      "differs" : [ ]
+    },
+    "v1-match" : {
+      "path" : "docs/language-reference/modules/ROOT/pages/datalog-transactions.adoc",
+      "lines" : [ 155, 155 ],
+      "sha256" : "9305cc720da1bc97346608b9689bff392a01221fb3175310dbdab81c2395b25d",
+      "source" : "xtdb/xtdb@1.24.5"
+    },
+    "txs-atomic" : {
+      "path" : "docs/src/content/docs/about/txs-in-xtdb.md",
+      "lines" : [ 34, 34 ],
+      "sha256" : "6e68f841154f3428d26c54dc67b69fa83f3b0a31ac6d7019aa9199f77d4bc62d",
+      "since" : "v2.1.0-rc0",
+      "differs" : [ ]
+    },
+    "v1-tx-fn-db" : {
+      "path" : "docs/language-reference/modules/ROOT/pages/datalog-transactions.adoc",
+      "lines" : [ 244, 244 ],
+      "sha256" : "e344edd11429c7fed8416d01eebfad20345e08868bb9fd3821d942677a2af66a",
+      "source" : "xtdb/xtdb@1.24.5"
+    },
+    "clj-compactor" : {
+      "path" : "core/src/main/clojure/xtdb/node.clj",
+      "lines" : [ 61, 63 ],
+      "sha256" : "413bb880c67bea2fc8e26a70bfd3f3a8a85b3c9c13ffa6365528355be6adeaf4",
+      "since" : "v2.0.0-beta6",
+      "differs" : [ ]
+    },
+    "unify-clauses" : {
+      "path" : "docs/src/content/docs/reference/main/xtql/queries.md",
+      "lines" : [ 62, 78 ],
+      "sha256" : "2105f0a8eb1ab52e4f54957950536341a190cd95e93cf58351705c547f07c0a1",
+      "since" : "v2.1.0-rc0",
+      "differs" : [ ]
+    },
+    "tx-ops" : {
+      "path" : "docs/src/content/docs/reference/main/xtql/txs.md",
+      "lines" : [ 10, 208 ],
+      "sha256" : "53ef8129253d3fff219e4b150adf673c353a18b93ef370206f75dff00502382f",
+      "since" : "v2.1.0-rc0",
+      "differs" : [ ]
+    },
+    "v1-history" : {
+      "path" : "core/src/xtdb/api.clj",
+      "lines" : [ 230, 230 ],
+      "sha256" : "f01e33a8a8e07fa518707c754f96dc9c5a050b183c409b228edc772c8cb850b6",
+      "source" : "xtdb/xtdb@1.24.5"
+    },
+    "array-length-dimension" : {
+      "path" : "docs/src/content/docs/reference/main/stdlib/other.md",
+      "lines" : [ 34, 34 ],
+      "sha256" : "51c93524627b7580b638e22003b59b871b60d8a02a70eee4539873f5da48aeec",
+      "since" : "v2.2.0-beta1",
+      "differs" : [ "v2.1.1" ]
+    },
+    "v1-recursive-rules" : {
+      "path" : "docs/language-reference/modules/ROOT/pages/datalog-queries.adoc",
+      "lines" : [ 668, 668 ],
+      "sha256" : "cb0bdb5f2567a2f988891a72d41757f196cafe5d7d306903619b4df5bf8c7ef7",
+      "source" : "xtdb/xtdb@1.24.5"
+    },
+    "storage-version" : {
+      "path" : "core/src/main/kotlin/xtdb/api/storage/Storage.kt",
+      "lines" : [ 40, 40 ],
+      "sha256" : "1bdb21af483574ff849e163c5963a8beced23147b1d4b071160fafe019fa041a",
+      "since" : "v2.0.0-beta7",
+      "differs" : [ ]
+    },
+    "sql-assert" : {
+      "path" : "docs/src/content/docs/reference/main/sql/txs.md",
+      "lines" : [ 99, 132 ],
+      "sha256" : "4855871c09409913a55478c77b4ea72fe9a979fc5b526c785d9721fb3a65caca",
+      "since" : "v2.1.0-rc0",
+      "differs" : [ ]
+    },
+    "v1-tx-fn-speculative" : {
+      "path" : "docs/language-reference/modules/ROOT/pages/datalog-transactions.adoc",
+      "lines" : [ 251, 251 ],
+      "sha256" : "15dabf27d0704a6b0b81cf94b21e73e9595d74ea4c689072aac73ed3c10bacb9",
+      "source" : "xtdb/xtdb@1.24.5"
+    },
+    "single-partition-layout" : {
+      "path" : "core/src/main/kotlin/xtdb/api/storage/Storage.kt",
+      "lines" : [ 67, 67 ],
+      "sha256" : "de4ff0db2479ef316f9fd70a87e2090e41de155e232c8cddc343a4e4c36a8265",
+      "since" : "v2.2.0-rc1",
+      "differs" : [ "v2.1.1" ]
+    },
+    "erase-removed" : {
+      "path" : "api/src/main/clojure/xtdb/tx_ops.clj",
+      "lines" : [ 122, 126 ],
+      "sha256" : "6be8d6ceafd52b27a0f96b6188b65959cefede3c217e2fce9ed445aeca58b702",
+      "since" : "v2.2.0-beta1",
+      "differs" : [ "v2.1.1" ]
+    },
+    "q-snapshot-time" : {
+      "path" : "api/src/main/clojure/xtdb/api.clj",
+      "lines" : [ 156, 156 ],
+      "sha256" : "5c79c4e4e2f69b7b59dae3434f2204122d2621601a3cab25ba64b96a1d402ed6",
+      "since" : "v2.1.0-rc0",
+      "differs" : [ ]
+    },
+    "string-length" : {
+      "path" : "docs/src/content/docs/reference/main/stdlib/string.md",
+      "lines" : [ 10, 10 ],
+      "sha256" : "a1b58ff0f648ab287c3d97a7f61cf06f793bb98f4f37b7e319a01a986076f513",
+      "since" : "v2.1.0-rc0",
+      "differs" : [ ]
+    },
+    "single-partition-keys" : {
+      "path" : "core/src/main/kotlin/xtdb/api/storage/Storage.kt",
+      "lines" : [ 66, 66 ],
+      "sha256" : "9658b8cf4d1eafc333228adb7a6aca5012a3f500ab0076f24959c2299a439c90",
+      "since" : "v2.2.0-rc1",
+      "differs" : [ "v2.1.1" ]
+    },
+    "aggregate" : {
+      "path" : "docs/src/content/docs/reference/main/xtql/queries.md",
+      "lines" : [ 81, 103 ],
+      "sha256" : "3f98d8c38add32c68f9b2575dab419046da654bed39733d8448d83c846bddc0f",
+      "since" : "v2.1.0-rc0",
+      "differs" : [ ]
+    },
+    "flight-core-tcnative" : {
+      "path" : "flight/flight-core/pom.xml",
+      "lines" : [ 72, 72 ],
+      "sha256" : "45bc1479daa80af725f1fce04bd68c1db009d7ebff3117364011fff5dedd4789",
+      "source" : "apache/arrow-java@v19.0.0"
+    },
+    "clj-gc" : {
+      "path" : "core/src/main/clojure/xtdb/node.clj",
+      "lines" : [ 84, 85 ],
+      "sha256" : "d0e441fada6c70486a8d6e20bfab71e22ff4ba2340b16ae935eb0865dee6a94c",
+      "since" : "v2.1.0-beta1",
+      "differs" : [ ]
+    },
+    "storage-root" : {
+      "path" : "core/src/main/kotlin/xtdb/api/storage/Storage.kt",
+      "lines" : [ 45, 45 ],
+      "sha256" : "0be92f117136f1c6cf666503dea53460b4b95d3019bc49551eeaa9323f350188",
+      "since" : "v2.1.0-rc0",
+      "differs" : [ ]
+    },
+    "clj-flight" : {
+      "path" : "core/src/main/clojure/xtdb/node.clj",
+      "lines" : [ 72, 73 ],
+      "sha256" : "e803f918331e4bbb28f2c66be53e72c7092fc297b66f44fe641201e6ea260101",
+      "since" : "v2.2.0-beta1",
+      "differs" : [ "v2.1.1" ]
+    },
+    "query-options" : {
+      "path" : "docs/src/content/docs/reference/main/xtql/queries.md",
+      "lines" : [ 650, 698 ],
+      "sha256" : "4a9b34e9a0dd24e5875080eac9e3cc2afc059a0eb1ea082a5d13f48c51cef856",
+      "since" : "v2.1.0-rc0",
+      "differs" : [ ]
+    },
+    "v1-delete" : {
+      "path" : "docs/language-reference/modules/ROOT/pages/datalog-transactions.adoc",
+      "lines" : [ 146, 146 ],
+      "sha256" : "5b50c5c67fb7d06f73450f16187f8c60a44c3b96a469a60814272b36046970bb",
+      "source" : "xtdb/xtdb@1.24.5"
+    },
+    "unknown-key" : {
+      "path" : "core/src/main/clojure/xtdb/node.clj",
+      "lines" : [ 87, 88 ],
+      "sha256" : "27e913a2105a36c34eb1dd35d43f82566878f3dc6d3ab3eb30e5fafa5267d1a3",
+      "since" : "v2.0.0-beta3",
+      "differs" : [ ]
+    },
+    "tail-operators" : {
+      "path" : "docs/src/content/docs/reference/main/xtql/queries.md",
+      "lines" : [ 47, 59 ],
+      "sha256" : "54a892818d73ee432ec45e1ec477d90320a8870c7f90d9c74a9dcda9bdfdcc48",
+      "since" : "v2.1.0-rc0",
+      "differs" : [ ]
+    },
+    "xtql-in-sql" : {
+      "path" : "core/src/main/antlr/xtdb/antlr/Sql.g4",
+      "lines" : [ 704, 704 ],
+      "sha256" : "3e12554bfea92855ebed479df3c9b423dcba19ca6444802f5718157b62ad82f7",
+      "since" : "v2.0.0-beta8",
+      "differs" : [ ]
+    },
+    "unknown-tx-op" : {
+      "path" : "api/src/main/clojure/xtdb/tx_ops.clj",
+      "lines" : [ 27, 27 ],
+      "sha256" : "3760424a056f33c068c9f6c0f18b7994470f8dff34d8bfd3e2c1b2ffdeef7dde",
+      "since" : "v2.2.0-beta1",
+      "differs" : [ "v2.1.1" ]
+    },
+    "current-time-valid-time" : {
+      "path" : "docs/src/content/docs/reference/main/xtql/queries.md",
+      "lines" : [ 679, 679 ],
+      "sha256" : "d1bddb5dd0a31339368321b0e450f347d5d919e8dd93b42ed7ef6bffd2f791de",
+      "since" : "v2.1.0-rc0",
+      "differs" : [ ]
+    },
+    "config-storage-default" : {
+      "path" : "core/src/main/kotlin/xtdb/api/Xtdb.kt",
+      "lines" : [ 1634, 1634 ],
+      "sha256" : "fff8caa8d8f95f4519f0d1f9b3ce3f2c6ce8d6fe4228d448349e0b6c3ddd67e6",
+      "since" : "v2.1.0-rc0",
+      "differs" : [ ]
+    },
+    "jvm-opts-alias" : {
+      "path" : "docs/src/content/docs/drivers/clojure.md",
+      "lines" : [ 69, 69 ],
+      "sha256" : "4aa540a6f503b2871aa3ad1143630dea7eccc8da4be0945a1525718990299134",
+      "since" : "v2.1.0-rc0",
+      "differs" : [ ]
+    },
+    "log-factory" : {
+      "path" : "core/src/main/clojure/xtdb/log.clj",
+      "lines" : [ 75, 79 ],
+      "sha256" : "c9253660719bb805a8e50310590f4094dbb523f129a5c26ac9148015541dd8f5",
+      "since" : "v2.1.0-rc0",
+      "differs" : [ ]
+    },
+    "src-from-opt-keys" : {
+      "path" : "core/src/main/clojure/xtdb/xtql.clj",
+      "lines" : [ 343, 343 ],
+      "sha256" : "ffee423b61e1e14388dde7231f1b0f96d349bbddecac45de0899fade34fe5a38",
+      "since" : "v2.2.0-rc0",
+      "differs" : [ "v2.1.1" ]
+    },
+    "config-log-default" : {
+      "path" : "core/src/main/kotlin/xtdb/api/Xtdb.kt",
+      "lines" : [ 1633, 1633 ],
+      "sha256" : "aec47b4548beb17b0a3af96c348041b23004e0bf7ba6fa7a02e9c07188c42a6d",
+      "since" : "v2.1.0-rc0",
+      "differs" : [ ]
+    },
+    "clj-server" : {
+      "path" : "core/src/main/clojure/xtdb/node.clj",
+      "lines" : [ 75, 76 ],
+      "sha256" : "6407745bc9d37042eacd3b45adc0636f93417c676f6192063e18c36bfd8388b5",
+      "since" : "v2.0.0-beta2",
+      "differs" : [ ]
+    },
+    "subqueries" : {
+      "path" : "docs/src/content/docs/reference/main/xtql/queries.md",
+      "lines" : [ 487, 543 ],
+      "sha256" : "ca5291c42f480fc867311395269ced1443e2b8ee17cbab6843d80df9193aff67",
+      "since" : "v2.1.0-rc0",
+      "differs" : [ ]
+    },
+    "joins" : {
+      "path" : "docs/src/content/docs/reference/main/xtql/queries.md",
+      "lines" : [ 192, 213 ],
+      "sha256" : "9448b67a7326dd7d51dcc49b27060ddf1b45295337207f7710439429bc916782",
+      "since" : "v2.1.0",
+      "differs" : [ ]
+    },
+    "src-subquery-forms" : {
+      "path" : "core/src/main/clojure/xtdb/xtql.clj",
+      "lines" : [ 141, 141 ],
+      "sha256" : "33a9a59b4f927aee4b094c2a5b16349dd2bcefd93d2c9302bf8bc52a61516734",
+      "since" : "v2.2.0-rc0",
+      "differs" : [ "v2.1.1" ]
+    },
+    "assert-not-exists-removed" : {
+      "path" : "api/src/main/clojure/xtdb/tx_ops.clj",
+      "lines" : [ 139, 143 ],
+      "sha256" : "e6386f4621c5accd003a5bda38326f6571be62a2621959db2a861394927663a7",
+      "since" : "v2.2.0-beta1",
+      "differs" : [ "v2.1.1" ]
+    },
+    "unknown-query-op" : {
+      "path" : "core/src/main/clojure/xtdb/xtql.clj",
+      "lines" : [ 45, 45 ],
+      "sha256" : "6f8b791a704221ac44e30512185fc366a62dc1fb00c4296f6fdd2cdb2c7c4684",
+      "since" : "v2.2.0-rc0",
+      "differs" : [ "v2.1.1" ]
+    },
+    "rel" : {
+      "path" : "docs/src/content/docs/reference/main/xtql/queries.md",
+      "lines" : [ 298, 329 ],
+      "sha256" : "675102c5f73b8a0a86ed60c96f715d9727897a8168071f91eb713edf2aad3436",
+      "since" : "v2.1.0-rc0",
+      "differs" : [ ]
+    },
+    "insert-into-removed" : {
+      "path" : "api/src/main/clojure/xtdb/tx_ops.clj",
+      "lines" : [ 94, 98 ],
+      "sha256" : "8cd6b25ceaf7e64fd147da22deb25c586e5f38b64cb935e3bf691fdde8c33e7b",
+      "since" : "v2.2.0-beta1",
+      "differs" : [ "v2.1.1" ]
+    },
+    "template" : {
+      "path" : "api/src/main/clojure/xtdb/api.clj",
+      "lines" : [ 468, 481 ],
+      "sha256" : "4ed76c4ff41875dcf6b7cc408c3ed76280901dcf616f63ca630aab38586425ea",
+      "since" : "2.0.0-beta1",
+      "differs" : [ ]
+    },
+    "subquery-forms" : {
+      "path" : "core/src/main/clojure/xtdb/xtql.clj",
+      "lines" : [ 141, 141 ],
+      "sha256" : "33a9a59b4f927aee4b094c2a5b16349dd2bcefd93d2c9302bf8bc52a61516734",
+      "since" : "v2.2.0-rc0",
+      "differs" : [ "v2.1.1" ]
+    },
+    "jvm-opts-jdk25" : {
+      "path" : "docs/src/content/docs/drivers/clojure.md",
+      "lines" : [ 89, 89 ],
+      "sha256" : "1600d451c6f2f0f8c49cda4048b5a51ccd55426e19876304206dbf2a4090fc75",
+      "since" : "v2.2.0-beta3",
+      "differs" : [ "v2.1.1" ]
+    },
+    "from" : {
+      "path" : "docs/src/content/docs/reference/main/xtql/queries.md",
+      "lines" : [ 105, 190 ],
+      "sha256" : "7e2c79d7be2df408a034d1702f36ace986df232b18f911241e88d7dc261a8a27",
+      "since" : "v2.2.0-beta1",
+      "differs" : [ "v2.1.1" ]
+    },
+    "v1-pull" : {
+      "path" : "core/src/xtdb/api.clj",
+      "lines" : [ 212, 212 ],
+      "sha256" : "22aebcc5c2e660aea18a8659a8bb285a2e53c78f6737944e73219ca04dc43a4d",
+      "source" : "xtdb/xtdb@1.24.5"
+    },
+    "v1-rules" : {
+      "path" : "docs/language-reference/modules/ROOT/pages/datalog-queries.adoc",
+      "lines" : [ 651, 651 ],
+      "sha256" : "0dfd9f4ec037312985e80aa204c921e593738b49b49d54c96a8554e8edf3506c",
+      "source" : "xtdb/xtdb@1.24.5"
+    },
+    "boolean-fns" : {
+      "path" : "docs/src/content/docs/reference/main/stdlib/predicates.md",
+      "lines" : [ 29, 50 ],
+      "sha256" : "ab72ae36bef43c2d87242af863fce0f0c280d00f1e28c0345dea77b597c03c24",
+      "since" : "v2.2.0-beta1",
+      "differs" : [ "v2.1.1" ]
+    },
+    "atomic-txs" : {
+      "path" : "docs/src/content/docs/about/txs-in-xtdb.md",
+      "lines" : [ 11, 11 ],
+      "sha256" : "86076283879945b5c078ec90eb98772186110d683b8dc565d14fbe2d832d3115",
+      "since" : "v2.1.0-rc0",
+      "differs" : [ ]
+    },
+    "src-union-all" : {
+      "path" : "core/src/main/clojure/xtdb/xtql.clj",
+      "lines" : [ 614, 617 ],
+      "sha256" : "c5938bc63e3a79b1b93571cade474dfb1d0d2e6875bd4d0319d70c46e7c9f2c1",
+      "since" : "v2.2.0-rc0",
+      "differs" : [ "v2.1.1" ]
+    },
+    "src-length-set" : {
+      "path" : "core/src/main/clojure/xtdb/expression.clj",
+      "lines" : [ 2255, 2257 ],
+      "sha256" : "d12c1314f188dfa4eb211d10428a9d597cc24b4bba3f90eaeb80943b1ad56133",
+      "since" : "v2.2.0-beta1",
+      "differs" : [ "v2.1.1" ]
+    },
+    "ledger-retain-arrow" : {
+      "path" : "memory/memory-core/src/main/java/org/apache/arrow/memory/BufferLedger.java",
+      "lines" : [ 177, 177 ],
+      "sha256" : "6521c28d8253f028f8631720416f5fd0b2273e81709c4ac7043767339f7101e5",
+      "source" : "apache/arrow-java@v19.0.0"
+    },
+    "server-host" : {
+      "path" : "core/src/main/kotlin/xtdb/api/ServerConfig.kt",
+      "lines" : [ 12, 12 ],
+      "sha256" : "f796524585e5e4a0821659f4014fa8362beabdd70d1f9db04e8f5b8d89d5932b",
+      "since" : "v2.1.0-beta1",
+      "differs" : [ ]
+    },
+    "arguments" : {
+      "path" : "docs/src/content/docs/reference/main/xtql/queries.md",
+      "lines" : [ 590, 648 ],
+      "sha256" : "2259a799e25143e438cd244e4fb529abfd9dba28006e68fc7d2fa674120d56c9",
+      "since" : "v2.1.0-rc0",
+      "differs" : [ ]
+    },
+    "core-flight-sql" : {
+      "path" : "core/build.gradle.kts",
+      "lines" : [ 47, 47 ],
+      "sha256" : "312f75b5dbf17edbb21674367a9d862e878eab92cd77940ac2aa52cd694d247a",
+      "since" : "v2.2.0-beta1",
+      "differs" : [ "v2.1.1" ]
+    },
+    "clj-indexer" : {
+      "path" : "core/src/main/clojure/xtdb/node.clj",
+      "lines" : [ 52, 59 ],
+      "sha256" : "a6488c255ba5d462198f804ebbdfc520dacbdacc6314b5e40981ca3deff2e1b7",
+      "since" : "v2.1.0-rc0",
+      "differs" : [ ]
+    },
+    "with" : {
+      "path" : "docs/src/content/docs/reference/main/xtql/queries.md",
+      "lines" : [ 430, 463 ],
+      "sha256" : "56b1294282d1e4e834c6ec5ae374c3a73a75a0486a02204e6b2cb05b28da6102",
+      "since" : "v2.1.0-rc0",
+      "differs" : [ ]
+    },
+    "assert-exists-removed" : {
+      "path" : "api/src/main/clojure/xtdb/tx_ops.clj",
+      "lines" : [ 133, 137 ],
+      "sha256" : "1fa94f995cffb2a2ace1765c464b860a1f89077fda46cb86441a7bb5c912018a",
+      "since" : "v2.2.0-beta1",
+      "differs" : [ "v2.1.1" ]
+    },
+    "unknown-unify-clause" : {
+      "path" : "core/src/main/clojure/xtdb/xtql.clj",
+      "lines" : [ 78, 78 ],
+      "sha256" : "c3197ba31c1ee7cab2e5235c16cfcbd0115bd2b888175ef4453713954774954d",
+      "since" : "v2.2.0-rc0",
+      "differs" : [ "v2.1.1" ]
+    },
+    "src-cardinality" : {
+      "path" : "core/src/main/clojure/xtdb/expression.clj",
+      "lines" : [ 2242, 2244 ],
+      "sha256" : "1d6a383007d6885b0bf8fb9fcd2266262a7fd9b51fd05d57dc29f2e7873c4ce8",
+      "since" : "v2.2.0-beta1",
+      "differs" : [ "v2.1.1" ]
+    },
+    "src-length-list" : {
+      "path" : "core/src/main/clojure/xtdb/expression.clj",
+      "lines" : [ 2252, 2253 ],
+      "sha256" : "63f7227aa300efebcddc5117d2950e9b4e9d82237c6dda04b6ee927a3c4ca74b",
+      "since" : "2.0.0-beta1",
+      "differs" : [ ]
+    },
+    "src-length-utf8" : {
+      "path" : "core/src/main/clojure/xtdb/expression.clj",
+      "lines" : [ 2246, 2247 ],
+      "sha256" : "df825a1b6c4fc452e3c78836ddb721e3cd2da2519544f34daefa9233187977cd",
+      "since" : "2.0.0-beta1",
+      "differs" : [ ]
+    },
+    "flight-clj" : {
+      "path" : "core/src/main/clojure/xtdb/flight_sql.clj",
+      "lines" : [ 34, 41 ],
+      "sha256" : "ff876a5d9686ea455cfbc814c014db72cba7ad82fb76a14d3a8920316b90a69c",
+      "since" : "v2.2.0-rc2",
+      "differs" : [ "v2.1.1" ]
+    },
+    "ledger-package" : {
+      "path" : "core/src/main/java/org/apache/arrow/memory/BufferLedger.java",
+      "lines" : [ 17, 17 ],
+      "sha256" : "a625573a0d8c5db5f625647dca9041997ed98d4bee1f642e2a3bf3fc636fdd90",
+      "since" : "v2.1.0-rc0",
+      "differs" : [ ]
+    },
+    "clj-log" : {
+      "path" : "core/src/main/clojure/xtdb/node.clj",
+      "lines" : [ 40, 41 ],
+      "sha256" : "a0cc35bd68953e6a8f2ffd4bc6ce87eb55ee9c1e8de2625e949cbdda52a4072d",
+      "since" : "v2.1.0-rc0",
+      "differs" : [ ]
+    },
+    "v1-or" : {
+      "path" : "docs/language-reference/modules/ROOT/pages/datalog-queries.adoc",
+      "lines" : [ 481, 481 ],
+      "sha256" : "f4313bbe45b4e2bc35439ac13ec9b30f1c769960427885fb11b59cd6c7547b28",
+      "source" : "xtdb/xtdb@1.24.5"
+    },
+    "server-port" : {
+      "path" : "core/src/main/kotlin/xtdb/api/ServerConfig.kt",
+      "lines" : [ 30, 30 ],
+      "sha256" : "d65a95ac18ee6718ce609236ab9b551b072e24e7713adda79a36db2383a27377",
+      "since" : "v2.0.0-beta5",
+      "differs" : [ ]
+    },
+    "v1-with-tx" : {
+      "path" : "core/src/xtdb/api.clj",
+      "lines" : [ 278, 278 ],
+      "sha256" : "d66aa6265c69e650d60c647e3cbd9821405b03dfa66d7bda14520b5ffd97a3af",
+      "source" : "xtdb/xtdb@1.24.5"
+    },
+    "ledger-check-arrow" : {
+      "path" : "memory/memory-core/src/main/java/org/apache/arrow/memory/BufferLedger.java",
+      "lines" : [ 178, 178 ],
+      "sha256" : "082a4453bf666e0105d6030ae2f3565b26cf596fe109eebf856a772a69ef74b7",
+      "source" : "apache/arrow-java@v19.0.0"
+    },
+    "execute-tx-throws" : {
+      "path" : "api/src/main/clojure/xtdb/api.clj",
+      "lines" : [ 320, 320 ],
+      "sha256" : "04866bd232e0a217f1f30ca104eb002b1b28a3ecb0d512495b408b530fd36d79",
+      "since" : "v2.0.0-beta8.3",
+      "differs" : [ ]
+    },
+    "clj-storage" : {
+      "path" : "core/src/main/clojure/xtdb/buffer_pool.clj",
+      "lines" : [ 40, 46 ],
+      "sha256" : "cf0911b97264c4bfbeea52afec1ede1ce4bebe0e8390621ef323a052c8472649",
+      "since" : "v2.1.0-rc0",
+      "differs" : [ ]
+    },
+    "log-kafka" : {
+      "path" : "core/src/main/clojure/xtdb/log.clj",
+      "lines" : [ 83, 83 ],
+      "sha256" : "2e1c363520544fbcb166ed24acf699878f390bf6fc99427d48d49af43bfbadc1",
+      "since" : "v2.1.0-rc0",
+      "differs" : [ ]
+    },
+    "update-removed" : {
+      "path" : "api/src/main/clojure/xtdb/tx_ops.clj",
+      "lines" : [ 100, 104 ],
+      "sha256" : "dca30c58ef8f467c1899b636de4d0632915c04fe5858e0dd0523e011090c3871",
+      "since" : "v2.2.0-beta1",
+      "differs" : [ "v2.1.1" ]
+    },
+    "start-node" : {
+      "path" : "core/src/main/clojure/xtdb/node.clj",
+      "lines" : [ 102, 119 ],
+      "sha256" : "abd25b80ab5ba66cd22516aeab2f6a0b6e54a1dab7a82919c6b823b7f477aa96",
+      "since" : "v2.1.0-rc0",
+      "differs" : [ ]
+    },
+    "to-config" : {
+      "path" : "core/src/main/clojure/xtdb/node.clj",
+      "lines" : [ 90, 100 ],
+      "sha256" : "0a06a811505065f46896a3f5721b7afbeac91d5cfdcb286c903602a2ca1d55ed",
+      "since" : "v2.0.0-beta7",
+      "differs" : [ ]
+    },
+    "storage-bump" : {
+      "path" : "core/src/main/kotlin/xtdb/api/storage/Storage.kt",
+      "lines" : [ 39, 39 ],
+      "sha256" : "bc480aa0c752bc9547cd3009a48c87f14964c55b8db62838fa7756c4c906c122",
+      "since" : "v2.0.0-beta6",
+      "differs" : [ ]
+    },
+    "src-parse-expr" : {
+      "path" : "core/src/main/clojure/xtdb/xtql.clj",
+      "lines" : [ 106, 170 ],
+      "sha256" : "109683bf4c3a0dc12429697b1e2a6e90f301a2574b9fb6d695409b80cc5cb363",
+      "since" : "v2.2.0-rc0",
+      "differs" : [ "v2.1.1" ]
+    },
+    "call-removed" : {
+      "path" : "api/src/main/clojure/xtdb/tx_ops.clj",
+      "lines" : [ 145, 149 ],
+      "sha256" : "3d2725344c620afd1b1de344813815994008ce2cc7390b7ab050f1762d30fa70",
+      "since" : "v2.2.0-beta1",
+      "differs" : [ "v2.1.1" ]
+    },
+    "src-parse-temporal-filter" : {
+      "path" : "core/src/main/clojure/xtdb/xtql.clj",
+      "lines" : [ 233, 264 ],
+      "sha256" : "d25efe74e959467c66da7af19363850eba74637ee06c1723a588cd672b773258",
+      "since" : "v2.2.0-rc0",
+      "differs" : [ "v2.1.1" ]
+    },
+    "flight-host" : {
+      "path" : "core/src/main/kotlin/xtdb/api/FlightSqlConfig.kt",
+      "lines" : [ 12, 12 ],
+      "sha256" : "785f83d9742906f399d114ceaf3f6f60c796d40ae7d6d818be8b4b3670678f5a",
+      "since" : "v2.2.0-beta1",
+      "differs" : [ "v2.1.1" ]
+    },
+    "src-unknown-op" : {
+      "path" : "core/src/main/clojure/xtdb/xtql.clj",
+      "lines" : [ 44, 45 ],
+      "sha256" : "2b9def034aa7525e9ae07cd586a5de383feb10ab1c9032aa685a2f23e8772297",
+      "since" : "v2.2.0-rc0",
+      "differs" : [ "v2.1.1" ]
+    },
+    "src-nth" : {
+      "path" : "core/src/main/clojure/xtdb/expression.clj",
+      "lines" : [ 2225, 2237 ],
+      "sha256" : "15495743baf720614bcdcf8c8c18c17886e2d1007fc24cc195436f2be7d642e3",
+      "since" : "v2.2.0-beta1",
+      "differs" : [ "v2.1.1" ]
+    },
+    "expressions" : {
+      "path" : "docs/src/content/docs/reference/main/xtql/queries.md",
+      "lines" : [ 480, 485 ],
+      "sha256" : "1aaca5e2d0dd1d4f21726a8efaf6f6d72d26e3ecd056684693e5a2fbe95232be",
+      "since" : "v2.1.0-rc0",
+      "differs" : [ ]
+    },
+    "rollback-reads" : {
+      "path" : "core/src/main/kotlin/xtdb/api/storage/Storage.kt",
+      "lines" : [ 68, 68 ],
+      "sha256" : "47c3d78077d22e4ec3fa9322974604622580f352638b1e19d35925a8f192ea98",
+      "since" : "v2.2.0-rc1",
+      "differs" : [ "v2.1.1" ]
+    },
+    "unify" : {
+      "path" : "docs/src/content/docs/reference/main/xtql/queries.md",
+      "lines" : [ 331, 361 ],
+      "sha256" : "116dd9d06e2aed4090c7ce167df424fb3b1be05d2e6266637422c70f1542d00c",
+      "since" : "v2.1.0-rc0",
+      "differs" : [ ]
+    },
+    "src-array-length" : {
+      "path" : "core/src/main/clojure/xtdb/expression.clj",
+      "lines" : [ 2292, 2300 ],
+      "sha256" : "d621e6dfcc59d8cef9ab309f8e6993330c9236342919fadd6b9cb87c721e512d",
+      "since" : "v2.2.0-beta1",
+      "differs" : [ "v2.1.1" ]
+    },
+    "source-operators" : {
+      "path" : "docs/src/content/docs/reference/main/xtql/queries.md",
+      "lines" : [ 38, 44 ],
+      "sha256" : "c004c9e029d8133902f1209380c11377f3b7eeacae9945148104b390960f67b3",
+      "since" : "v2.1.0-rc0",
+      "differs" : [ ]
+    },
+    "put-fn-removed" : {
+      "path" : "api/src/main/clojure/xtdb/tx_ops.clj",
+      "lines" : [ 75, 79 ],
+      "sha256" : "25336fabba14edae63a5bc014f68e876f21dca63881e0844e0c6cbcdf7a49cb1",
+      "since" : "v2.2.0-beta1",
+      "differs" : [ "v2.1.1" ]
+    },
+    "src-xt-q" : {
+      "path" : "api/src/main/clojure/xtdb/api.clj",
+      "lines" : [ 94, 118 ],
+      "sha256" : "0cb498943600bd092a7151600458906aa8b6b04b20cf43affaaa02d17cdc5031",
+      "since" : "v2.2.0-rc1",
+      "differs" : [ "v2.1.1" ]
+    },
+    "v1-q" : {
+      "path" : "core/src/xtdb/api.clj",
+      "lines" : [ 405, 411 ],
+      "sha256" : "625681d2a1f6a3ae266687d03411f02c6e80e1c04cc7743df04b82dac33b1d5d",
+      "source" : "xtdb/xtdb@1.24.5"
+    }
+  },
+  "sources" : {
+    "xtdb/xtdb@1.24.5" : {
+      "repo" : "xtdb/xtdb",
+      "tag" : "1.24.5",
+      "commit" : "75dc0901e2e3b805463a4523e544d9594c627b01",
+      "files" : {
+        "core/src/xtdb/api.clj" : "d57869fdfbc096a1b4f779f36acf077aec7339a978d61a093564cccb61a7baae",
+        "docs/language-reference/modules/ROOT/pages/datalog-queries.adoc" : "ddbb44d123e9f6aa15220ccf1c341165ae0fed370e5d386649dda0710b07ec62",
+        "docs/language-reference/modules/ROOT/pages/datalog-transactions.adoc" : "e3e30e52f2c2feab3a5db5566e1fda18814c83341418ca205aaa3289308e4d62"
+      }
+    },
+    "apache/arrow-java@v19.0.0" : {
+      "repo" : "apache/arrow-java",
+      "tag" : "v19.0.0",
+      "commit" : "b410fb26d01c7cefc4c6e3443a53562164001371",
+      "files" : {
+        "flight/flight-core/pom.xml" : "abc45333d2974e7537707d18e20548a7ca2e7575fb99b466a3559b4ba0737582",
+        "memory/memory-core/src/main/java/org/apache/arrow/memory/BufferLedger.java" : "e9f1f78a83b9180a3bcfa2f4153f0a9a4bfc711900d586014131a24d10286a91"
+      }
+    },
+    "clojure/tools.build@v0.10.10" : {
+      "repo" : "clojure/tools.build",
+      "tag" : "v0.10.10",
+      "commit" : "deedd623574e3712687a657691c6b79f5026b3a1",
+      "files" : {
+        "src/main/clojure/clojure/tools/build/tasks/uber.clj" : "9436724a841362ff47db5e7901af217e412213ff0f3b32a6331e08ef5e0dd761"
+      }
+    }
+  },
+  "observed" : {
+    "obs-add-opens-only" : {
+      "since" : "v2.2.0-rc1",
+      "fails" : [ "v2.1.1" ]
+    },
+    "obs-args-map-ignored" : {
+      "since" : "v2.0.0-beta2",
+      "fails" : [ ]
+    },
+    "obs-assert-exists-removed" : {
+      "since" : "v2.0.0-beta7",
+      "fails" : [ ]
+    },
+    "obs-assert-not-exists-removed" : {
+      "since" : "v2.0.0-beta7",
+      "fails" : [ ]
+    },
+    "obs-autocloseable" : {
+      "since" : "v2.2.0-rc1",
+      "fails" : [ "v2.1.1" ]
+    },
+    "obs-block-without-opts" : {
+      "since" : "v2.2.0-rc1",
+      "fails" : [ "v2.1.1" ]
+    },
+    "obs-call-removed" : {
+      "since" : "v2.0.0-beta7",
+      "fails" : [ ]
+    },
+    "obs-char-length-fails" : {
+      "since" : "v2.0.0-beta2",
+      "fails" : [ ]
+    },
+    "obs-character-length" : {
+      "since" : "v2.0.0-beta2",
+      "fails" : [ ]
+    },
+    "obs-current-system-to" : {
+      "since" : "v2.0.0-beta2",
+      "fails" : [ ]
+    },
+    "obs-current-time-default" : {
+      "since" : "v2.0.0-beta2",
+      "fails" : [ ]
+    },
+    "obs-current-time-not-system-time" : {
+      "since" : "v2.0.0-beta2",
+      "fails" : [ ]
+    },
+    "obs-current-time-valid-time" : {
+      "since" : "v2.0.0-beta4",
+      "fails" : [ ]
+    },
+    "obs-default-servers" : {
+      "since" : "v2.2.0-beta1",
+      "fails" : [ "v2.1.1" ]
+    },
+    "obs-delete-removed" : {
+      "since" : "v2.0.0-beta7",
+      "fails" : [ ]
+    },
+    "obs-delete-unwritten-table" : {
+      "since" : "v2.2.0-rc0",
+      "fails" : [ "v2.1.1" ]
+    },
+    "obs-erase-removed" : {
+      "since" : "v2.0.0-beta7",
+      "fails" : [ ]
+    },
+    "obs-exists-in-where" : {
+      "since" : "v2.0.0-beta8",
+      "fails" : [ ]
+    },
+    "obs-exists-with-fn" : {
+      "since" : "v2.0.0-beta8",
+      "fails" : [ ]
+    },
+    "obs-flight-first-map" : {
+      "since" : "v2.2.0-beta1",
+      "fails" : [ "v2.1.1" ]
+    },
+    "obs-flight-nil" : {
+      "since" : "v2.2.0-beta1",
+      "fails" : [ "v2.1.1" ]
+    },
+    "obs-flight-off" : {
+      "since" : "v2.2.0-rc1",
+      "fails" : [ "v2.1.1" ]
+    },
+    "obs-flight-port-refused" : {
+      "since" : "v2.2.0-beta1",
+      "fails" : [ "v2.1.1" ]
+    },
+    "obs-flight-require-first" : {
+      "since" : "v2.2.0-beta1",
+      "fails" : [ "v2.1.1" ]
+    },
+    "obs-frontier-step" : {
+      "since" : "v2.0.0-beta8",
+      "fails" : [ ]
+    },
+    "obs-guard-aborts" : {
+      "since" : "v2.0.0-beta8",
+      "fails" : [ ]
+    },
+    "obs-guard-commits" : {
+      "since" : "v2.0.0-beta8",
+      "fails" : [ ]
+    },
+    "obs-guard-no-params" : {
+      "since" : "v2.0.0-beta8",
+      "fails" : [ ]
+    },
+    "obs-guard-params-need-parens" : {
+      "since" : "v2.0.0-beta2",
+      "fails" : [ ]
+    },
+    "obs-history-all-time" : {
+      "since" : "v2.0.0-beta2",
+      "fails" : [ ]
+    },
+    "obs-insert-into-removed" : {
+      "since" : "v2.0.0-beta7",
+      "fails" : [ ]
+    },
+    "obs-ledger-from-core" : {
+      "since" : "v2.1.0-rc0",
+      "fails" : [ ]
+    },
+    "obs-license-dir" : {
+      "since" : "v2.2.0-beta1",
+      "fails" : [ "v2.1.1" ]
+    },
+    "obs-list-lengths" : {
+      "since" : "v2.2.0-beta1",
+      "fails" : [ "v2.1.1" ]
+    },
+    "obs-not-exists-fn" : {
+      "since" : "v2.0.0-beta2",
+      "fails" : [ ]
+    },
+    "obs-nth-from-zero" : {
+      "since" : "v2.0.0-beta2",
+      "fails" : [ ]
+    },
+    "obs-or-in-where" : {
+      "since" : "v2.0.0-beta2",
+      "fails" : [ ]
+    },
+    "obs-pull" : {
+      "since" : "v2.0.0-beta8",
+      "fails" : [ ]
+    },
+    "obs-pull-cardinality" : {
+      "since" : "v2.0.0-beta8",
+      "fails" : [ ]
+    },
+    "obs-pull-in-return" : {
+      "since" : "v2.0.0-beta8",
+      "fails" : [ ]
+    },
+    "obs-pull-no-match" : {
+      "since" : "v2.0.0-beta8",
+      "fails" : [ ]
+    },
+    "obs-pull-star" : {
+      "since" : "v2.0.0-beta8",
+      "fails" : [ ]
+    },
+    "obs-put-fn-removed" : {
+      "since" : "v2.0.0-beta7",
+      "fails" : [ ]
+    },
+    "obs-q-in-return" : {
+      "since" : "v2.0.0-beta8",
+      "fails" : [ ]
+    },
+    "obs-q-in-with" : {
+      "since" : "v2.0.0-beta8",
+      "fails" : [ ]
+    },
+    "obs-rel-ids" : {
+      "since" : "v2.0.0-beta8",
+      "fails" : [ ]
+    },
+    "obs-row-count-zero" : {
+      "since" : "v2.0.0-beta8",
+      "fails" : [ ]
+    },
+    "obs-server-nil" : {
+      "since" : "v2.2.0-rc1",
+      "fails" : [ "v2.1.1" ]
+    },
+    "obs-set-cardinality-fails" : {
+      "since" : "v2.0.0-beta2",
+      "fails" : [ ]
+    },
+    "obs-set-length" : {
+      "since" : "v2.0.0-beta2",
+      "fails" : [ ]
+    },
+    "obs-snapshot-time" : {
+      "since" : "v2.0.0-beta4",
+      "fails" : [ ]
+    },
+    "obs-star-in-unify" : {
+      "since" : "v2.0.0-beta2",
+      "fails" : [ ]
+    },
+    "obs-storage-v06" : {
+      "since" : "v2.2.0-rc1",
+      "fails" : [ "v2.1.1" ]
+    },
+    "obs-subquery-name-clash" : {
+      "since" : "v2.0.0-beta8",
+      "fails" : [ ]
+    },
+    "obs-subquery-name-renamed" : {
+      "since" : "v2.0.0-beta8",
+      "fails" : [ ]
+    },
+    "obs-system-columns" : {
+      "since" : "v2.0.0-beta2",
+      "fails" : [ ]
+    },
+    "obs-tcnative" : {
+      "since" : "v2.2.0-beta1",
+      "fails" : [ "v2.1.1" ]
+    },
+    "obs-temporal-columns" : {
+      "since" : "v2.0.0-beta2",
+      "fails" : [ ]
+    },
+    "obs-two-hop" : {
+      "since" : "v2.0.0-beta8",
+      "fails" : [ ]
+    },
+    "obs-uber-collision" : {
+      "since" : "v2.2.0-beta1",
+      "fails" : [ "v2.1.1" ]
+    },
+    "obs-uber-default-ledger" : {
+      "since" : "v2.0.0-beta8.4",
+      "fails" : [ ]
+    },
+    "obs-uber-fixed" : {
+      "since" : "v2.2.0-rc1",
+      "fails" : [ "v2.1.1" ]
+    },
+    "obs-union-all-unplanned" : {
+      "since" : "v2.0.0-beta2",
+      "fails" : [ ]
+    },
+    "obs-up-to-three-hops" : {
+      "since" : "v2.0.0-beta8",
+      "fails" : [ ]
+    },
+    "obs-update-removed" : {
+      "since" : "v2.0.0-beta7",
+      "fails" : [ ]
+    },
+    "obs-v1-api-gone" : {
+      "since" : "v2.0.0-beta2",
+      "fails" : [ ]
+    },
+    "obs-v1-datalog-map" : {
+      "since" : "v2.0.0-beta2",
+      "fails" : [ ]
+    },
+    "obs-v1-evict-op" : {
+      "since" : "v2.0.0-beta2",
+      "fails" : [ ]
+    },
+    "obs-v1-fn-op" : {
+      "since" : "v2.0.0-beta2",
+      "fails" : [ ]
+    },
+    "obs-v1-get-attr" : {
+      "since" : "v2.0.0-beta2",
+      "fails" : [ ]
+    },
+    "obs-v1-map" : {
+      "since" : "v2.0.0-beta2",
+      "fails" : [ ]
+    },
+    "obs-v1-match-op" : {
+      "since" : "v2.0.0-beta2",
+      "fails" : [ ]
+    },
+    "obs-v1-not-clause" : {
+      "since" : "v2.0.0-beta2",
+      "fails" : [ ]
+    },
+    "obs-v1-or-clause" : {
+      "since" : "v2.0.0-beta2",
+      "fails" : [ ]
+    },
+    "obs-v1-put-op" : {
+      "since" : "v2.0.0-beta2",
+      "fails" : [ ]
+    },
+    "obs-v1-rules" : {
+      "since" : "v2.0.0-beta2",
+      "fails" : [ ]
+    }
+  }
+}

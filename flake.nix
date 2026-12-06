@@ -1,5 +1,5 @@
 {
-  description = "xtdb-skills: Claude Code skills marketplace as a Nix flake";
+  description = "xtdb-skills: XTDB 2.x agent skills for XTQL queries, XTDB 1-to-2 migration, embedded Clojure nodes, history, write path, and storage garbage collection";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";

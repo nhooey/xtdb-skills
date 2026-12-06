@@ -1,8 +1,3 @@
----
-name: xtdb-write-path
-description: How a write travels through XTDB 2.x and what it leaves in storage, covering the source and replica logs, the in-memory live index, blocks and what decides where a boundary falls (rowsPerBlock, default 102400 rows, or flushDuration, default 15 minutes), the level-0 data and meta file each block writes per table that took rows, and the `v06` storage-version directory. Pinned to XTDB v2.2.0; every claim's footnote names where it was read or observed and the XTDB tag it holds since. Use when working out which files an XTDB 2.x node writes and when, what "block", "level 0" or "L0" means, why recent writes aren't in storage yet, whether storage carries over to another release, or when tuning rowsPerBlock or flushDuration.
----
-
 # The write path (XTDB 2.x)
 
 Written from `xtdb/xtdb` at tag `v2.2.0`.
@@ -44,14 +39,11 @@ The leader also writes the block file, `blocks/b<index>.binpb`,[^block-file][^bl
 All of these files go under a directory named for the storage version: `v`, then a hex digit giving the version's number of hex digits less one, then those digits,[^storage-root][^lex-hex] and the version is 6,[^storage-version] so the directory is `v06`.
 The source says to bump the version if the storage format changes in a backwards-incompatible way,[^storage-version] so before moving a node's storage to another XTDB release, compare the two releases' versions.
 
-## Related skills
+## Related references
 
-When one of these applies and it's in your skill listing, load it without asking.
-If it isn't in your listing, tell the user which skill is missing and ask whether to install it from the same collection this skill came from; don't apply it from memory.
-
-- `xtdb-storage-gc`: which of the files a block writes the garbage collector deletes, and which, level-0 files and the logs among them, it never does.
-- `xtdb-storage-growth`: why an XTDB 2.x node's storage keeps growing, and which skill answers each cause.
-- `xtdb-erase-and-history`: what each put, patch, delete and erase adds to a table's history.
+- [storage-gc.md](storage-gc.md): which of the files a block writes the garbage collector deletes, and which, level-0 files and the logs among them, it never does.
+- [erase-and-history.md](erase-and-history.md): what each put, patch, delete and erase adds to a table's history.
+- [history-cost-design.md](history-cost-design.md): splitting volatile fields into their own table, so history grows more slowly.
 
 [^block-file]: [BlockCutter.kt line 242, v2.2.0](https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/kotlin/xtdb/indexer/BlockCutter.kt#L242-L242), unchanged since v2.2.0-beta2; differs in v2.1.1
 
@@ -86,8 +78,6 @@ If it isn't in your listing, tell the user which skill is missing and ask whethe
 [^live-table-l0]: [LiveTable.kt line 195, v2.2.0](https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/kotlin/xtdb/indexer/LiveTable.kt#L195-L195), unchanged since v2.0.0-beta7
 
 [^meta-path]: [TableSlug.kt line 25, v2.2.0](https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/kotlin/xtdb/table/TableSlug.kt#L25-L25), unchanged since v2.2.0-beta2; differs in v2.1.1
-
-[^next-block]: [LiveIndex.kt line 262, v2.2.0](https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/kotlin/xtdb/indexer/LiveIndex.kt#L262-L262)
 
 [^no-rows]: [LiveTable.kt line 193, v2.2.0](https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/kotlin/xtdb/indexer/LiveTable.kt#L193-L193), unchanged since v2.2.0-beta2; differs in v2.1.1
 

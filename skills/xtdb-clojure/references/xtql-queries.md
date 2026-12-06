@@ -1,8 +1,3 @@
----
-name: xtdb-xtql-queries
-description: Write, read and debug XTQL queries for XTDB 2.x, the Clojure/EDN query language built from `from`, `rel`, `unify` and `->` pipelines, covering binding specs, joins, temporal filters, subqueries and their arguments, graph traversals without recursion, string and list functions, nested fields, and query options. Pinned to XTDB v2.2.0; every claim's footnote names where it was read or observed and the XTDB tag it holds since. Use when writing or reviewing XTQL, translating XTDB 1.x Datalog into XTQL, traversing a graph or asked for a recursive or transitive query (XTQL has no recursion), or when code passes a list form to `xt/q`.
----
-
 # XTQL queries (XTDB 2.x)
 
 Written from `xtdb/xtdb` at tag `v2.2.0`.
@@ -21,7 +16,7 @@ If every footnote on a claim starts after that version, or names it under "diffe
 An XTDB 2.x XTQL query is a list: a source operator (`from`, `rel` or `unify`), optionally piped through tail operators with `->`, optionally wrapped in `(fn [params] …)`.
 The grammar has no map form.[^grammar] `xt/q` treats a map such as `{:find [...] :where [...]}` as an unknown query type and throws,[^src-xt-q][^obs-v1-map] so a map-shaped Datalog example has to be rewritten as XTQL, not copied.
 
-Other XTDB 1 habits XTQL rejects, and what to write instead (`xtdb-1-to-2` covers the rest of XTDB 1's API and transactions):
+Other XTDB 1 habits XTQL rejects, and what to write instead ([xtdb-1-to-2.md](xtdb-1-to-2.md) covers the rest of XTDB 1's API and transactions):
 
 - **`:rules`:** there's no rule operator, and an unknown operator fails with `:xtql/unknown-query-op`.[^src-unknown-op][^obs-v1-rules] "Graphs and recursion" below shows what replaces a recursive rule.
 - **`or` and `not` clauses:** neither is a unify clause; both fail with `:xtql/unknown-unify-clause`.[^src-unknown-clause][^obs-v1-or-clause] Write `(or …)` and `(not …)` inside `where`,[^boolean-fns] and "no matching row" as `(not (exists? …))`.[^obs-exists-in-where]
@@ -268,14 +263,11 @@ Two of them place a query in time, and they move different axes:
 
 So `{:snapshot-time t :current-time t}` reads every table as it was recorded by `t` and valid at `t`, with no temporal filter on any `from`.[^q-snapshot-time][^current-time-valid-time] A `from` with its own `:for-valid-time` or `:for-system-time` still overrides the default for that table.[^current-time-valid-time][^temporal-filters]
 
-## Related skills
+## Related references and skills
 
-When one of these applies and it's in your skill listing, load it without asking.
-If it isn't in your listing, tell the user which skill is missing and ask whether to install it from the same collection this skill came from; don't apply it from memory.
-
-- `xtdb-erase-and-history`: reading a row's history, and what delete and erase leave to query.
-- `xtdb-history-cost-design`: reading an entity split across two tables as of a time.
-- `xtdb-1-to-2`: XTDB 1 APIs, Datalog and transaction operations that 2.x rejects, and what replaces each.
+- [xtdb-1-to-2.md](xtdb-1-to-2.md): XTDB 1 APIs, Datalog and transaction operations that 2.x rejects, and what replaces each.
+- [embedded-node.md](embedded-node.md): starting an in-process XTDB 2.x node to run `xt/q` against.
+- `xtdb-storage-growth`: reading a row's history, what delete and erase leave to query, and reading an entity split across two tables as of a time.
 
 [^grammar]: [queries.md § Operators, v2.2.0](https://github.com/xtdb/xtdb/blob/v2.2.0/docs/src/content/docs/reference/main/xtql/queries.md?plain=1#L7-L36), unchanged since v2.1.0-rc0
 

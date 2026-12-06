@@ -1,14 +1,9 @@
----
-name: xtdb-storage-gc
-description: Tune or turn off XTDB 2.x's storage garbage collector, which is on by default and deletes files compaction has superseded at every block boundary, and know what it never deletes, level-0 files and the source and replica logs. Pinned to XTDB v2.2.0; every claim's footnote names where it was read or observed and the XTDB tag it holds since. Use when an XTDB 2.x node's storage directory keeps growing; when configuring garbageCollector in node YAML or :garbage-collector in a Clojure node map; when a v2.1 YAML config with approxRunInterval won't start or a node map still sets :approx-run-interval; when an idle node's REPLICA_LOG keeps growing; or when asking whether erased data has left disk, what the disk or memory cache (diskCache, memoryCache, maxSizeRatio) holds, whether DETACH DATABASE frees space, or how to drop or truncate a table.
----
-
 # Storage garbage collection (XTDB 2.x)
 
 Written from `xtdb/xtdb` at tag `v2.2.0`.
 The docs at that tag give the collector one short section,[^gc-docs] so most footnotes cite the source; the rest cite the xtdb-skills eval's `storage` command, which runs the same writes on two nodes, with the collector on and off, and compares their storage directories.
 Kafka's retention defaults cite `apache/kafka` at `4.3.1`.
-For what erase does to query results, see the `xtdb-erase-and-history` skill.
+For what erase does to query results, see [erase-and-history.md](erase-and-history.md).
 
 ## Versions
 
@@ -79,7 +74,7 @@ Nothing sets collection per database.
 `erase-docs` irrevocably erases an id's history, through system time and for all valid time,[^erase-docs] but the docs say erased data is "guaranteed to be fully erased only once all background index processing has completed and the changes have been written to the remote object storage."[^erase-disk] Compaction merges an id's events newest first,[^event-order][^segment-merge] and once it meets an erase, it copies none of that id's older events into the new file.[^polygon-erase][^segment-merge] The files it supersedes still hold them until the collector deletes them,[^trie-gc] which with the collector off never happens.[^gc-config][^obs-superseded] Nothing deletes level-0 files[^garbage-fn][^obs-keeps-l0] or the logs.[^local-log][^obs-log-untouched]
 
 So erase controls what queries see, not disk space.
-It frees space only in compacted files, once the collector deletes the ones compaction superseded,[^polygon-erase][^trie-gc] and none in level-0 files or the logs, which keep the erased data for good.[^garbage-fn][^obs-keeps-l0][^local-log][^obs-log-untouched] The docs' "fully erased" waits on that background processing.[^erase-disk] For what erase removes from query results, see the `xtdb-erase-and-history` skill.
+It frees space only in compacted files, once the collector deletes the ones compaction superseded,[^polygon-erase][^trie-gc] and none in level-0 files or the logs, which keep the erased data for good.[^garbage-fn][^obs-keeps-l0][^local-log][^obs-log-untouched] The docs' "fully erased" waits on that background processing.[^erase-disk] For what erase removes from query results, see [erase-and-history.md](erase-and-history.md).
 
 ## Caches, detached databases and dropped tables
 
@@ -97,15 +92,11 @@ The collectors log through `System.Logger`,[^system-logger] which the Docker ima
 To run one cycle by hand, call `.gcAll` on a database: `(.gcAll (xtdb.db-catalog/primary-db node))` for the primary.
 It runs the block and trie collectors once, `enabled` or not, and waits for both; on a node that isn't the database's leader it does nothing.[^gc-all][^gc-await][^primary-db]
 
-## Related skills
+## Related references
 
-When one of these applies and it's in your skill listing, load it without asking.
-If it isn't in your listing, tell the user which skill is missing and ask whether to install it from the same collection this skill came from; don't apply it from memory.
-
-- `xtdb-write-path`: what a block and a level-0 file are, and what each block writes.
-- `xtdb-storage-growth`: why an XTDB 2.x node's storage keeps growing, and which skill answers each cause.
-- `xtdb-erase-and-history`: what erase removes from query results, and what each write adds to history.
-- `xtdb-history-cost-design`: splitting volatile fields into their own table, so history grows more slowly.
+- [write-path.md](write-path.md): what a block and a level-0 file are, and what each block writes.
+- [erase-and-history.md](erase-and-history.md): what erase removes from query results, and what each write adds to history.
+- [history-cost-design.md](history-cost-design.md): splitting volatile fields into their own table, so history grows more slowly.
 
 [^block-gc]: [BlockGarbageCollector.kt `class BlockGarbageCollector(`, v2.2.0](https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/kotlin/xtdb/garbage_collector/BlockGarbageCollector.kt#L39-L218), unchanged since v2.2.0-beta2; differs in v2.1.1
 

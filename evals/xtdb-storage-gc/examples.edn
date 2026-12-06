@@ -7,7 +7,7 @@
 ;; The checks `clj-interval-ignored` and `replica-log-per-open` instead
 ;; start nodes of the classpath's xtdb-core in the eval's own process, from
 ;; a Clojure node map. Each example names one fact it checks.
-{:skill "../../skills/xtdb-storage-gc/SKILL.md"
+{:skill "../../skills/xtdb-storage-growth/references/storage-gc.md"
 
  :storage {:image "ghcr.io/xtdb/xtdb:2.2.0"
            :port 15433

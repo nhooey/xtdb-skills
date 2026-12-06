@@ -1,0 +1,287 @@
+;; Spans of xtdb/xtdb this skill cites (:cite) and eval examples or checks it
+;; cites for behaviour no source states (:observed), across all topic
+;; references under references/. Claims about XTDB 1 cite xtdb/xtdb 1.24.5;
+;; Arrow cites apache/arrow-java v19.0.0; tools.build cites
+;; clojure/tools.build v0.10.10. See the README's "Citing XTDB sources" for
+;; the anchor kinds and `skill-citations` commands.
+{:source {:repo "xtdb/xtdb"
+          :tag "v2.2.0"
+          :watch ["docs/src/content/docs/reference/main/xtql/"
+                  "docs/src/content/docs/reference/main/sql/txs.md"
+                  "docs/src/content/docs/drivers/clojure.md"
+                  "api/src/main/clojure/xtdb/api.clj"
+                  "api/src/main/clojure/xtdb/tx_ops.clj"
+                  "core/src/main/clojure/xtdb/xtql/"
+                  "core/src/main/clojure/xtdb/xtql.clj"
+                  "core/src/main/clojure/xtdb/sql.clj"
+                  "core/src/main/clojure/xtdb/node.clj"
+                  "core/src/main/clojure/xtdb/log.clj"
+                  "core/src/main/clojure/xtdb/buffer_pool.clj"
+                  "core/src/main/clojure/xtdb/pgwire.clj"
+                  "core/src/main/clojure/xtdb/flight_sql.clj"
+                  "core/src/main/kotlin/xtdb/api/Xtdb.kt"
+                  "core/src/main/kotlin/xtdb/api/ServerConfig.kt"
+                  "core/src/main/kotlin/xtdb/api/FlightSqlConfig.kt"
+                  "core/src/main/kotlin/xtdb/api/storage/Storage.kt"
+                  "core/src/main/java/org/apache/arrow/memory/BufferLedger.java"
+                  "core/src/main/antlr/xtdb/antlr/Sql.g4"
+                  "core/build.gradle.kts"
+                  "gradle/libs.versions.toml"
+                  "build.gradle.kts"]}
+
+ :observed-on "XTDB"
+ :observations "../../evals/xtdb-clojure/observations.edn"
+
+ :cite
+ [;; --- xtql-queries ---------------------------------------------------------
+  {:id "rel" :path "docs/src/content/docs/reference/main/xtql/queries.md" :heading "Rel(ation)"}
+  {:id "grammar" :path "docs/src/content/docs/reference/main/xtql/queries.md" :heading "Operators" :intro true}
+  {:id "source-operators" :path "docs/src/content/docs/reference/main/xtql/queries.md" :heading "Source operators"}
+  {:id "tail-operators" :path "docs/src/content/docs/reference/main/xtql/queries.md" :heading "Tail operators"}
+  {:id "unify-clauses" :path "docs/src/content/docs/reference/main/xtql/queries.md" :heading "Unify clauses"}
+  {:id "aggregate" :path "docs/src/content/docs/reference/main/xtql/queries.md" :heading "Aggregate"}
+  {:id "binding-specs" :path "docs/src/content/docs/reference/main/xtql/queries.md" :heading "Binding specs"}
+  {:id "from" :path "docs/src/content/docs/reference/main/xtql/queries.md" :heading "From"}
+  {:id "src-from-opt-keys" :path "core/src/main/clojure/xtdb/xtql.clj" :form "(def from-opt-keys"}
+  {:id "unify" :path "docs/src/content/docs/reference/main/xtql/queries.md" :heading "Unify"}
+  {:id "expressions" :path "docs/src/content/docs/reference/main/xtql/queries.md" :heading "Expressions" :intro true}
+  {:id "with" :path "docs/src/content/docs/reference/main/xtql/queries.md" :heading "With"}
+  {:id "unnest" :path "docs/src/content/docs/reference/main/xtql/queries.md" :heading "Unnest"}
+  {:id "joins" :path "docs/src/content/docs/reference/main/xtql/queries.md" :heading "Joins - join, left join"}
+  {:id "arguments" :path "docs/src/content/docs/reference/main/xtql/queries.md" :heading "Arguments"}
+  {:id "subqueries" :path "docs/src/content/docs/reference/main/xtql/queries.md" :heading "Subqueries"}
+  {:id "temporal-filters" :path "docs/src/content/docs/reference/main/xtql/queries.md" :heading "Temporal filters"}
+  {:id "src-parse-temporal-filter" :path "core/src/main/clojure/xtdb/xtql.clj" :form "(defn parse-temporal-filter"}
+  {:id "query-options" :path "docs/src/content/docs/reference/main/xtql/queries.md" :heading "Query options"}
+  {:id "src-parse-expr" :path "core/src/main/clojure/xtdb/xtql.clj" :form "(defn parse-expr"}
+  {:id "string-length" :path "docs/src/content/docs/reference/main/stdlib/string.md" :line "`CHARACTER_LENGTH(s)` | `CHAR_LENGTH(s)`"}
+  {:id "array-length-dimension" :path "docs/src/content/docs/reference/main/stdlib/other.md" :line "XTDB arrays are 1-dimensional, so `dimension` must be `1`; any other value throws."}
+  {:id "src-character-length" :path "core/src/main/clojure/xtdb/expression.clj" :form "(defmethod codegen-call [:character_length :utf8]"}
+  {:id "src-nth" :path "core/src/main/clojure/xtdb/expression.clj" :form "(defmethod codegen-call [:nth :list :int]"}
+  {:id "src-cardinality" :path "core/src/main/clojure/xtdb/expression.clj" :form "(defmethod codegen-call [:cardinality :list]"}
+  {:id "src-length-utf8" :path "core/src/main/clojure/xtdb/expression.clj" :form "(defmethod codegen-call [:length :utf8]"}
+  {:id "src-length-list" :path "core/src/main/clojure/xtdb/expression.clj" :form "(defmethod codegen-call [:length :list]"}
+  {:id "src-length-set" :path "core/src/main/clojure/xtdb/expression.clj" :form "(defmethod codegen-call [:length :set]"}
+  {:id "src-array-length" :path "core/src/main/clojure/xtdb/expression.clj" :form "(defmethod codegen-call [:array_length :list :i64]"}
+  {:id "src-xt-q" :path "api/src/main/clojure/xtdb/api.clj" :form "(defn plan-q"}
+  {:id "src-union-all" :path "core/src/main/clojure/xtdb/xtql.clj" :form "(defmethod parse-query 'union-all"}
+  {:id "src-unknown-op" :path "core/src/main/clojure/xtdb/xtql.clj" :form "(defmethod parse-query :default"}
+  {:id "src-unknown-clause" :path "core/src/main/clojure/xtdb/xtql.clj" :form "(defmethod parse-unify-clause :default"}
+  {:id "src-subquery-forms" :path "core/src/main/clojure/xtdb/xtql.clj" :line "(exists? q pull pull*)"}
+  {:id "boolean-fns" :path "docs/src/content/docs/reference/main/stdlib/predicates.md" :heading "Boolean functions"}
+  {:id "src-recursive-cte" :path "core/src/main/clojure/xtdb/sql.clj" :line "(throw (err/unsupported ::recursive-ctes \"Recursive CTEs are not supported yet\")))"}
+  {:id "atomic-txs" :path "docs/src/content/docs/about/txs-in-xtdb.md" :line "it wraps up the transaction operations and sends them as an atomic message on a shared log."}
+  {:id "q-snapshot-time" :path "api/src/main/clojure/xtdb/api.clj" :line "Providing a `:snapshot-time` sets an additional upper bound"}
+  {:id "current-time-valid-time" :path "docs/src/content/docs/reference/main/xtql/queries.md" :line "XTDB will also use this time as the valid-time to read the table at."}
+
+  ;; --- xtdb-1-to-2 (XTDB 1.24.5) --------------------------------------------
+  {:id "v1-q" :path "core/src/xtdb/api.clj" :form "(defn q"
+   :source {:repo "xtdb/xtdb" :tag "1.24.5"}}
+  {:id "v1-open-q" :path "core/src/xtdb/api.clj" :form "(defn open-q"
+   :source {:repo "xtdb/xtdb" :tag "1.24.5"}}
+  {:id "v1-pull" :path "core/src/xtdb/api.clj"
+   :line "Returns the requested data for the given entity ID, based on the projection spec"
+   :source {:repo "xtdb/xtdb" :tag "1.24.5"}}
+  {:id "v1-pull-many" :path "core/src/xtdb/api.clj"
+   :line "Returns the requested data for the given entity IDs, based on the projection spec"
+   :source {:repo "xtdb/xtdb" :tag "1.24.5"}}
+  {:id "v1-history" :path "core/src/xtdb/api.clj"
+   :line "Eagerly retrieves entity history for the given entity."
+   :source {:repo "xtdb/xtdb" :tag "1.24.5"}}
+  {:id "v1-with-tx" :path "core/src/xtdb/api.clj"
+   :line "Returns a new db value with the tx-ops speculatively applied."
+   :source {:repo "xtdb/xtdb" :tag "1.24.5"}}
+  {:id "v1-db" :path "core/src/xtdb/api.clj"
+   :line "Returns a DB snapshot at the given time. The snapshot is not thread-safe."
+   :source {:repo "xtdb/xtdb" :tag "1.24.5"}}
+  {:id "v1-rules" :path "docs/language-reference/modules/ROOT/pages/datalog-queries.adoc"
+   :line "Rules are defined by a rule head and then clauses as you would find in a `:where` statement."
+   :source {:repo "xtdb/xtdb" :tag "1.24.5"}}
+  {:id "v1-recursive-rules" :path "docs/language-reference/modules/ROOT/pages/datalog-queries.adoc"
+   :line "This allows for the recursive traversal of entities and more."
+   :source {:repo "xtdb/xtdb" :tag "1.24.5"}}
+  {:id "v1-or" :path "docs/language-reference/modules/ROOT/pages/datalog-queries.adoc"
+   :line "An `or` clause is satisfied if any of its legs are satisfied."
+   :source {:repo "xtdb/xtdb" :tag "1.24.5"}}
+  {:id "v1-not" :path "docs/language-reference/modules/ROOT/pages/datalog-queries.adoc"
+   :line "The `not` clause rejects a graph if all the clauses within it are true."
+   :source {:repo "xtdb/xtdb" :tag "1.24.5"}}
+  {:id "v1-get-attr" :path "docs/language-reference/modules/ROOT/pages/datalog-queries.adoc"
+   :line "lookup function may be a useful substitute to consider instead of a triple clause."
+   :source {:repo "xtdb/xtdb" :tag "1.24.5"}}
+  {:id "v1-match" :path "docs/language-reference/modules/ROOT/pages/datalog-transactions.adoc"
+   :line "Match checks the state of an entity - if the entity doesn't match the provided document, the transaction will not continue."
+   :source {:repo "xtdb/xtdb" :tag "1.24.5"}}
+  {:id "v1-delete" :path "docs/language-reference/modules/ROOT/pages/datalog-transactions.adoc"
+   :line "<1> Document ID to be deleted"
+   :source {:repo "xtdb/xtdb" :tag "1.24.5"}}
+  {:id "v1-evict" :path "docs/language-reference/modules/ROOT/pages/datalog-transactions.adoc"
+   :line "Evicts a document from XTDB. Historical versions of the document will no longer be available."
+   :source {:repo "xtdb/xtdb" :tag "1.24.5"}}
+  {:id "v1-tx-fns" :path "docs/language-reference/modules/ROOT/pages/datalog-transactions.adoc"
+   :line "Transaction functions are user-supplied functions, defined using Clojure"
+   :source {:repo "xtdb/xtdb" :tag "1.24.5"}}
+  {:id "v1-tx-fn-db" :path "docs/language-reference/modules/ROOT/pages/datalog-transactions.adoc"
+   :line "The `context` parameter can be used to obtain a database value using `db` or `open-db`."
+   :source {:repo "xtdb/xtdb" :tag "1.24.5"}}
+  {:id "v1-tx-fn-speculative" :path "docs/language-reference/modules/ROOT/pages/datalog-transactions.adoc"
+   :line "The `context` reflects the speculative accumulation of all transaction operations"
+   :source {:repo "xtdb/xtdb" :tag "1.24.5"}}
+
+  ;; --- xtdb-1-to-2 (XTDB 2 queries & transactions) --------------------------
+  {:id "unknown-query-type" :path "api/src/main/clojure/xtdb/api.clj" :line "(throw (err/incorrect :unknown-query-type"}
+  {:id "unknown-query-op" :path "core/src/main/clojure/xtdb/xtql.clj" :line "(throw (err/incorrect :xtql/unknown-query-op"}
+  {:id "unknown-unify-clause" :path "core/src/main/clojure/xtdb/xtql.clj" :line "(throw (err/incorrect :xtql/unknown-unify-clause"}
+  {:id "subquery-forms" :path "core/src/main/clojure/xtdb/xtql.clj" :line "(exists? q pull pull*)"}
+  {:id "plan-q" :path "api/src/main/clojure/xtdb/api.clj" :form "(defn plan-q"}
+  {:id "q-opts" :path "api/src/main/clojure/xtdb/api.clj" :form "(defn q"}
+  {:id "xtql-sql" :path "api/src/main/clojure/xtdb/api.clj" :form "(defn- xtql->sql"}
+  {:id "template" :path "api/src/main/clojure/xtdb/api.clj" :form "(defmacro template"}
+  {:id "tx-ops" :path "docs/src/content/docs/reference/main/xtql/txs.md" :heading "Transaction operations"}
+  {:id "erase-docs" :path "docs/src/content/docs/reference/main/xtql/txs.md" :heading "`erase-docs`"}
+  {:id "sql-op" :path "api/src/main/clojure/xtdb/tx_ops.clj" :form "(defmethod parse-tx-op :sql ["}
+  {:id "sql-assert" :path "docs/src/content/docs/reference/main/sql/txs.md" :heading "`ASSERT`"}
+  {:id "xtql-in-sql" :path "core/src/main/antlr/xtdb/antlr/Sql.g4" :line "# XtqlQuery"}
+  {:id "txs-atomic" :path "docs/src/content/docs/about/txs-in-xtdb.md" :line "Transactions are not interactive, and they describe changes atomically."}
+  {:id "execute-tx-throws" :path "api/src/main/clojure/xtdb/api.clj" :line "If the transaction fails - either due to an error or a failed assert, this function will throw."}
+  {:id "unknown-tx-op" :path "api/src/main/clojure/xtdb/tx_ops.clj" :line "(throw (err/incorrect :xtql/unknown-tx-op"}
+  {:id "put-fn-removed" :path "api/src/main/clojure/xtdb/tx_ops.clj" :form "(defmethod parse-tx-op :put-fn"}
+  {:id "call-removed" :path "api/src/main/clojure/xtdb/tx_ops.clj" :form "(defmethod parse-tx-op :call"}
+  {:id "insert-into-removed" :path "api/src/main/clojure/xtdb/tx_ops.clj" :form "(defmethod parse-tx-op :insert-into"}
+  {:id "update-removed" :path "api/src/main/clojure/xtdb/tx_ops.clj" :form "(defmethod parse-tx-op :update ["}
+  {:id "delete-removed" :path "api/src/main/clojure/xtdb/tx_ops.clj" :form "(defmethod parse-tx-op :delete ["}
+  {:id "erase-removed" :path "api/src/main/clojure/xtdb/tx_ops.clj" :form "(defmethod parse-tx-op :erase ["}
+  {:id "assert-exists-removed" :path "api/src/main/clojure/xtdb/tx_ops.clj" :form "(defmethod parse-tx-op :assert-exists"}
+  {:id "assert-not-exists-removed" :path "api/src/main/clojure/xtdb/tx_ops.clj" :form "(defmethod parse-tx-op :assert-not-exists"}
+
+  ;; --- embedded-node --------------------------------------------------------
+  {:id "core-artifact" :path "docs/src/content/docs/drivers/clojure.md" :line ";; xtdb-core for running an in-process (test) node"}
+  {:id "start-node" :path "core/src/main/clojure/xtdb/node.clj" :form "(defn start-node"}
+  {:id "xtdb-closeable" :path "core/src/main/kotlin/xtdb/api/Xtdb.kt" :line "interface Xtdb : DataSource, AdbcDatabase, AutoCloseable {"}
+  {:id "to-config" :path "core/src/main/clojure/xtdb/node.clj" :form "(defn ->config"}
+  {:id "unknown-key" :path "core/src/main/clojure/xtdb/node.clj" :form "(defmethod apply-config! ::default"}
+  {:id "config-log-default" :path "core/src/main/kotlin/xtdb/api/Xtdb.kt" :line "var log: Log.Factory = Log.inMemoryLog,"}
+  {:id "config-storage-default" :path "core/src/main/kotlin/xtdb/api/Xtdb.kt" :line "var storage: Storage.Factory = Storage.inMemory(),"}
+  {:id "config-server-default" :path "core/src/main/kotlin/xtdb/api/Xtdb.kt" :line "var server: ServerConfig? = ServerConfig(),"}
+  {:id "config-flight-default" :path "core/src/main/kotlin/xtdb/api/Xtdb.kt" :line "var flightSql: FlightSqlConfig? = FlightSqlConfig(),"}
+  {:id "clj-log" :path "core/src/main/clojure/xtdb/node.clj" :form "(defmethod apply-config! :log "}
+  {:id "log-in-memory" :path "core/src/main/clojure/xtdb/log.clj" :line "(defmethod ->log-factory :in-memory [_ opts]"}
+  {:id "log-kafka" :path "core/src/main/clojure/xtdb/log.clj" :line "(defmethod ->log-factory :kafka [_ opts]"}
+  {:id "log-factory" :path "core/src/main/clojure/xtdb/log.clj" :form "(defmethod ->log-factory ::local "}
+  {:id "clj-storage" :path "core/src/main/clojure/xtdb/buffer_pool.clj" :form "(defmethod xtn/apply-config! ::storage"}
+  {:id "clj-compactor" :path "core/src/main/clojure/xtdb/node.clj" :form "(defmethod apply-config! :compactor"}
+  {:id "clj-gc" :path "core/src/main/clojure/xtdb/node.clj" :form "(defmethod apply-config! :garbage-collector"}
+  {:id "clj-indexer" :path "core/src/main/clojure/xtdb/node.clj" :form "(defmethod apply-config! :indexer"}
+  {:id "clj-server" :path "core/src/main/clojure/xtdb/node.clj" :form "(defmethod apply-config! :server"}
+  {:id "server-nil" :path "core/src/main/clojure/xtdb/pgwire.clj" :form "(defmethod xtn/apply-config! ::server"}
+  {:id "server-port" :path "core/src/main/kotlin/xtdb/api/ServerConfig.kt" :line "* Default is 0, to have the server choose an available port."}
+  {:id "server-host" :path "core/src/main/kotlin/xtdb/api/ServerConfig.kt" :line "var host: InetAddress? = InetAddress.getLoopbackAddress(),"}
+  {:id "clj-flight" :path "core/src/main/clojure/xtdb/node.clj" :form "(defmethod apply-config! :flight-sql"}
+  {:id "flight-clj" :path "core/src/main/clojure/xtdb/flight_sql.clj" :form "(defmethod xtn/apply-config! :flight-sql"}
+  {:id "flight-host" :path "core/src/main/kotlin/xtdb/api/FlightSqlConfig.kt" :line "var host: String = \"127.0.0.1\","}
+  {:id "flight-port-doc" :path "core/src/main/kotlin/xtdb/api/FlightSqlConfig.kt" :line "* Set to -1 to not start a Flight SQL server."}
+  {:id "jvm-opts-alias" :path "docs/src/content/docs/drivers/clojure.md" :line ":aliases {:xtdb {:jvm-opts [\"--add-opens=java.base/java.nio=ALL-UNNAMED\""}
+  {:id "jvm-opts-why" :path "docs/src/content/docs/drivers/clojure.md" :line "You'll also need to add the following JVM arguments to run Apache Arrow"}
+  {:id "jvm-opts-jdk25" :path "docs/src/content/docs/drivers/clojure.md" :line "required on JDK 25+, where Netty otherwise turns off the `sun.misc.Unsafe` access Arrow's allocator depends on."}
+  {:id "core-flight-sql" :path "core/build.gradle.kts" :line "api(libs.arrow.flight.sql)"}
+  {:id "arrow-version" :path "gradle/libs.versions.toml" :line "arrow = \"19.0.0\""}
+  {:id "flight-sql-lib" :path "gradle/libs.versions.toml" :line "arrow-flight-sql = { group = \"org.apache.arrow\", name = \"flight-sql\", version.ref = \"arrow\" }"}
+  {:id "flight-core-tcnative" :source {:repo "apache/arrow-java" :tag "v19.0.0"}
+   :path "flight/flight-core/pom.xml" :line "<artifactId>netty-tcnative-boringssl-static</artifactId>"}
+  {:id "ledger-package" :path "core/src/main/java/org/apache/arrow/memory/BufferLedger.java" :line "package org.apache.arrow.memory;"}
+  {:id "ledger-retain-xtdb" :path "core/src/main/java/org/apache/arrow/memory/BufferLedger.java" :line "if (bufRefCnt.compareAndSet(currentRefCount, currentRefCount + increment)) {"}
+  {:id "ledger-retain-arrow" :source {:repo "apache/arrow-java" :tag "v19.0.0"}
+   :path "memory/memory-core/src/main/java/org/apache/arrow/memory/BufferLedger.java" :line "final int originalReferenceCount = BUF_REF_CNT_UPDATER.getAndAdd(this, increment);"}
+  {:id "ledger-check-arrow" :source {:repo "apache/arrow-java" :tag "v19.0.0"}
+   :path "memory/memory-core/src/main/java/org/apache/arrow/memory/BufferLedger.java" :line "Preconditions.checkArgument(originalReferenceCount > 0);"}
+  {:id "uber-default-ignore" :source {:repo "clojure/tools.build" :tag "v0.10.10"}
+   :path "src/main/clojure/clojure/tools/build/tasks/uber.clj" :line ":default :ignore})"}
+  {:id "storage-version" :path "core/src/main/kotlin/xtdb/api/storage/Storage.kt" :line "const val VERSION: StorageVersion = 6"}
+  {:id "storage-bump" :path "core/src/main/kotlin/xtdb/api/storage/Storage.kt" :line "// bump this if the storage format changes in a backwards-incompatible way"}
+  {:id "storage-root" :path "core/src/main/kotlin/xtdb/api/storage/Storage.kt" :line "append(\"v${version.asLexHex}\")"}
+  {:id "single-partition-keys" :path "core/src/main/kotlin/xtdb/api/storage/Storage.kt" :line "* The `totalPartitions == 1` branch produces the same key-space as the pre-multi-partition layout,"}
+  {:id "single-partition-layout" :path "core/src/main/kotlin/xtdb/api/storage/Storage.kt" :line "* and must keep doing so — do not unify the two branches. An older version resolves against the"}
+  {:id "rollback-reads" :path "core/src/main/kotlin/xtdb/api/storage/Storage.kt" :line "* unmarked root, so a single-partition database writing under `parts/0/` would leave a rollback with"}]
+
+ :observed
+ [;; --- xtql-queries ---------------------------------------------------------
+  {:id "obs-v1-map" :example "v1-query-map"}
+  {:id "obs-v1-rules" :example "v1-rules"}
+  {:id "obs-v1-or-clause" :example "v1-or-clause"}
+  {:id "obs-not-exists-fn" :example "not-exists-fn"}
+  {:id "obs-v1-get-attr" :example "v1-get-attr"}
+  {:id "obs-star-in-unify" :example "star-in-unify"}
+  {:id "obs-args-map-ignored" :example "args-map-ignored"}
+  {:id "obs-q-in-with" :example "q-in-with"}
+  {:id "obs-exists-in-where" :example "not-exists-vector"}
+  {:id "obs-exists-with-fn" :example "exists-bare"}
+  {:id "obs-rel-ids" :example "rel-ids"}
+  {:id "obs-temporal-columns" :example "temporal-columns"}
+  {:id "obs-system-columns" :example "system-columns"}
+  {:id "obs-current-system-to" :example "current-system-to-absent"}
+  {:id "obs-q-in-return" :example "q-in-return"}
+  {:id "obs-row-count-zero" :example "row-count-zero"}
+  {:id "obs-subquery-name-clash" :example "subquery-name-clash"}
+  {:id "obs-subquery-name-renamed" :example "subquery-renamed"}
+  {:id "obs-pull" :example "pull-one"}
+  {:id "obs-pull-star" :example "pull-many"}
+  {:id "obs-pull-no-match" :example "pull-no-match"}
+  {:id "obs-pull-cardinality" :example "pull-cardinality"}
+  {:id "obs-pull-in-return" :example "pull-in-return"}
+  {:id "obs-character-length" :example "character-length"}
+  {:id "obs-char-length-fails" :example "char-length-fails"}
+  {:id "obs-list-lengths" :example "list-lengths"}
+  {:id "obs-set-length" :example "set-length"}
+  {:id "obs-set-cardinality-fails" :example "set-cardinality-fails"}
+  {:id "obs-nth-from-zero" :example "nth-from-zero"}
+  {:id "obs-two-hop" :example "two-hop"}
+  {:id "obs-up-to-three-hops" :example "up-to-three-hops"}
+  {:id "obs-frontier-step" :example "frontier-step"}
+  {:id "obs-union-all-unplanned" :example "union-all-unplanned"}
+  {:id "obs-snapshot-time" :example "snapshot-time-hides-later-txs"}
+  {:id "obs-current-time-valid-time" :example "current-time-sets-valid-time"}
+  {:id "obs-current-time-default" :example "current-time-default-valid-time"}
+  {:id "obs-current-time-not-system-time" :example "current-time-not-system-time"}
+
+  ;; --- xtdb-1-to-2 ----------------------------------------------------------
+  {:id "obs-or-in-where" :example "or-in-where"}
+  {:id "obs-guard-commits" :example "guard-commits"}
+  {:id "obs-guard-aborts" :example "guard-aborts"}
+  {:id "obs-guard-no-params" :example "guard-no-params"}
+  {:id "obs-guard-params-need-parens" :example "guard-params-need-parens"}
+  {:id "obs-history-all-time" :example "history-all-time"}
+  {:id "obs-v1-datalog-map" :example "v1-datalog-map"}
+  {:id "obs-v1-not-clause" :example "v1-not-clause"}
+  {:id "obs-v1-api-gone" :example "v1-api-gone"}
+  {:id "obs-v1-put-op" :example "v1-put-op"}
+  {:id "obs-v1-match-op" :example "v1-match-op"}
+  {:id "obs-v1-evict-op" :example "v1-evict-op"}
+  {:id "obs-v1-fn-op" :example "v1-fn-op"}
+  {:id "obs-put-fn-removed" :example "put-fn-removed"}
+  {:id "obs-call-removed" :example "call-removed"}
+  {:id "obs-insert-into-removed" :example "insert-into-removed"}
+  {:id "obs-update-removed" :example "update-removed"}
+  {:id "obs-delete-removed" :example "delete-removed"}
+  {:id "obs-erase-removed" :example "erase-removed"}
+  {:id "obs-assert-exists-removed" :example "assert-exists-removed"}
+  {:id "obs-assert-not-exists-removed" :example "assert-not-exists-removed"}
+  {:id "obs-delete-unwritten-table" :example "delete-unwritten-table-fails"}
+
+  ;; --- embedded-node --------------------------------------------------------
+  {:id "obs-autocloseable" :example "node-autocloseable"}
+  {:id "obs-default-servers" :example "default-servers"}
+  {:id "obs-server-nil" :example "server-nil"}
+  {:id "obs-flight-nil" :example "flight-sql-nil-ignored"}
+  {:id "obs-flight-port-refused" :example "flight-sql-port-refused"}
+  {:id "obs-flight-first-map" :example "flight-sql-first-map-ignored"}
+  {:id "obs-flight-require-first" :example "flight-sql-require-first"}
+  {:id "obs-flight-off" :example "flight-sql-off"}
+  {:id "obs-storage-v06" :example "storage-v06"}
+  {:id "obs-block-without-opts" :example "block-without-jvm-opts"}
+  {:id "obs-add-opens-only" :example "block-add-opens-only"}
+  {:id "obs-ledger-from-core" :example "ledger-from-core"}
+  {:id "obs-license-dir" :example "license-dir-and-file"}
+  {:id "obs-tcnative" :example "tcnative-from-flight-sql"}
+  {:id "obs-uber-collision" :example "uber-license-collision"}
+  {:id "obs-uber-default-ledger" :example "uber-default-ledger"}
+  {:id "obs-uber-fixed" :example "uber-fixed-runs"}]}

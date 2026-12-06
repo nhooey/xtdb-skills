@@ -1,13 +1,8 @@
----
-name: xtdb-erase-and-history
-description: What XTDB 2.x keeps in history when you put, patch, delete or erase a document. Every write is a new version carrying the whole document, delete keeps history, erase-docs removes an id's entire history in one table, and there is no partial erase. Also reading a row's history and giving a transaction its own :system-time. Pinned to XTDB v2.2.0; every claim's footnote names where it was read or observed and the XTDB tag it holds since. Use when deleting or erasing data in XTDB 2.x, dropping old versions while keeping the current row, reading a row's history, working out why history grows, when a delete-docs or erase-docs fails with "Table not found", or when setting a transaction's :system-time.
----
-
 # Erase, delete and history (XTDB 2.x)
 
 Written from `xtdb/xtdb` at tag `v2.2.0`.
 Each claim's footnote points at the docs section or source it was read from or at an example in the xtdb-skills eval that shows it on a live node.
-For how erased data leaves disk, see the `xtdb-storage-gc` skill.
+For how erased data leaves disk, see [storage-gc.md](storage-gc.md).
 
 ## Versions
 
@@ -67,16 +62,12 @@ That leaves one version, the re-put document.[^obs-erase-then-put] Erasing *afte
 
 `submit-tx` and `execute-tx` take a `:system-time` that overrides the transaction's system time; their docstrings say it "mustn't be earlier than any previous system-time".[^submit-tx-opts] It must be later: a `:system-time` equal to the latest transaction's is rejected with `invalid-system-time`, as an earlier one is.[^resolver-system-time][^obs-system-time-equal] The source gives the reason: a read basis names a transaction by its system time, so two transactions can't share one.[^resolver-system-time] When writing with explicit times, give each transaction a later one than the last.
 
-## Related skills
+## Related references and skills
 
-When one of these applies and it's in your skill listing, load it without asking.
-If it isn't in your listing, tell the user which skill is missing and ask whether to install it from the same collection this skill came from; don't apply it from memory.
-
-- `xtdb-storage-gc`: when erased data leaves disk, and what the garbage collector never deletes.
-- `xtdb-storage-growth`: why an XTDB 2.x node's storage keeps growing, and which skill answers each cause.
-- `xtdb-history-cost-design`: splitting volatile fields into their own table, so each write's version is smaller.
-- `xtdb-write-path`: what a block and a level-0 file are, and what each block writes.
-- `xtdb-1-to-2`: XTDB 1 transaction operations, evict and transaction functions, and what 2.x has instead.
+- [storage-gc.md](storage-gc.md): when erased data leaves disk, and what the garbage collector never deletes.
+- [history-cost-design.md](history-cost-design.md): splitting volatile fields into their own table, so each write's version is smaller.
+- [write-path.md](write-path.md): what a block and a level-0 file are, and what each block writes.
+- `xtdb-clojure`: XTDB 1 transaction operations, evict and transaction functions, and what 2.x has instead.
 
 [^system-time]: [time-in-xtdb.md § System time, v2.2.0](https://github.com/xtdb/xtdb/blob/v2.2.0/docs/src/content/docs/about/time-in-xtdb.md?plain=1#L35-L81), unchanged since v2.1.0-rc0
 
