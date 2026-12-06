@@ -5,7 +5,7 @@
 ;; waiting :settle-ms after each: 10 rows to :docs, 50 more, and one
 ;; transaction of 120 rows to :docs and 5 to :orders. Each example names one
 ;; fact it checks.
-{:skill "../../skills/xtdb-write-path/SKILL.md"
+{:skill "../../skills/xtdb-storage-growth/references/write-path.md"
 
  :write-path {:image "ghcr.io/xtdb/xtdb:2.2.0"
               :port 15434

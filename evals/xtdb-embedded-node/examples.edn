@@ -11,7 +11,7 @@
 ;;   (xtdb-eval.uber), which builds uberjars of that xtdb-core with
 ;;   tools.build in a JVM of its own and starts a node from one.
 ;; Each example names one fact it checks.
-{:skill "../../skills/xtdb-embedded-node/SKILL.md"
+{:skill "../../skills/xtdb-clojure/references/embedded-node.md"
 
  :example
  [{:id "node-autocloseable" :check :node-autocloseable}

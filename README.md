@@ -74,18 +74,13 @@ Home Manager users can install the aggregate declaratively with `agent-skills-ni
 
 ## Skills in this repo
 
-| Name | Description | Link |
-| --- | --- | --- |
-| xtdb-1-to-2 | What XTDB 1 offered that XTDB 2.x no longer has, and what to write instead: Datalog maps, rules, `or` and `not` clauses, the db value, history and speculative APIs, and transaction functions. | [skills/xtdb-1-to-2](skills/xtdb-1-to-2) |
-| xtdb-embedded-node | Run XTDB 2.x in-process from Clojure: the node map, the JVM options it needs, turning off its servers, building an uberjar of xtdb-core, and storage across releases. | [skills/xtdb-embedded-node](skills/xtdb-embedded-node) |
-| xtdb-erase-and-history | What put, patch, delete and erase keep in XTDB 2.x history, and how to drop a row's history but keep the row. | [skills/xtdb-erase-and-history](skills/xtdb-erase-and-history) |
-| xtdb-history-cost-design | Split a document's volatile fields into their own table so history doesn't store the whole document per change. | [skills/xtdb-history-cost-design](skills/xtdb-history-cost-design) |
-| xtdb-storage-gc | Tune XTDB 2.x's storage garbage collector, on by default since v2.2.0, and what it never deletes. | [skills/xtdb-storage-gc](skills/xtdb-storage-gc) |
-| xtdb-storage-growth | Sort a question about XTDB 2.x storage growing into its causes, and load the skill for each. | [skills/xtdb-storage-growth](skills/xtdb-storage-growth) |
-| xtdb-write-path | How a write reaches storage in XTDB 2.x: the source log, the live index, blocks, and the level-0 files each block writes. | [skills/xtdb-write-path](skills/xtdb-write-path) |
-| xtdb-xtql-queries | Write, read and debug XTQL queries for XTDB 2.x. | [skills/xtdb-xtql-queries](skills/xtdb-xtql-queries) |
+| Name | Description | References | Link |
+| --- | --- | --- | --- |
+| xtdb-clojure | Write, read, and debug XTQL queries for XTDB 2.x; migrate XTDB 1 and early 2.x beta Datalog, APIs, and transaction ops (including conditional `ASSERT` writes); and run embedded, in-process XTDB 2.x nodes from Clojure (JVM options, servers, uberjar `META-INF/license` and `BufferLedger` conflicts, and `v06` storage across releases). | `xtql-queries.md`, `xtdb-1-to-2.md`, `embedded-node.md` | [skills/xtdb-clojure](skills/xtdb-clojure) |
+| xtdb-storage-growth | Diagnose XTDB 2.x storage growth by routing across history versions (put, patch, delete, erase, and `:system-time`), splitting volatile fields into separate tables, the write path (logs, live index, blocks, and level-0 files), and storage garbage collection (tuning, logs, caches, detached databases, and erased data on disk). | `erase-and-history.md`, `history-cost-design.md`, `storage-gc.md`, `write-path.md` | [skills/xtdb-storage-growth](skills/xtdb-storage-growth) |
 
-Each is pinned to XTDB v2.2.0, except `xtdb-storage-growth`, which holds no facts and only routes to the others. `xtdb-1-to-2` also cites 1.24.5, the last XTDB 1 release, for what XTDB 1 did.
+Both umbrella skills are pinned to XTDB v2.2.0.
+`xtdb-clojure` also cites `xtdb/xtdb` 1.24.5 for XTDB 1 behaviour, `apache/arrow-java` v19.0.0 for Arrow internals, and `clojure/tools.build` v0.10.10 for uberjar conflict handling; `xtdb-storage-growth` also cites `apache/kafka` 4.3.1 for Kafka retention defaults.
 
 ## Citing XTDB sources
 

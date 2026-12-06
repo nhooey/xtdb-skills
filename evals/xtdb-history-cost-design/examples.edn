@@ -3,7 +3,7 @@
 ;; write with explicit valid times so as-of reads have a past to read; the
 ;; `:run/…` and :private tables are private to each example (see
 ;; src/xtdb_eval.clj).
-{:skill "../../skills/xtdb-history-cost-design/SKILL.md"
+{:skill "../../skills/xtdb-storage-growth/references/history-cost-design.md"
 
  :example
  [;; --- the skill's examples ------------------------------------------------

@@ -1,0 +1,43 @@
+;; Combined observation index for `skills/xtdb-storage-growth/citations.edn`,
+;; pointing at the examples run by the topic suites under evals/:
+;; xtdb-erase-and-history, xtdb-history-cost-design, xtdb-storage-gc, and
+;; xtdb-write-path. `skill-citations` reads :example ids from here and their
+;; release history from the sibling releases.edn.
+{:example
+ [{:id "identical-put-adds-version"}
+  {:id "put-stores-whole-document"}
+  {:id "patch-adds-whole-version"}
+  {:id "history-of-id"}
+  {:id "delete-hides-current"}
+  {:id "delete-keeps-history"}
+  {:id "erase-removes-all-versions"}
+  {:id "erase-is-per-table"}
+  {:id "erase-then-put"}
+  {:id "put-then-erase"}
+  {:id "delete-unwritten-table-fails"}
+  {:id "erase-unwritten-table-fails"}
+  {:id "unwritten-table-fails-whole-tx"}
+  {:id "delete-absent-id-commits"}
+  {:id "from-unwritten-table-empty"}
+  {:id "system-time-equal-rejected"}
+  {:id "whole-document-versions"}
+  {:id "split-volatile-versions"}
+  {:id "split-stable-versions"}
+  {:id "split-as-of"}
+  {:id "split-missing-half"}
+  {:id "split-left-join"}
+  {:id "gc-deletes-superseded"}
+  {:id "gc-yaml-starts"}
+  {:id "gc-off-idle"}
+  {:id "gc-legacy-interval-refused"}
+  {:id "gc-keeps-recent-blocks"}
+  {:id "gc-keeps-l0"}
+  {:id "gc-log-untouched"}
+  {:id "clj-interval-ignored"}
+  {:id "replica-log-per-open"}
+  {:id "replica-log-idle"}
+  {:id "wp-below-block"}
+  {:id "wp-block-at-rows"}
+  {:id "wp-l0-pair"}
+  {:id "wp-tx-not-split"}
+  {:id "wp-l0-per-table"}]}

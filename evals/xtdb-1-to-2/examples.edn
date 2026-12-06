@@ -9,7 +9,7 @@
 ;; error containing :expect-error, or :absent-vars, XTDB 1 API functions
 ;; that must not resolve in the XTDB 2.x client. A new XTDB release that
 ;; brings one of them back fails here.
-{:skill "../../skills/xtdb-1-to-2/SKILL.md"
+{:skill "../../skills/xtdb-clojure/references/xtdb-1-to-2.md"
 
  :example
  [;; --- the skill's examples ------------------------------------------------

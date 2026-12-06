@@ -53,11 +53,13 @@
       (is (empty? missing)))))
 
 (deftest every-eval-suite-points-at-a-skill
-  (doseq [suite (fs/list-dir (fs/path root "evals"))
-          :let [f (fs/path suite "examples.edn")]
-          :when (fs/exists? f)
-          :let [{:keys [skill]} (edn/read-string {:default (fn [_ v] v)} (slurp (str f)))
-                target (fs/normalize (fs/path suite skill))]]
-    (testing (str f)
-      (is (fs/exists? target))
-      (is (= (str (fs/path root "skills" (fs/file-name suite) "SKILL.md")) (str target))))))
+  (let [skills-root (str (fs/path root "skills"))]
+    (doseq [suite (fs/list-dir (fs/path root "evals"))
+            :let [f (fs/path suite "examples.edn")]
+            :when (fs/exists? f)
+            :let [{:keys [skill]} (edn/read-string {:default (fn [_ v] v)} (slurp (str f)))
+                  target (fs/normalize (fs/path suite skill))]]
+      (testing (str f)
+        (is (fs/exists? target))
+        (is (.startsWith (str target) (str skills-root "/")))
+        (is (.endsWith (str target) ".md"))))))

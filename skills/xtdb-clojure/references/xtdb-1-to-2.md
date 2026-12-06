@@ -1,15 +1,10 @@
----
-name: xtdb-1-to-2
-description: What XTDB 1 and the early 2.x betas offered that XTDB 2.x no longer has, and what to write instead, so code recalled from XTDB 1 isn't copied into a 2.x project. Pinned to XTDB v2.2.0 and, for XTDB 1, to 1.24.5; every claim's footnote names where it was read or observed and the XTDB tag it holds since. Use when porting or reviewing XTDB 1 code; when code uses XTDB 1's API or Datalog (`{:find … :where …}` maps, `:rules`, `or`, `or-join`, `not`, `not-join`, `get-attr`, `pull-many`, `xt/db`, `open-db`, `open-q`, `entity-history`, `with-tx`, `::xt/put`, `::xt/match`, `::xt/evict`, `::xt/fn`, `crux.api`); for a conditional write (insert or update only if a query holds, `ASSERT`); or when code uses the removed 2.x ops `:put-fn`, `:call`, `:insert-into`, `:update`, `:delete`, `:erase`, `:assert-exists` or `:assert-not-exists`.
----
-
 # Coming from XTDB 1 (XTDB 2.x)
 
 Written from `xtdb/xtdb` at tag `v2.2.0`, and at `1.24.5`, the last 1.x release, for what XTDB 1 did.
 Each footnote cites a span of one of them, or an example in the xtdb-skills eval that a live 2.2.0 node rejects; a release that brings a feature back fails that example.
 
 A model's memory of XTDB is mostly XTDB 1, whose API and query language 2.x replaced.
-Check each XTDB call against this list before writing it, and write queries with `xtdb-xtql-queries`.
+Check each XTDB call against this list before writing it, and write queries with [xtql-queries.md](xtql-queries.md).
 
 ## Versions
 
@@ -23,7 +18,7 @@ If every footnote on a claim starts after that version, or names it under "diffe
 - **Datalog maps.**
   XTDB 1's `q` took a Datalog query as a map, vector or string.[^v1-q] XTDB 2's `xt/q` throws `:unknown-query-type` for a map;[^unknown-query-type][^obs-v1-datalog-map] its queries are XTQL lists, from `from`, `rel`, `unify` and `->`.[^grammar]
 - **Rules, recursive or not.**
-  XTDB 1 rules were named clauses, and a rule could invoke itself.[^v1-rules][^v1-recursive-rules] XTQL has no rule operator: an unknown operator fails with `:xtql/unknown-query-op`.[^unknown-query-op][^obs-v1-rules] There's no XTQL replacement; `xtdb-xtql-queries`' "Graphs and recursion" shows fixed-depth and client-side traversals.
+  XTDB 1 rules were named clauses, and a rule could invoke itself.[^v1-rules][^v1-recursive-rules] XTQL has no rule operator: an unknown operator fails with `:xtql/unknown-query-op`.[^unknown-query-op][^obs-v1-rules] There's no XTQL replacement; [xtql-queries.md](xtql-queries.md)'s "Graphs and recursion" shows fixed-depth and client-side traversals.
 - **`or` and `not` clauses.**
   XTDB 1 had `or` and `not` clauses,[^v1-or][^v1-not] but neither is an XTQL unify clause, and both fail with `:xtql/unknown-unify-clause`.[^unknown-unify-clause][^obs-v1-or-clause][^obs-v1-not-clause] Write `or` and `not` as boolean functions inside `where`,[^boolean-fns][^obs-or-in-where] and a "no matching row" test as `(not (exists? …))`:[^subqueries]
 
@@ -41,7 +36,7 @@ If every footnote on a claim starts after that version, or names it under "diffe
 - **`pull` and `pull-many`.**
   XTDB 1's API fetched one or many entities by a projection spec.[^v1-pull][^v1-pull-many] In XTDB 2 they're subquery expressions inside a query, `pull` for one row and `pull*` for many,[^subquery-forms] and `xtdb.api` has no `pull` or `pull-many`.[^obs-v1-api-gone]
 - **The db value: `db`, `open-db` and its valid time.**
-  XTDB 1 queried a db snapshot, which could be taken as of a valid time.[^v1-db] XTDB 2 has no db value (`xtdb.api` has no `db` or `open-db`);[^obs-v1-api-gone] `xt/q` takes the node, with `:snapshot-token` (a transaction) or `:snapshot-time` (an instant) to bound the transactions it sees, and `:current-time` as options,[^q-opts] and each `from` takes its own `:for-valid-time` and `:for-system-time`.[^temporal-filters] `xtdb-xtql-queries`' "Query options" says how the two times combine.
+  XTDB 1 queried a db snapshot, which could be taken as of a valid time.[^v1-db] XTDB 2 has no db value (`xtdb.api` has no `db` or `open-db`);[^obs-v1-api-gone] `xt/q` takes the node, with `:snapshot-token` (a transaction) or `:snapshot-time` (an instant) to bound the transactions it sees, and `:current-time` as options,[^q-opts] and each `from` takes its own `:for-valid-time` and `:for-system-time`.[^temporal-filters] [xtql-queries.md](xtql-queries.md)'s "Query options" says how the two times combine.
 - **`entity-history`.**
   XTDB 1 read an entity's versions with `entity-history`;[^v1-history] XTDB 2 has none,[^obs-v1-api-gone] and a `from` with `:for-valid-time :all-time` returns every version:[^temporal-filters][^obs-history-all-time]
 
@@ -62,9 +57,9 @@ If every footnote on a claim starts after that version, or names it under "diffe
   `::xt/put`, `::xt/match`, `::xt/evict` and `::xt/fn` all fail with `:xtql/unknown-tx-op`.[^unknown-tx-op][^obs-v1-put-op][^obs-v1-match-op][^obs-v1-evict-op][^obs-v1-fn-op] XTDB 2's operations are `:put-docs`, `:patch-docs`, `:delete-docs` and `:erase-docs`, each naming its table.[^tx-ops]
 - **Deleting by id alone.**
   XTDB 1's delete took a document id,[^v1-delete] with no table to name.
-  A 2.x `:delete-docs` names its table, and fails with "Table not found" if nothing has written to that table yet.[^tx-ops][^obs-delete-unwritten-table] `xtdb-erase-and-history` says what to do instead.
+  A 2.x `:delete-docs` names its table, and fails with "Table not found" if nothing has written to that table yet.[^tx-ops][^obs-delete-unwritten-table] `xtdb-storage-growth` (its erase and history reference) says what to do instead.
 - **Evict.**
-  XTDB 1's evict removed every version of a document;[^v1-evict] `:erase-docs` is its replacement.[^erase-docs] `xtdb-erase-and-history` covers it.
+  XTDB 1's evict removed every version of a document;[^v1-evict] `:erase-docs` is its replacement.[^erase-docs] `xtdb-storage-growth` (its erase and history reference) covers it.
 - **Match.**
   XTDB 1's match stopped the transaction if an entity didn't match a document.[^v1-match] The 2.x `:assert-exists` and `:assert-not-exists` ops are removed too;[^assert-exists-removed][^assert-not-exists-removed][^obs-assert-exists-removed][^obs-assert-not-exists-removed] write an XTQL guard instead, under "Conditional writes" below.
 - **Transaction functions.**
@@ -102,13 +97,10 @@ Writes computed from a query, and DML generally, are SQL these skills don't cove
 
 In XTDB 1, a query was data, a map, vector or string,[^v1-q] and a transaction function could query the in-transaction db.[^v1-tx-fn-db] In XTDB 2, an XTQL query is still a Clojure form, which `xt/q` prints into a SQL `XTQL ($$ … $$)` call,[^xtql-sql] and `xt/template` builds one with `~` and `~@` like a syntax quote.[^template] Inside a transaction, a query runs only as an `ASSERT` guard: transaction functions are gone.[^put-fn-removed][^call-removed]
 
-## Related skills
+## Related references and skills
 
-When one of these applies and it's in your skill listing, load it without asking.
-If it isn't in your listing, tell the user which skill is missing and ask whether to install it from the same collection this skill came from; don't apply it from memory.
-
-- `xtdb-xtql-queries`: writing the XTQL that replaces a Datalog query, including graph traversals without rules.
-- `xtdb-erase-and-history`: what `:put-docs`, `:delete-docs` and `:erase-docs` keep in history, and reading it.
+- [xtql-queries.md](xtql-queries.md): writing the XTQL that replaces a Datalog query, including graph traversals without rules.
+- `xtdb-storage-growth`: what `:put-docs`, `:delete-docs` and `:erase-docs` keep in history, and reading it.
 
 [^assert-exists-removed]: [tx_ops.clj `(defmethod parse-tx-op :assert-exists`, v2.2.0](https://github.com/xtdb/xtdb/blob/v2.2.0/api/src/main/clojure/xtdb/tx_ops.clj#L133-L137), unchanged since v2.2.0-beta1; differs in v2.1.1
 

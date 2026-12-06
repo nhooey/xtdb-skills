@@ -1,13 +1,8 @@
----
-name: xtdb-history-cost-design
-description: Keep XTDB 2.x history small by splitting a document's fast-changing fields into their own table under the same `:xt/id`, so a price or stock change doesn't store the whole document again, and read the halves back as of a time with `unify`. Pinned to XTDB v2.2.0; every claim's footnote names where it was read or observed and the XTDB tag it holds since. Use when designing XTDB 2.x tables for large documents with a few volatile fields, when storage grows faster than the data, or when reading a split entity back as of a time.
----
-
 # Splitting volatile fields (XTDB 2.x)
 
 Written from `xtdb/xtdb` at tag `v2.2.0`.
 Each claim's footnote points at the docs section it was read from or at an example in the xtdb-skills eval that shows it on a live node.
-For what each write keeps, see the `xtdb-erase-and-history` skill.
+For what each write keeps, see [erase-and-history.md](erase-and-history.md).
 
 ## Versions
 
@@ -49,15 +44,11 @@ Each `from` picks the version current at `t` in its own table, so the result is 
        (left-join (from :product-prices [{:xt/id id} price]) [id price]))
 ```
 
-## Related skills
+## Related references
 
-When one of these applies and it's in your skill listing, load it without asking.
-If it isn't in your listing, tell the user which skill is missing and ask whether to install it from the same collection this skill came from; don't apply it from memory.
-
-- `xtdb-erase-and-history`: what each put, patch, delete and erase keeps in history.
-- `xtdb-storage-growth`: why an XTDB 2.x node's storage keeps growing, and which skill answers each cause.
-- `xtdb-storage-gc`: what the garbage collector deletes, and what it never does.
-- `xtdb-write-path`: what a block and a level-0 file are, and what each block writes.
+- [erase-and-history.md](erase-and-history.md): what each put, patch, delete and erase keeps in history.
+- [storage-gc.md](storage-gc.md): what the garbage collector deletes, and what it never does.
+- [write-path.md](write-path.md): what a block and a level-0 file are, and what each block writes.
 
 [^atomic-txs]: [txs-in-xtdb.md line 11, v2.2.0](https://github.com/xtdb/xtdb/blob/v2.2.0/docs/src/content/docs/about/txs-in-xtdb.md?plain=1#L11-L11), unchanged since v2.1.0-rc0
 

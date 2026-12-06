@@ -1,14 +1,9 @@
----
-name: xtdb-embedded-node
-description: Run XTDB 2.x as an embedded, in-process node from Clojure, covering xtdb-core on the classpath, the JVM options it needs, `xtdb.node/start-node` with a node map, closing it with `with-open`, turning off its servers, building an uberjar of xtdb-core, and storage across releases. Pinned to XTDB v2.2.0; every claim's footnote names where it was read or observed and the XTDB tag it holds since. Use when starting an XTDB node inside a Clojure app, test or REPL; when a node stops ingesting with "sun.misc.Unsafe or java.nio.DirectByteBuffer.<init>(long, int) not available"; when turning off its Postgres-wire or Flight SQL server (:server nil, :flight-sql); when an uberjar of xtdb-core fails on a case-insensitive filesystem such as macOS's with "Cannot write META-INF/license/... as parent dir is a file from another lib"; when two copies of org.apache.arrow.memory.BufferLedger clash; or when asking whether a node's `v06` storage carries over between releases.
----
-
 # The embedded node (XTDB 2.x)
 
 Written from `xtdb/xtdb` at tag `v2.2.0`.
-Each footnote cites the docs or source, or the xtdb-skills eval's `storage` command, which for this skill starts nodes of the classpath's xtdb-core in its own JVM and in new ones, reads the classpath, and builds uberjars with tools.build; no container runs.
+Each footnote cites the docs or source, or the xtdb-skills eval's `storage` command, which for this reference starts nodes of the classpath's xtdb-core in its own JVM and in new ones, reads the classpath, and builds uberjars with tools.build; no container runs.
 Arrow's own code cites `apache/arrow-java` at `v19.0.0`, and tools.build cites `clojure/tools.build` at `v0.10.10`.
-What blocks write and when is in the `xtdb-write-path` skill, and the `:compactor` and `:garbage-collector` keys are in the `xtdb-storage-gc` skill.
+What blocks write and when, and the `:compactor` and `:garbage-collector` keys, are in the `xtdb-storage-growth` skill.
 
 ## Versions
 
@@ -53,9 +48,9 @@ In a JVM without any of them, on Java 21, a node started and took a transaction,
 | `:storage` | `[:in-memory]`, `[:local {:path …}]` or `[:remote {:object-store …}]`[^clj-storage] | in memory[^config-storage-default] |
 | `:server` | the Postgres-wire server's options, or `nil` for none[^clj-server][^server-nil] | on[^config-server-default] |
 | `:flight-sql` | the Flight SQL server's options; see below[^clj-flight][^flight-clj] | on[^config-flight-default] |
-| `:indexer` | `{:rows-per-block … :flush-duration …}` and more[^clj-indexer]; see `xtdb-write-path` | — |
-| `:compactor` | `{:threads n}`[^clj-compactor]; see `xtdb-storage-gc` | — |
-| `:garbage-collector` | see `xtdb-storage-gc`[^clj-gc] | — |
+| `:indexer` | `{:rows-per-block … :flush-duration …}` and more[^clj-indexer]; see `xtdb-storage-growth` | — |
+| `:compactor` | `{:threads n}`[^clj-compactor]; see `xtdb-storage-growth` | — |
+| `:garbage-collector` | see `xtdb-storage-growth`[^clj-gc] | — |
 
 So a node map with only `:log` and `:storage` still opens two servers.
 The Postgres-wire server binds the loopback address[^server-host] on a port chosen at startup,[^server-port] and the Flight SQL server binds `127.0.0.1`;[^flight-host] a node from `{}` listened on both, each on a port of its own.[^obs-default-servers]
@@ -132,20 +127,15 @@ That uberjar held xtdb-core's `BufferLedger.class`, and a node started from it, 
 
 ## Storage across releases
 
-A node writes its files under a directory named for the storage version,[^storage-root] which is 6,[^storage-version] so a node with `:storage [:local {:path "data/storage"}]` writes under `data/storage/v06/`.[^obs-storage-v06] The `xtdb-write-path` skill covers how the name is formed and what goes under it.
+A node writes its files under a directory named for the storage version,[^storage-root] which is 6,[^storage-version] so a node with `:storage [:local {:path "data/storage"}]` writes under `data/storage/v06/`.[^obs-storage-v06] The `xtdb-storage-growth` skill (its write-path reference) covers how the name is formed and what goes under it.
 The source says to bump the version if the storage format changes in a backwards-incompatible way;[^storage-bump] the version's footnote says since which tag it has read 6.
 
 The source also keeps a single-partition database's files at the same keys as before multi-partition databases,[^single-partition-keys] and must keep doing so,[^single-partition-layout] because an older version resolves against the unmarked root: writing under `parts/0/` would leave a rollback with nothing to read.[^rollback-reads] Before moving a node's storage to another release, compare the two releases' storage versions.
 
-## Related skills
+## Related references and skills
 
-When one of these applies and it's in your skill listing, load it without asking.
-If it isn't in your listing, tell the user which skill is missing and ask whether to install it from the same collection this skill came from; don't apply it from memory.
-
-- `xtdb-write-path`: what a block is, when one is cut, and the files it writes under the storage-version directory.
-- `xtdb-storage-gc`: the `:garbage-collector` and `:compactor` keys of a node map, and what the collector deletes.
-- `xtdb-storage-growth`: why an XTDB 2.x node's storage keeps growing, and which skill answers each cause.
-- `xtdb-xtql-queries`: writing the XTQL queries an embedded node runs with `xt/q`.
+- [xtql-queries.md](xtql-queries.md): writing the XTQL queries an embedded node runs with `xt/q`.
+- `xtdb-storage-growth`: blocks, level-0 files, the `:garbage-collector` and `:compactor` keys of a node map, and why storage grows.
 
 [^arrow-version]: [libs.versions.toml line 3, v2.2.0](https://github.com/xtdb/xtdb/blob/v2.2.0/gradle/libs.versions.toml#L3-L3), unchanged since v2.2.0-beta1; differs in v2.1.1
 

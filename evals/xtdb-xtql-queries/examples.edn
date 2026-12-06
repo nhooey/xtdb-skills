@@ -7,7 +7,7 @@
 ;; :observed footnote (see its citations.edn), so a new XTDB release that
 ;; changes it fails here. :args fill a `fn` query's parameters. Each
 ;; example expects either :expected rows or an :expect-error substring.
-{:skill "../../skills/xtdb-xtql-queries/SKILL.md"
+{:skill "../../skills/xtdb-clojure/references/xtql-queries.md"
 
  :example
  [;; --- the skill's examples ------------------------------------------------
