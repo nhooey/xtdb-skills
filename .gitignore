@@ -15,3 +15,6 @@
 
 # Clojure CLI classpath cache for the evals.
 /evals/.cpcache/
+
+/.direnv/
+/.envrc.local
