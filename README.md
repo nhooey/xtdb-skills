@@ -45,7 +45,8 @@ Home Manager users can install the aggregate declaratively with `agent-skills-ni
 
 ## Development
 
-`nix develop` (or direnv) enters the `xtdb-skills` devShell. On startup it reconciles the skill set pinned in the `skills-devshell/` sub-flake, agent-skills-nixpkgs' `skill-collections` combination with no additions, into `.claude/skills/` at project scope, so those skills never become inputs of the root flake.
+`nix develop` (or direnv) enters the `xtdb-skills` devShell.
+Project AI skills are declared in `.agents/skills.yaml` (`skill-collections` from `agent-skills-nixpkgs`) and reconciled with `nix run github:nhooey/agent-skills-nix#reconcile`.
 
 `nix fmt` formats with treefmt (nixfmt, shfmt, yamlfmt).
 
@@ -69,8 +70,6 @@ Home Manager users can install the aggregate declaratively with `agent-skills-ni
 | `fmt` | `nix fmt` |
 | `update-flake` | Update every flake input and rewrite `flake.lock` |
 | `skill-citations` | Lock, verify or drift-check a skill's citations (see [Citing XTDB sources](#citing-xtdb-sources)) |
-| `update-skills-devshell` | Bump the `skills-devshell/` sub-flake's lock, which pins agent-skills-nixpkgs' `skill-collections` combination |
-| `reap-skills` | Remove every skill this dev shell installed into `.claude/skills/` |
 
 ## Skills in this repo
 

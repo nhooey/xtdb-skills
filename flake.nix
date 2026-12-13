@@ -3,15 +3,11 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    systems.url = "github:nix-systems/default";
     flake-parts = {
       url = "github:hercules-ci/flake-parts";
       inputs.nixpkgs-lib.follows = "nixpkgs";
     };
-    treefmt-nix = {
-      url = "github:numtide/treefmt-nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    systems.url = "github:nix-systems/default";
     # `agent-skills-nix` is the builder library, not a skill — it turns skill
     # directories into installable flakes and aggregates them.
     agent-skills-nix = {
@@ -21,6 +17,20 @@
         systems.follows = "systems";
         flake-parts.follows = "flake-parts";
         treefmt-nix.follows = "treefmt-nix";
+      };
+    };
+    devshell = {
+      url = "github:numtide/devshell";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    document-skills = {
+      url = "github:nhooey/document-skills";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        systems.follows = "systems";
+        flake-parts.follows = "flake-parts";
+        treefmt-nix.follows = "treefmt-nix";
+        agent-skills-nix.follows = "agent-skills-nix";
       };
     };
     # The `skill-citations` tool and the `citations-<skill>` checks.
@@ -34,15 +44,9 @@
         agent-skill-flake.follows = "agent-skills-nix";
       };
     };
-    document-skills = {
-      url = "github:nhooey/document-skills";
-      inputs = {
-        nixpkgs.follows = "nixpkgs";
-        systems.follows = "systems";
-        flake-parts.follows = "flake-parts";
-        treefmt-nix.follows = "treefmt-nix";
-        agent-skills-nix.follows = "agent-skills-nix";
-      };
+    treefmt-nix = {
+      url = "github:numtide/treefmt-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
   };
 
@@ -75,16 +79,9 @@
     flake-parts.lib.mkFlake { inherit inputs; } {
       systems = import inputs.systems;
       imports = [
-        # Bundles numtide/devshell + the motd, install-skills startup, and the
-        # standard (ci/dev/maintenance) + skills command lists. The runtime
-        # `skills-devshell/` sub-flake is reconciled by the module's startup.
-        inputs.agent-skills-nix.flakeModules.devshellSkills
+        inputs.devshell.flakeModule
         inputs.treefmt-nix.flakeModule
       ];
-
-      # The module defaults already target `skills-devshell/` at project scope
-      # with reconcile/purge, so only the devShell name differs from stock.
-      agent-skills-nix.devshellSkills.name = "xtdb-skills";
 
       # Expose the declarative reconcile one-liner (system -> shell snippet at
       # --scope=project) so downstream consumers can install this pack with
@@ -160,31 +157,57 @@
                   '';
             };
 
-          # The devShell (motd, install-skills startup reconciling the
-          # `skills-devshell/` sub-flake, and the standard + skills command
-          # lists) comes from the imported devshellSkills module; this adds
-          # the repository's own tool and the citation checker.
-          devshells.default.commands = [
-            {
-              category = "dev";
-              name = "xtdb-skills";
-              help = "run the unit tests, the evals and their XTDB node, the release sweep or the drift report";
-              package = xtdb-skills;
-            }
-            {
-              category = "skills";
-              name = "skill-citations";
-              help = "lock, verify or drift-check a skill's upstream citations";
-              package = skill-citations;
-            }
-          ];
+          devshells.default = {
+            name = "xtdb-skills";
+            motd = "Entered the xtdb-skills dev shell. Run 'menu' to list commands.";
 
-          # Babashka runs the repo scripts; the Clojure CLI runs the evals,
-          # which talk to an XTDB node through the XTDB client.
-          devshells.default.packages = [
-            pkgs.babashka
-            pkgs.clojure
-          ];
+            # Babashka runs the repo scripts; the Clojure CLI runs the evals,
+            # which talk to an XTDB node through the XTDB client.
+            packages = [
+              pkgs.babashka
+              pkgs.clojure
+            ];
+
+            commands = [
+              # ci
+              {
+                category = "ci";
+                name = "check";
+                help = "run nix flake check";
+                command = "nix flake check";
+              }
+
+              # dev
+              {
+                category = "dev";
+                name = "fmt";
+                help = "format the repository with treefmt";
+                command = "nix fmt";
+              }
+              {
+                category = "dev";
+                name = "xtdb-skills";
+                help = "run the unit tests, the evals and their XTDB node, the release sweep or the drift report";
+                package = xtdb-skills;
+              }
+
+              # maintenance
+              {
+                category = "maintenance";
+                name = "update-flake";
+                help = "update flake.lock";
+                command = "nix flake update";
+              }
+
+              # skills
+              {
+                category = "skills";
+                name = "skill-citations";
+                help = "lock, verify or drift-check a skill's upstream citations";
+                package = skill-citations;
+              }
+            ];
+          };
 
           treefmt = {
             projectRootFile = "flake.nix";
