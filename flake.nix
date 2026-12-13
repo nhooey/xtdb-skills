@@ -16,17 +16,30 @@
     # directories into installable flakes and aggregates them.
     agent-skills-nix = {
       url = "github:nhooey/agent-skills-nix";
-      inputs.nixpkgs.follows = "nixpkgs";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        systems.follows = "systems";
+        flake-parts.follows = "flake-parts";
+        treefmt-nix.follows = "treefmt-nix";
+      };
     };
     # The `skill-citations` tool and the `citations-<skill>` checks.
     skill-authoring-skills = {
       url = "github:nhooey/skill-authoring-skills";
-      inputs.nixpkgs.follows = "nixpkgs";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        systems.follows = "systems";
+        flake-parts.follows = "flake-parts";
+        treefmt-nix.follows = "treefmt-nix";
+        agent-skill-flake.follows = "agent-skills-nix";
+      };
     };
     document-skills = {
       url = "github:nhooey/document-skills";
       inputs = {
         nixpkgs.follows = "nixpkgs";
+        systems.follows = "systems";
+        flake-parts.follows = "flake-parts";
         treefmt-nix.follows = "treefmt-nix";
         agent-skills-nix.follows = "agent-skills-nix";
       };
