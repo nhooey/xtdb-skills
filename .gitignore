@@ -4,7 +4,7 @@
 /skills/*/result
 /skills/*/result-*
 
-# Project-scope skills the dev-shell reconcile hook installs; the skills'
+# Project-scope skills reconciled from .agents/skills.yaml; the skills'
 # preferences files beside them are the project's own.
 /.agents/skills/*
 !/.agents/skills/*.preferences.md
