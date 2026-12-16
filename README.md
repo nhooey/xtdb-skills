@@ -101,7 +101,8 @@ skill-citations pairs  skills/<skill>                # each citing passage besid
 
 `nix flake check` runs `verify` for every skill with a lock, as `checks.<system>.citations-<skill>` from that flake's `lib.citationChecks`, fetching only the cited files at the locked commits.
 
-Every Monday, `.github/workflows/citation-drift.yml` runs `xtdb-skills drift` through the flake's `xtdb-skills` app, which runs `skill-citations drift --to latest` for each skill, pre-release tags included. While any cited span differs, it keeps one open issue holding the latest report and the steps to bump. `drift` skips the observed footnotes, so a bump also moves the eval's XTDB image and client to the new version and re-runs `xtdb-skills eval examples` and `xtdb-skills eval storage`.
+`xtdb-skills drift` runs `skill-citations drift --to latest` for each skill, pre-release tags included.
+`drift` skips the observed footnotes, so a bump also moves the eval's XTDB image and client to the new version and re-runs `xtdb-skills eval examples` and `xtdb-skills eval storage`.
 
 ## Measuring a skill
 
