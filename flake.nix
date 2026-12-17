@@ -25,7 +25,7 @@
         nixpkgs.follows = "nixpkgs";
         systems.follows = "systems";
         flake-parts.follows = "flake-parts";
-        agent-skill-flake.follows = "agent-skills-nix";
+        agent-skills-nix.follows = "agent-skills-nix";
       };
     };
   };
