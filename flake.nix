@@ -39,7 +39,7 @@
     }@inputs:
     let
       # The skills this repo outputs: every skill under ./skills built into
-      # per-skill packages plus the base install/preview apps.  The `name`
+      # per-skill packages.  The `name`
       # argument names the aggregate "all" bundle by owner + topic rather than
       # letting it default to the owner-wide `agent-skills-nhooey-all`.  That
       # owner-all is unresolvable — no single repo holds all of nhooey's skills
@@ -78,12 +78,6 @@
         };
       };
 
-      # Expose the declarative reconcile one-liner (system -> shell snippet at
-      # --scope=project) so downstream consumers can install this pack with
-      # the same idiom the aggregate flakes use, instead of reaching into
-      # apps.reconcile.program and appending the scope flag.
-      flake.reconcileScript = base.reconcileScript;
-
       perSystem =
         { pkgs, system, ... }:
         let
@@ -113,7 +107,7 @@
           # `skill-citations` and `xtdb-skills` are apps as well as dev-shell
           # commands, so callers can run them at the versions this flake locks
           # without entering the shell.
-          apps = base.apps.${system} // {
+          apps = {
             inherit (skill-authoring-skills.apps.${system}) skill-citations;
             xtdb-skills = {
               type = "app";
