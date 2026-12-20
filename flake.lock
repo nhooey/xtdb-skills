@@ -87,11 +87,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797378277,
-        "narHash": "sha256-VM0L9yUTnveLdfGWV5R5aIRA9YHCHIA5HyFEEJOLbnU=",
+        "lastModified": 1797805962,
+        "narHash": "sha256-cA0oRVWvGJDGwNehgv90sC04SVfpOr3UlqLyDl0R19g=",
         "owner": "nhooey",
         "repo": "skill-authoring-skills",
-        "rev": "7a6b040f8508321b046fd77657a75a326b5d0049",
+        "rev": "865d8d93c22572350206e9ed0851399ace0beba0",
         "type": "github"
       },
       "original": {
