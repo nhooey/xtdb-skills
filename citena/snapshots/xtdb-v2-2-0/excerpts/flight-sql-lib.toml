@@ -1,0 +1,1 @@
+arrow-flight-sql = { group = "org.apache.arrow", name = "flight-sql", version.ref = "arrow" }

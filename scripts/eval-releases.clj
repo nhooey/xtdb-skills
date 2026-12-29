@@ -15,7 +15,8 @@
 ;; refuses a suite's config, is recorded as untested, not failed.
 ;;
 ;; Writes evals/SUITE/releases.edn: {:tags [[tag status]...] :results
-;; {id [[tag status]...]}}, in release order. `skill-citations lock` reads it.
+;; {id [[tag status]...]}}, in release order. Run `xtdb-skills sync-ledgers`
+;; afterward to update citena/ledgers/*.yaml and experiment witness hashes.
 ;; With --tags, it merges into the file instead: each tag run replaces that
 ;; tag's status and results, unless the run left it untested and the file
 ;; has it, and every other tag keeps what the file has.
@@ -53,7 +54,10 @@
   "Every 2.x tag of xtdb/xtdb in release order."
   []
   (let [git-dir (str (or (System/getenv "XDG_CACHE_HOME") (str (fs/home) "/.cache"))
-                     "/skill-citations/github.com/xtdb/xtdb.git")
+                     "/xtdb-skills/github.com/xtdb/xtdb.git")
+        _ (when-not (fs/exists? git-dir)
+            (fs/create-dirs (fs/parent git-dir))
+            (sh "git" "init" "--bare" "--quiet" git-dir))
         _ (sh "git" "--git-dir" git-dir "fetch" "--quiet" "--tags" "--force"
               "https://github.com/xtdb/xtdb.git")
         out (:out (sh "git" "--git-dir" git-dir "for-each-ref" "--sort=creatordate"
@@ -206,7 +210,7 @@
                                      (merge-record (edn/read-string (slurp f)) rec (map :tag every-tag))
                                      rec)]
         (spit f (str ";; Written by scripts/eval-releases.clj: each tag's status, and each example's\n"
-                     ";; result on every tag it ran on. `skill-citations lock` reads it.\n"
+                     ";; result on every tag it ran on. `xtdb-skills sync-ledgers` syncs citena/ledgers/.\n"
                      (pr-str {:tags tags :results results})
                      "\n"))
         (println "wrote" f)))))

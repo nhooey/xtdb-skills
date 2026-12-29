@@ -1,0 +1,1 @@
+Evicts a document from XTDB. Historical versions of the document will no longer be available.

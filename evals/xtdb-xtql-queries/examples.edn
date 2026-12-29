@@ -4,7 +4,7 @@
 ;; block in :skill is preceded by `<!-- xtql-example: id… -->`, one id per
 ;; top-level form, and the form is the query. An example with :query is an
 ;; observation: behaviour no source states, which the skill cites as an
-;; :observed footnote (see its citations.edn), so a new XTDB release that
+;; observed footnote (tracked in citena/ledgers/xtdb-clojure.yaml), so a new XTDB release that
 ;; changes it fails here. :args fill a `fn` query's parameters. Each
 ;; example expects either :expected rows or an :expect-error substring.
 {:skill "../../skills/xtdb-clojure/references/xtql-queries.md"

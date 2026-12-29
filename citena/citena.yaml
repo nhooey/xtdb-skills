@@ -1,0 +1,8 @@
+drift:
+  strict: true
+  watch_gaps: true
+policy:
+  forbid_unused_witnesses: true
+  require_public: true
+privacy:
+  show_private: false

@@ -1,0 +1,13 @@
+data class GarbageCollectorConfig(
+    /**
+     * Gates the leader's auto-signal at block boundaries; explicit `awaitNoGarbage()` always runs.
+     */
+    var enabled: Boolean = true,
+
+    var blocksToKeep: Int = 10,
+    var garbageLifetime: Duration = Duration.ofHours(24),
+) {
+    fun enabled(enabled: Boolean) = apply { this.enabled = enabled }
+    fun blocksToKeep(blocksToKeep: Int) = apply { this.blocksToKeep = blocksToKeep }
+    fun garbageLifetime(garbageLifetime: Duration) = apply { this.garbageLifetime = garbageLifetime }
+}

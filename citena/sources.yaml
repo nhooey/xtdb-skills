@@ -1,0 +1,4007 @@
+schema_version: 1
+works:
+  xtdb-v2-2-0:
+    work_id: xtdb-v2-2-0
+    title: XTDB v2.2.0
+    url: https://github.com/xtdb/xtdb/tree/v2.2.0
+    authors:
+      - XTDB Contributors
+  xtdb-1-24-5:
+    work_id: xtdb-1-24-5
+    title: XTDB 1.24.5
+    url: https://github.com/xtdb/xtdb/tree/1.24.5
+    authors:
+      - XTDB Contributors
+  arrow-java-v19-0-0:
+    work_id: arrow-java-v19-0-0
+    title: Apache Arrow Java v19.0.0
+    url: https://github.com/apache/arrow-java/tree/v19.0.0
+    authors:
+      - Apache Arrow Contributors
+  tools-build-v0-10-10:
+    work_id: tools-build-v0-10-10
+    title: clojure/tools.build v0.10.10
+    url: https://github.com/clojure/tools.build/tree/v0.10.10
+    authors:
+      - Clojure Contributors
+  kafka-4-3-1:
+    work_id: kafka-4-3-1
+    title: Apache Kafka 4.3.1
+    url: https://github.com/apache/kafka/tree/4.3.1
+    authors:
+      - Apache Kafka Contributors
+  xtdb-skills-evals:
+    work_id: xtdb-skills-evals
+    title: xtdb-skills empirical XTDB 2.x release-matrix evaluations
+    url: https://github.com/nhooey/xtdb-skills
+    authors:
+      - xtdb-skills Contributors
+profiles:
+  upstream-source:
+    outer_churn: report
+sources:
+  arrow-java-v19-0-0--flight-core-tcnative:
+    profile: upstream-source
+    snapshot:
+      path: arrow-java-v19-0-0/excerpts/flight-core-tcnative.xml
+      sha256: sha256:954b73dfd68ad0b1479f7ab887551c318f9cbf5971207ec159cab20a749d45d6
+      mode: excerpt
+      excerpt:
+        lines:
+          - 72
+          - 72
+      upstream_sha256: sha256:abc45333d2974e7537707d18e20548a7ca2e7575fb99b466a3559b4ba0737582
+    witness:
+      witness_id: w-arrow-java-v19-0-0--flight-core-tcnative
+      work_id: arrow-java-v19-0-0
+      kind: git_file
+      repo: https://github.com/apache/arrow-java.git
+      rev: b410fb26d01c7cefc4c6e3443a53562164001371
+      path: flight/flight-core/pom.xml
+      presentation_url: https://github.com/apache/arrow-java/blob/v19.0.0/flight/flight-core/pom.xml#L72
+      visibility: public
+  arrow-java-v19-0-0--ledger-check-arrow:
+    profile: upstream-source
+    snapshot:
+      path: arrow-java-v19-0-0/excerpts/ledger-check-arrow.java
+      sha256: sha256:b28db716362e7b849471e2959c76781bc7bb551d307b89d60af187f814c4a9fb
+      mode: excerpt
+      excerpt:
+        lines:
+          - 178
+          - 178
+      upstream_sha256: sha256:e9f1f78a83b9180a3bcfa2f4153f0a9a4bfc711900d586014131a24d10286a91
+    witness:
+      witness_id: w-arrow-java-v19-0-0--ledger-check-arrow
+      work_id: arrow-java-v19-0-0
+      kind: git_file
+      repo: https://github.com/apache/arrow-java.git
+      rev: b410fb26d01c7cefc4c6e3443a53562164001371
+      path: memory/memory-core/src/main/java/org/apache/arrow/memory/BufferLedger.java
+      presentation_url: https://github.com/apache/arrow-java/blob/v19.0.0/memory/memory-core/src/main/java/org/apache/arrow/memory/BufferLedger.java#L178
+      visibility: public
+  arrow-java-v19-0-0--ledger-retain-arrow:
+    profile: upstream-source
+    snapshot:
+      path: arrow-java-v19-0-0/excerpts/ledger-retain-arrow.java
+      sha256: sha256:e06d07796a965e4a9089543c51a0f824d436d0cf66f1ebe45288cf6525f49a1c
+      mode: excerpt
+      excerpt:
+        lines:
+          - 177
+          - 177
+      upstream_sha256: sha256:e9f1f78a83b9180a3bcfa2f4153f0a9a4bfc711900d586014131a24d10286a91
+    witness:
+      witness_id: w-arrow-java-v19-0-0--ledger-retain-arrow
+      work_id: arrow-java-v19-0-0
+      kind: git_file
+      repo: https://github.com/apache/arrow-java.git
+      rev: b410fb26d01c7cefc4c6e3443a53562164001371
+      path: memory/memory-core/src/main/java/org/apache/arrow/memory/BufferLedger.java
+      presentation_url: https://github.com/apache/arrow-java/blob/v19.0.0/memory/memory-core/src/main/java/org/apache/arrow/memory/BufferLedger.java#L177
+      visibility: public
+  eval-xtdb-1-to-2:
+    witness:
+      artifact_hashes:
+        evals/xtdb-1-to-2/examples.edn: sha256:f0af576488eee3417c179111a4473581d488a0ff58bdf31bad31fc39be9b2d5e
+        evals/xtdb-1-to-2/releases.edn: sha256:74dfc31ba9a451a9d6dac37f96166cadf80e66d888b0ea2d02b7901fc0973229
+      protocol: xtdb-2x-release-matrix
+      witness_id: w-eval-xtdb-1-to-2
+      command:
+        - xtdb-skills
+        - releases
+        - xtdb-1-to-2
+      experiment_id: xtdb-1-to-2
+      work_id: xtdb-skills-evals
+      kind: experiment
+      observed_at: '2026-10-29'
+      visibility: public
+  eval-xtdb-embedded-node:
+    witness:
+      artifact_hashes:
+        evals/xtdb-embedded-node/examples.edn: sha256:897f0dda0a961f3968bff39c75750f676d6a0e96027cb8452c565e7172f2ffd5
+        evals/xtdb-embedded-node/releases.edn: sha256:03c5ce2a1b2caa660cce0891e95acfd3c829c438e48bd621332227967a99b324
+      protocol: xtdb-2x-release-matrix
+      witness_id: w-eval-xtdb-embedded-node
+      command:
+        - xtdb-skills
+        - releases
+        - xtdb-embedded-node
+        - --storage
+      experiment_id: xtdb-embedded-node
+      work_id: xtdb-skills-evals
+      kind: experiment
+      observed_at: '2026-11-01'
+      visibility: public
+  eval-xtdb-erase-and-history:
+    witness:
+      artifact_hashes:
+        evals/xtdb-erase-and-history/examples.edn: sha256:c5d9437a817c9e4261e937881fc2444163b548b6fb53aba6e0a8fed44a8031ff
+        evals/xtdb-erase-and-history/releases.edn: sha256:abd8880dc6c3703b1a4e474901f17936a8c55e7adaf9ac8dce1e2ff152921a35
+      protocol: xtdb-2x-release-matrix
+      witness_id: w-eval-xtdb-erase-and-history
+      command:
+        - xtdb-skills
+        - releases
+        - xtdb-erase-and-history
+      experiment_id: xtdb-erase-and-history
+      work_id: xtdb-skills-evals
+      kind: experiment
+      observed_at: '2026-10-29'
+      visibility: public
+  eval-xtdb-history-cost-design:
+    witness:
+      artifact_hashes:
+        evals/xtdb-history-cost-design/examples.edn: sha256:c9bd347a85c63ca5cc44e7146075c56c3e861ec3a9f27298dd42ba494b993d45
+        evals/xtdb-history-cost-design/releases.edn: sha256:652b6eb98ec6ece7fd244223c1b58e6482c2d07ccdd1e7d5baa81ca6a5133465
+      protocol: xtdb-2x-release-matrix
+      witness_id: w-eval-xtdb-history-cost-design
+      command:
+        - xtdb-skills
+        - releases
+        - xtdb-history-cost-design
+      experiment_id: xtdb-history-cost-design
+      work_id: xtdb-skills-evals
+      kind: experiment
+      observed_at: '2026-10-29'
+      visibility: public
+  eval-xtdb-storage-gc:
+    witness:
+      artifact_hashes:
+        evals/xtdb-storage-gc/examples.edn: sha256:13a7857e86b0a0f3dd9a82a16368c5a782afa97807d8ebcfc682ff465c8d6be5
+        evals/xtdb-storage-gc/releases.edn: sha256:37ac51f7c8058bdf9578f8c320616a3b8358f71311ba490d6b362e7eb0a45b28
+      protocol: xtdb-2x-release-matrix
+      witness_id: w-eval-xtdb-storage-gc
+      command:
+        - xtdb-skills
+        - releases
+        - xtdb-storage-gc
+        - --storage
+      experiment_id: xtdb-storage-gc
+      work_id: xtdb-skills-evals
+      kind: experiment
+      observed_at: '2026-11-01'
+      visibility: public
+  eval-xtdb-write-path:
+    witness:
+      artifact_hashes:
+        evals/xtdb-write-path/examples.edn: sha256:c1b71ac70b88bbd8021ccad497de1d94f300905b3b82d65f69fad3aa7de6c6bc
+        evals/xtdb-write-path/releases.edn: sha256:738b6094e80736d98d3fbc81f72506048deb65ead83b901feec6ef973a15fa68
+      protocol: xtdb-2x-release-matrix
+      witness_id: w-eval-xtdb-write-path
+      command:
+        - xtdb-skills
+        - releases
+        - xtdb-write-path
+        - --storage
+      experiment_id: xtdb-write-path
+      work_id: xtdb-skills-evals
+      kind: experiment
+      observed_at: '2026-11-01'
+      visibility: public
+  eval-xtdb-xtql-queries:
+    witness:
+      artifact_hashes:
+        evals/xtdb-xtql-queries/examples.edn: sha256:6d0e281db78fa7120e1608dfb649f45f256079699336d29e11180db5168f46dd
+        evals/xtdb-xtql-queries/releases.edn: sha256:df6ca218c540b8ee6b87dea97198a85dfaca0dcc4ccebc04fd7191a93dc674d8
+      protocol: xtdb-2x-release-matrix
+      witness_id: w-eval-xtdb-xtql-queries
+      command:
+        - xtdb-skills
+        - releases
+        - xtdb-xtql-queries
+      experiment_id: xtdb-xtql-queries
+      work_id: xtdb-skills-evals
+      kind: experiment
+      observed_at: '2026-11-01'
+      visibility: public
+  kafka-4-3-1--kafka-default-ms:
+    profile: upstream-source
+    snapshot:
+      path: kafka-4-3-1/excerpts/kafka-default-ms.java
+      sha256: sha256:407e7f4dd69a0751f2badcfe3bdfaccdb524f45e4c2e1800b698196e656fae92
+      mode: excerpt
+      excerpt:
+        lines:
+          - 128
+          - 128
+      upstream_sha256: sha256:49b97b3278c897ec4d71835164a07e84a717e39cd638eda4a4c66454f85a14d9
+    witness:
+      witness_id: w-kafka-4-3-1--kafka-default-ms
+      work_id: kafka-4-3-1
+      kind: git_file
+      repo: https://github.com/apache/kafka.git
+      rev: 26b251a451ce941d3d7a55e6487bcb7f16b5ad48
+      path: storage/src/main/java/org/apache/kafka/storage/internals/log/LogConfig.java
+      presentation_url: https://github.com/apache/kafka/blob/4.3.1/storage/src/main/java/org/apache/kafka/storage/internals/log/LogConfig.java#L128
+      visibility: public
+  kafka-4-3-1--kafka-hours:
+    profile: upstream-source
+    snapshot:
+      path: kafka-4-3-1/excerpts/kafka-hours.java
+      sha256: sha256:a386271b5220b67fb21f2a383372ff24ac0a750d2777d18668bba3b6c18190a7
+      mode: excerpt
+      excerpt:
+        lines:
+          - 160
+          - 160
+      upstream_sha256: sha256:49b97b3278c897ec4d71835164a07e84a717e39cd638eda4a4c66454f85a14d9
+    witness:
+      witness_id: w-kafka-4-3-1--kafka-hours
+      work_id: kafka-4-3-1
+      kind: git_file
+      repo: https://github.com/apache/kafka.git
+      rev: 26b251a451ce941d3d7a55e6487bcb7f16b5ad48
+      path: storage/src/main/java/org/apache/kafka/storage/internals/log/LogConfig.java
+      presentation_url: https://github.com/apache/kafka/blob/4.3.1/storage/src/main/java/org/apache/kafka/storage/internals/log/LogConfig.java#L160
+      visibility: public
+  kafka-4-3-1--kafka-minutes-doc:
+    profile: upstream-source
+    snapshot:
+      path: kafka-4-3-1/excerpts/kafka-minutes-doc.java
+      sha256: sha256:c4b8a11f7c63113d87c1fdff8735e54eaff07e4c8d306d44d194945b40beef9e
+      mode: excerpt
+      excerpt:
+        lines:
+          - 77
+          - 77
+      upstream_sha256: sha256:5153b1dc4d5b9a0b2f0cb6facdf2f33cd1644639de5a6a08c3a5bce420a0c892
+    witness:
+      witness_id: w-kafka-4-3-1--kafka-minutes-doc
+      work_id: kafka-4-3-1
+      kind: git_file
+      repo: https://github.com/apache/kafka.git
+      rev: 26b251a451ce941d3d7a55e6487bcb7f16b5ad48
+      path: server-common/src/main/java/org/apache/kafka/server/config/ServerLogConfigs.java
+      presentation_url: https://github.com/apache/kafka/blob/4.3.1/server-common/src/main/java/org/apache/kafka/server/config/ServerLogConfigs.java#L77
+      visibility: public
+  kafka-4-3-1--kafka-ms-doc:
+    profile: upstream-source
+    snapshot:
+      path: kafka-4-3-1/excerpts/kafka-ms-doc.java
+      sha256: sha256:cbf5fa5e4482e9c061f21f90050732290fdf157d561686f47b0d88e53396786e
+      mode: excerpt
+      excerpt:
+        lines:
+          - 76
+          - 76
+      upstream_sha256: sha256:5153b1dc4d5b9a0b2f0cb6facdf2f33cd1644639de5a6a08c3a5bce420a0c892
+    witness:
+      witness_id: w-kafka-4-3-1--kafka-ms-doc
+      work_id: kafka-4-3-1
+      kind: git_file
+      repo: https://github.com/apache/kafka.git
+      rev: 26b251a451ce941d3d7a55e6487bcb7f16b5ad48
+      path: server-common/src/main/java/org/apache/kafka/server/config/ServerLogConfigs.java
+      presentation_url: https://github.com/apache/kafka/blob/4.3.1/server-common/src/main/java/org/apache/kafka/server/config/ServerLogConfigs.java#L76
+      visibility: public
+  kafka-4-3-1--kafka-synonyms:
+    profile: upstream-source
+    snapshot:
+      path: kafka-4-3-1/excerpts/kafka-synonyms.java
+      sha256: sha256:534335c274dc8db5d2f50fbf161da831b35b1115b19f49f72ea0cdc31aa1cb7b
+      mode: excerpt
+      excerpt:
+        lines:
+          - 64
+          - 64
+      upstream_sha256: sha256:091d9634748229256ef30f8317698796f7b58f0e9568cf677b6c689be443923d
+    witness:
+      witness_id: w-kafka-4-3-1--kafka-synonyms
+      work_id: kafka-4-3-1
+      kind: git_file
+      repo: https://github.com/apache/kafka.git
+      rev: 26b251a451ce941d3d7a55e6487bcb7f16b5ad48
+      path: server-common/src/main/java/org/apache/kafka/server/config/ServerTopicConfigSynonyms.java
+      presentation_url: https://github.com/apache/kafka/blob/4.3.1/server-common/src/main/java/org/apache/kafka/server/config/ServerTopicConfigSynonyms.java#L64
+      visibility: public
+  kafka-4-3-1--kafka-topic-ms:
+    profile: upstream-source
+    snapshot:
+      path: kafka-4-3-1/excerpts/kafka-topic-ms.java
+      sha256: sha256:753f553033c3f3d1dafd6ac48aba25145b8fd6096cba0582f29c7d4b80a8c7f7
+      mode: excerpt
+      excerpt:
+        lines:
+          - 202
+          - 202
+      upstream_sha256: sha256:49b97b3278c897ec4d71835164a07e84a717e39cd638eda4a4c66454f85a14d9
+    witness:
+      witness_id: w-kafka-4-3-1--kafka-topic-ms
+      work_id: kafka-4-3-1
+      kind: git_file
+      repo: https://github.com/apache/kafka.git
+      rev: 26b251a451ce941d3d7a55e6487bcb7f16b5ad48
+      path: storage/src/main/java/org/apache/kafka/storage/internals/log/LogConfig.java
+      presentation_url: https://github.com/apache/kafka/blob/4.3.1/storage/src/main/java/org/apache/kafka/storage/internals/log/LogConfig.java#L202
+      visibility: public
+  tools-build-v0-10-10--uber-default-ignore:
+    profile: upstream-source
+    snapshot:
+      path: tools-build-v0-10-10/excerpts/uber-default-ignore.clj
+      sha256: sha256:3a770464ac5200e3e3c8af653a9b74b1705ac82096a0d2c67b53cf6ba927b375
+      mode: excerpt
+      excerpt:
+        lines:
+          - 258
+          - 258
+      upstream_sha256: sha256:9436724a841362ff47db5e7901af217e412213ff0f3b32a6331e08ef5e0dd761
+    witness:
+      witness_id: w-tools-build-v0-10-10--uber-default-ignore
+      work_id: tools-build-v0-10-10
+      kind: git_file
+      repo: https://github.com/clojure/tools.build.git
+      rev: deedd623574e3712687a657691c6b79f5026b3a1
+      path: src/main/clojure/clojure/tools/build/tasks/uber.clj
+      presentation_url: https://github.com/clojure/tools.build/blob/v0.10.10/src/main/clojure/clojure/tools/build/tasks/uber.clj#L258
+      visibility: public
+  xtdb-1-24-5--v1-db:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-1-24-5/excerpts/v1-db.clj
+      sha256: sha256:e0d1d18e3bdbd510ad8d5b7427746e926e84c3d50762173ddbbae3c593e77803
+      mode: excerpt
+      excerpt:
+        lines:
+          - 356
+          - 356
+      upstream_sha256: sha256:d57869fdfbc096a1b4f779f36acf077aec7339a978d61a093564cccb61a7baae
+    witness:
+      witness_id: w-xtdb-1-24-5--v1-db
+      work_id: xtdb-1-24-5
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: 75dc0901e2e3b805463a4523e544d9594c627b01
+      path: core/src/xtdb/api.clj
+      presentation_url: https://github.com/xtdb/xtdb/blob/1.24.5/core/src/xtdb/api.clj#L356
+      visibility: public
+  xtdb-1-24-5--v1-delete:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-1-24-5/excerpts/v1-delete.adoc
+      sha256: sha256:b8f8e296f7462d3159e207f694952589dfcfb6dbb2f711891eaf24d78ecb4c27
+      mode: excerpt
+      excerpt:
+        lines:
+          - 146
+          - 146
+      upstream_sha256: sha256:e3e30e52f2c2feab3a5db5566e1fda18814c83341418ca205aaa3289308e4d62
+    witness:
+      witness_id: w-xtdb-1-24-5--v1-delete
+      work_id: xtdb-1-24-5
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: 75dc0901e2e3b805463a4523e544d9594c627b01
+      path: docs/language-reference/modules/ROOT/pages/datalog-transactions.adoc
+      presentation_url: https://github.com/xtdb/xtdb/blob/1.24.5/docs/language-reference/modules/ROOT/pages/datalog-transactions.adoc#L146
+      visibility: public
+  xtdb-1-24-5--v1-evict:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-1-24-5/excerpts/v1-evict.adoc
+      sha256: sha256:e5dfd32e1f4a4ab27326599c9c86b689dd0df0825789372ecfd29249272c5ca5
+      mode: excerpt
+      excerpt:
+        lines:
+          - 196
+          - 196
+      upstream_sha256: sha256:e3e30e52f2c2feab3a5db5566e1fda18814c83341418ca205aaa3289308e4d62
+    witness:
+      witness_id: w-xtdb-1-24-5--v1-evict
+      work_id: xtdb-1-24-5
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: 75dc0901e2e3b805463a4523e544d9594c627b01
+      path: docs/language-reference/modules/ROOT/pages/datalog-transactions.adoc
+      presentation_url: https://github.com/xtdb/xtdb/blob/1.24.5/docs/language-reference/modules/ROOT/pages/datalog-transactions.adoc#L196
+      visibility: public
+  xtdb-1-24-5--v1-get-attr:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-1-24-5/excerpts/v1-get-attr.adoc
+      sha256: sha256:ef85aa36dbb121b37449a74c8eb28f008956567231364081d5ca61c431d28d9e
+      mode: excerpt
+      excerpt:
+        lines:
+          - 314
+          - 314
+      upstream_sha256: sha256:ddbb44d123e9f6aa15220ccf1c341165ae0fed370e5d386649dda0710b07ec62
+    witness:
+      witness_id: w-xtdb-1-24-5--v1-get-attr
+      work_id: xtdb-1-24-5
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: 75dc0901e2e3b805463a4523e544d9594c627b01
+      path: docs/language-reference/modules/ROOT/pages/datalog-queries.adoc
+      presentation_url: https://github.com/xtdb/xtdb/blob/1.24.5/docs/language-reference/modules/ROOT/pages/datalog-queries.adoc#L314
+      visibility: public
+  xtdb-1-24-5--v1-history:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-1-24-5/excerpts/v1-history.clj
+      sha256: sha256:c18194089f1b0a9192e2573a7558127d65dece2ce746b69b22bca96ef632d77c
+      mode: excerpt
+      excerpt:
+        lines:
+          - 230
+          - 230
+      upstream_sha256: sha256:d57869fdfbc096a1b4f779f36acf077aec7339a978d61a093564cccb61a7baae
+    witness:
+      witness_id: w-xtdb-1-24-5--v1-history
+      work_id: xtdb-1-24-5
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: 75dc0901e2e3b805463a4523e544d9594c627b01
+      path: core/src/xtdb/api.clj
+      presentation_url: https://github.com/xtdb/xtdb/blob/1.24.5/core/src/xtdb/api.clj#L230
+      visibility: public
+  xtdb-1-24-5--v1-match:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-1-24-5/excerpts/v1-match.adoc
+      sha256: sha256:2c04c1e87bcf0a108fa3405586a90bb54f9cc878eccfa4de7a545d72ab345b8d
+      mode: excerpt
+      excerpt:
+        lines:
+          - 155
+          - 155
+      upstream_sha256: sha256:e3e30e52f2c2feab3a5db5566e1fda18814c83341418ca205aaa3289308e4d62
+    witness:
+      witness_id: w-xtdb-1-24-5--v1-match
+      work_id: xtdb-1-24-5
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: 75dc0901e2e3b805463a4523e544d9594c627b01
+      path: docs/language-reference/modules/ROOT/pages/datalog-transactions.adoc
+      presentation_url: https://github.com/xtdb/xtdb/blob/1.24.5/docs/language-reference/modules/ROOT/pages/datalog-transactions.adoc#L155
+      visibility: public
+  xtdb-1-24-5--v1-not:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-1-24-5/excerpts/v1-not.adoc
+      sha256: sha256:f7b2f3dedb86c6de3c24f95b8a803d8510fcc5c9423becc1d0a3f47bb4ed729e
+      mode: excerpt
+      excerpt:
+        lines:
+          - 436
+          - 436
+      upstream_sha256: sha256:ddbb44d123e9f6aa15220ccf1c341165ae0fed370e5d386649dda0710b07ec62
+    witness:
+      witness_id: w-xtdb-1-24-5--v1-not
+      work_id: xtdb-1-24-5
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: 75dc0901e2e3b805463a4523e544d9594c627b01
+      path: docs/language-reference/modules/ROOT/pages/datalog-queries.adoc
+      presentation_url: https://github.com/xtdb/xtdb/blob/1.24.5/docs/language-reference/modules/ROOT/pages/datalog-queries.adoc#L436
+      visibility: public
+  xtdb-1-24-5--v1-open-q:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-1-24-5/excerpts/v1-open-q.clj
+      sha256: sha256:d5979f3afd9aebcb9fbe15a4eb46a6a931907f9e574a17323f1e61e193017a10
+      mode: excerpt
+      excerpt:
+        lines:
+          - 416
+          - 433
+      upstream_sha256: sha256:d57869fdfbc096a1b4f779f36acf077aec7339a978d61a093564cccb61a7baae
+    witness:
+      witness_id: w-xtdb-1-24-5--v1-open-q
+      work_id: xtdb-1-24-5
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: 75dc0901e2e3b805463a4523e544d9594c627b01
+      path: core/src/xtdb/api.clj
+      presentation_url: https://github.com/xtdb/xtdb/blob/1.24.5/core/src/xtdb/api.clj#L416-L433
+      visibility: public
+  xtdb-1-24-5--v1-or:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-1-24-5/excerpts/v1-or.adoc
+      sha256: sha256:585f830c01c28203044149039089ccc1747753d916f919ea7e426e9889983e52
+      mode: excerpt
+      excerpt:
+        lines:
+          - 481
+          - 481
+      upstream_sha256: sha256:ddbb44d123e9f6aa15220ccf1c341165ae0fed370e5d386649dda0710b07ec62
+    witness:
+      witness_id: w-xtdb-1-24-5--v1-or
+      work_id: xtdb-1-24-5
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: 75dc0901e2e3b805463a4523e544d9594c627b01
+      path: docs/language-reference/modules/ROOT/pages/datalog-queries.adoc
+      presentation_url: https://github.com/xtdb/xtdb/blob/1.24.5/docs/language-reference/modules/ROOT/pages/datalog-queries.adoc#L481
+      visibility: public
+  xtdb-1-24-5--v1-pull:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-1-24-5/excerpts/v1-pull.clj
+      sha256: sha256:97ceedaf1deaca3f4b05b64b2e0391d3d69121e2e24139d55ae86d7278270f4a
+      mode: excerpt
+      excerpt:
+        lines:
+          - 212
+          - 212
+      upstream_sha256: sha256:d57869fdfbc096a1b4f779f36acf077aec7339a978d61a093564cccb61a7baae
+    witness:
+      witness_id: w-xtdb-1-24-5--v1-pull
+      work_id: xtdb-1-24-5
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: 75dc0901e2e3b805463a4523e544d9594c627b01
+      path: core/src/xtdb/api.clj
+      presentation_url: https://github.com/xtdb/xtdb/blob/1.24.5/core/src/xtdb/api.clj#L212
+      visibility: public
+  xtdb-1-24-5--v1-pull-many:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-1-24-5/excerpts/v1-pull-many.clj
+      sha256: sha256:3b609e29946dfe897303e0b88c297d87cb93d24b7c320f2dbe5f11e46e172ffe
+      mode: excerpt
+      excerpt:
+        lines:
+          - 220
+          - 220
+      upstream_sha256: sha256:d57869fdfbc096a1b4f779f36acf077aec7339a978d61a093564cccb61a7baae
+    witness:
+      witness_id: w-xtdb-1-24-5--v1-pull-many
+      work_id: xtdb-1-24-5
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: 75dc0901e2e3b805463a4523e544d9594c627b01
+      path: core/src/xtdb/api.clj
+      presentation_url: https://github.com/xtdb/xtdb/blob/1.24.5/core/src/xtdb/api.clj#L220
+      visibility: public
+  xtdb-1-24-5--v1-q:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-1-24-5/excerpts/v1-q.clj
+      sha256: sha256:01abb8cd6d0f76d535528767de8826b97f43ea89d0b734c413b4ef2ba3d4c0db
+      mode: excerpt
+      excerpt:
+        lines:
+          - 405
+          - 411
+      upstream_sha256: sha256:d57869fdfbc096a1b4f779f36acf077aec7339a978d61a093564cccb61a7baae
+    witness:
+      witness_id: w-xtdb-1-24-5--v1-q
+      work_id: xtdb-1-24-5
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: 75dc0901e2e3b805463a4523e544d9594c627b01
+      path: core/src/xtdb/api.clj
+      presentation_url: https://github.com/xtdb/xtdb/blob/1.24.5/core/src/xtdb/api.clj#L405-L411
+      visibility: public
+  xtdb-1-24-5--v1-recursive-rules:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-1-24-5/excerpts/v1-recursive-rules.adoc
+      sha256: sha256:1d6dece6ff323e9042ef682f848bd6ff4622ccbd649858de20be9fc24414ab19
+      mode: excerpt
+      excerpt:
+        lines:
+          - 668
+          - 668
+      upstream_sha256: sha256:ddbb44d123e9f6aa15220ccf1c341165ae0fed370e5d386649dda0710b07ec62
+    witness:
+      witness_id: w-xtdb-1-24-5--v1-recursive-rules
+      work_id: xtdb-1-24-5
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: 75dc0901e2e3b805463a4523e544d9594c627b01
+      path: docs/language-reference/modules/ROOT/pages/datalog-queries.adoc
+      presentation_url: https://github.com/xtdb/xtdb/blob/1.24.5/docs/language-reference/modules/ROOT/pages/datalog-queries.adoc#L668
+      visibility: public
+  xtdb-1-24-5--v1-rules:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-1-24-5/excerpts/v1-rules.adoc
+      sha256: sha256:d6e8bd573cdb6f1e16dda0c6685b4426ea0ea2bf8843aa925370896f31826eb7
+      mode: excerpt
+      excerpt:
+        lines:
+          - 651
+          - 651
+      upstream_sha256: sha256:ddbb44d123e9f6aa15220ccf1c341165ae0fed370e5d386649dda0710b07ec62
+    witness:
+      witness_id: w-xtdb-1-24-5--v1-rules
+      work_id: xtdb-1-24-5
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: 75dc0901e2e3b805463a4523e544d9594c627b01
+      path: docs/language-reference/modules/ROOT/pages/datalog-queries.adoc
+      presentation_url: https://github.com/xtdb/xtdb/blob/1.24.5/docs/language-reference/modules/ROOT/pages/datalog-queries.adoc#L651
+      visibility: public
+  xtdb-1-24-5--v1-tx-fn-db:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-1-24-5/excerpts/v1-tx-fn-db.adoc
+      sha256: sha256:6983e6932c5a4ddd969cf5773e3e84e7642c55f3802b1e761916e69a8d8461f1
+      mode: excerpt
+      excerpt:
+        lines:
+          - 244
+          - 244
+      upstream_sha256: sha256:e3e30e52f2c2feab3a5db5566e1fda18814c83341418ca205aaa3289308e4d62
+    witness:
+      witness_id: w-xtdb-1-24-5--v1-tx-fn-db
+      work_id: xtdb-1-24-5
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: 75dc0901e2e3b805463a4523e544d9594c627b01
+      path: docs/language-reference/modules/ROOT/pages/datalog-transactions.adoc
+      presentation_url: https://github.com/xtdb/xtdb/blob/1.24.5/docs/language-reference/modules/ROOT/pages/datalog-transactions.adoc#L244
+      visibility: public
+  xtdb-1-24-5--v1-tx-fn-speculative:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-1-24-5/excerpts/v1-tx-fn-speculative.adoc
+      sha256: sha256:4f7bb7f6cec6ac5922bbec80e6d3403502214d49f2234893cdf45efd0d812f02
+      mode: excerpt
+      excerpt:
+        lines:
+          - 251
+          - 251
+      upstream_sha256: sha256:e3e30e52f2c2feab3a5db5566e1fda18814c83341418ca205aaa3289308e4d62
+    witness:
+      witness_id: w-xtdb-1-24-5--v1-tx-fn-speculative
+      work_id: xtdb-1-24-5
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: 75dc0901e2e3b805463a4523e544d9594c627b01
+      path: docs/language-reference/modules/ROOT/pages/datalog-transactions.adoc
+      presentation_url: https://github.com/xtdb/xtdb/blob/1.24.5/docs/language-reference/modules/ROOT/pages/datalog-transactions.adoc#L251
+      visibility: public
+  xtdb-1-24-5--v1-tx-fns:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-1-24-5/excerpts/v1-tx-fns.adoc
+      sha256: sha256:cc1ac2c0c267b18544af2b4a211f2f9d780016b3647c211f761c55e84278d2fa
+      mode: excerpt
+      excerpt:
+        lines:
+          - 226
+          - 226
+      upstream_sha256: sha256:e3e30e52f2c2feab3a5db5566e1fda18814c83341418ca205aaa3289308e4d62
+    witness:
+      witness_id: w-xtdb-1-24-5--v1-tx-fns
+      work_id: xtdb-1-24-5
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: 75dc0901e2e3b805463a4523e544d9594c627b01
+      path: docs/language-reference/modules/ROOT/pages/datalog-transactions.adoc
+      presentation_url: https://github.com/xtdb/xtdb/blob/1.24.5/docs/language-reference/modules/ROOT/pages/datalog-transactions.adoc#L226
+      visibility: public
+  xtdb-1-24-5--v1-with-tx:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-1-24-5/excerpts/v1-with-tx.clj
+      sha256: sha256:daafb8bb65cbd8493b982264505313e1ea815e2f4132c9a8f2cc245fcb333e7b
+      mode: excerpt
+      excerpt:
+        lines:
+          - 278
+          - 278
+      upstream_sha256: sha256:d57869fdfbc096a1b4f779f36acf077aec7339a978d61a093564cccb61a7baae
+    witness:
+      witness_id: w-xtdb-1-24-5--v1-with-tx
+      work_id: xtdb-1-24-5
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: 75dc0901e2e3b805463a4523e544d9594c627b01
+      path: core/src/xtdb/api.clj
+      presentation_url: https://github.com/xtdb/xtdb/blob/1.24.5/core/src/xtdb/api.clj#L278
+      visibility: public
+  xtdb-v2-2-0--array-length-dimension:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/array-length-dimension.md
+      sha256: sha256:207b28d3818f725d2796095a019a723f5cab6e0a392033bab3435e66794ee13e
+      mode: excerpt
+      excerpt:
+        lines:
+          - 34
+          - 34
+      upstream_sha256: sha256:2cb1203e20719100fea8b36234c046020f009c2ae56e60c00fa875a3dfdf1c51
+    witness:
+      witness_id: w-xtdb-v2-2-0--array-length-dimension
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: docs/src/content/docs/reference/main/stdlib/other.md
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/docs/src/content/docs/reference/main/stdlib/other.md#L34
+      visibility: public
+  xtdb-v2-2-0--arrow-version:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/arrow-version.toml
+      sha256: sha256:1353c62f6f9b1c6400ba2da12e27609b58c2de4574c6f5a430fd19ff3a5ff4b8
+      mode: excerpt
+      excerpt:
+        lines:
+          - 3
+          - 3
+      upstream_sha256: sha256:5821ded748c3a3415dfcba2995871de80c962e0b3a5351645089087f4656749d
+    witness:
+      witness_id: w-xtdb-v2-2-0--arrow-version
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: gradle/libs.versions.toml
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/gradle/libs.versions.toml#L3
+      visibility: public
+  xtdb-v2-2-0--assert-exists-removed:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/assert-exists-removed.clj
+      sha256: sha256:fb03ec95ea413cd6aa85c973699f681f7f6a48308c96518c3590e5f48bdb95e4
+      mode: excerpt
+      excerpt:
+        lines:
+          - 133
+          - 137
+      upstream_sha256: sha256:b3d248ace6d5c89e89746e25bab6eb8c2b8505a6d25d6594a0e30f5c16539f04
+    witness:
+      witness_id: w-xtdb-v2-2-0--assert-exists-removed
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: api/src/main/clojure/xtdb/tx_ops.clj
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/api/src/main/clojure/xtdb/tx_ops.clj#L133-L137
+      visibility: public
+  xtdb-v2-2-0--assert-interval:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/assert-interval.kt
+      sha256: sha256:3054ed73d112b7da6490ee045c902483573cf17c9114298492a981b8370088d0
+      mode: excerpt
+      excerpt:
+        lines:
+          - 30
+          - 64
+      upstream_sha256: sha256:4e2faa1d8a00c61ff7d2fe503010c180aed59fdaa7a79a5c0e1d0f3d651907b5
+    witness:
+      witness_id: w-xtdb-v2-2-0--assert-interval
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/kotlin/xtdb/indexer/ElectionDriver.kt
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/kotlin/xtdb/indexer/ElectionDriver.kt#L30-L64
+      visibility: public
+  xtdb-v2-2-0--assert-noop:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/assert-noop.kt
+      sha256: sha256:01ae35591de13b0fae618a584d861280b3e2842a433c14a6f37c25151cdb6226
+      mode: excerpt
+      excerpt:
+        lines:
+          - 65
+          - 65
+      upstream_sha256: sha256:2d90679cf07ec4aface9a98d839902e0d027c75f49354437a982b338a5ad00f1
+    witness:
+      witness_id: w-xtdb-v2-2-0--assert-noop
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/kotlin/xtdb/indexer/ReplicaLogAppender.kt
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/kotlin/xtdb/indexer/ReplicaLogAppender.kt#L65
+      visibility: public
+  xtdb-v2-2-0--assert-not-exists-removed:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/assert-not-exists-removed.clj
+      sha256: sha256:a39daf236b5038240889bab3bac17e06fc4f7ba70ee904ac979fea4c2e25a3d5
+      mode: excerpt
+      excerpt:
+        lines:
+          - 139
+          - 143
+      upstream_sha256: sha256:b3d248ace6d5c89e89746e25bab6eb8c2b8505a6d25d6594a0e30f5c16539f04
+    witness:
+      witness_id: w-xtdb-v2-2-0--assert-not-exists-removed
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: api/src/main/clojure/xtdb/tx_ops.clj
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/api/src/main/clojure/xtdb/tx_ops.clj#L139-L143
+      visibility: public
+  xtdb-v2-2-0--assert-timeout:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/assert-timeout.kt
+      sha256: sha256:29aaca59072991ad9a330fc17885c3a275148cec5fb6c9790010869a1ebd9c58
+      mode: excerpt
+      excerpt:
+        lines:
+          - 48
+          - 48
+      upstream_sha256: sha256:4e2faa1d8a00c61ff7d2fe503010c180aed59fdaa7a79a5c0e1d0f3d651907b5
+    witness:
+      witness_id: w-xtdb-v2-2-0--assert-timeout
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/kotlin/xtdb/indexer/ElectionDriver.kt
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/kotlin/xtdb/indexer/ElectionDriver.kt#L48
+      visibility: public
+  xtdb-v2-2-0--atomic-txs:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/atomic-txs.md
+      sha256: sha256:42130c51dd0f8dd89f9e01d701b3801e13a7f3f5a379c25106d212eedd8ecf52
+      mode: excerpt
+      excerpt:
+        lines:
+          - 11
+          - 11
+      upstream_sha256: sha256:0b6454114048ecba211fb9895bf042877acc6e9999bf1281d0fc5d0a39b70424
+    witness:
+      witness_id: w-xtdb-v2-2-0--atomic-txs
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: docs/src/content/docs/about/txs-in-xtdb.md
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/docs/src/content/docs/about/txs-in-xtdb.md#L11
+      visibility: public
+  xtdb-v2-2-0--block-file:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/block-file.kt
+      sha256: sha256:29ba59f0119a0b355ab27797362cb179cca69fe5f1c3378d4d186638023a417b
+      mode: excerpt
+      excerpt:
+        lines:
+          - 242
+          - 242
+      upstream_sha256: sha256:5d85297ae6aa79d28e165dce2829b71ed1ded60a750c10b0834b0cd3ca501aee
+    witness:
+      witness_id: w-xtdb-v2-2-0--block-file
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/kotlin/xtdb/indexer/BlockCutter.kt
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/kotlin/xtdb/indexer/BlockCutter.kt#L242
+      visibility: public
+  xtdb-v2-2-0--block-flusher:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/block-flusher.kt
+      sha256: sha256:6d60587d3649fd71854897536b2226a6e4f4c5ba605297d6f8d36d904488737a
+      mode: excerpt
+      excerpt:
+        lines:
+          - 18
+          - 50
+      upstream_sha256: sha256:64e1a02bf5fecfbb4208ef09d6f7d8d1de2630a0c5fcb31a4262b921bb9c574e
+    witness:
+      witness_id: w-xtdb-v2-2-0--block-flusher
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/kotlin/xtdb/indexer/BlockFlusher.kt
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/kotlin/xtdb/indexer/BlockFlusher.kt#L18-L50
+      visibility: public
+  xtdb-v2-2-0--block-full:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/block-full.kt
+      sha256: sha256:7df8ae7271d8d68aaf16c469a12f4a7298d4789ee2bdb5682a246cef63e66c9c
+      mode: excerpt
+      excerpt:
+        lines:
+          - 124
+          - 124
+      upstream_sha256: sha256:5d85297ae6aa79d28e165dce2829b71ed1ded60a750c10b0834b0cd3ca501aee
+    witness:
+      witness_id: w-xtdb-v2-2-0--block-full
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/kotlin/xtdb/indexer/BlockCutter.kt
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/kotlin/xtdb/indexer/BlockCutter.kt#L124
+      visibility: public
+  xtdb-v2-2-0--block-gc:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/block-gc.kt
+      sha256: sha256:75365dc83a09f746b71e6c3c95b878991023bc32ce3f28cc8a406eeba7c79918
+      mode: excerpt
+      excerpt:
+        lines:
+          - 39
+          - 218
+      upstream_sha256: sha256:5b2f41b24f278f385592f8e965b78bca2a9f34151b6a33a3d880b8052d6a4ff8
+    witness:
+      witness_id: w-xtdb-v2-2-0--block-gc
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/kotlin/xtdb/garbage_collector/BlockGarbageCollector.kt
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/kotlin/xtdb/garbage_collector/BlockGarbageCollector.kt#L39-L218
+      visibility: public
+  xtdb-v2-2-0--block-path:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/block-path.kt
+      sha256: sha256:cdaa16cda03da064d0edd8684794e0f596225e7cb936e19792cf20cf7a16129b
+      mode: excerpt
+      excerpt:
+        lines:
+          - 346
+          - 346
+      upstream_sha256: sha256:beb7717ee35f80a49377651a5a3ad69997764ea0e4043af4ad6923a6a33f6a54
+    witness:
+      witness_id: w-xtdb-v2-2-0--block-path
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/kotlin/xtdb/catalog/TableCatalog.kt
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/kotlin/xtdb/catalog/TableCatalog.kt#L346
+      visibility: public
+  xtdb-v2-2-0--block-signal:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/block-signal.kt
+      sha256: sha256:9ff64e189c4622e29b48338addd8b1b00f1c34f866cc4453f858ee42311eb842
+      mode: excerpt
+      excerpt:
+        lines:
+          - 162
+          - 162
+      upstream_sha256: sha256:ad6da8578c62e173e6a32e925a9dcab1446da6cb6d21c2ad6c2c5b08bbd7ab14
+    witness:
+      witness_id: w-xtdb-v2-2-0--block-signal
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/kotlin/xtdb/indexer/LeaderLogProcessor.kt
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/kotlin/xtdb/indexer/LeaderLogProcessor.kt#L162
+      visibility: public
+  xtdb-v2-2-0--boundary-order:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/boundary-order.kt
+      sha256: sha256:6d09e501e651f81df78fe585f06955c9edc8fe3491d01245d068614dbdbbd4c8
+      mode: excerpt
+      excerpt:
+        lines:
+          - 150
+          - 150
+      upstream_sha256: sha256:5d85297ae6aa79d28e165dce2829b71ed1ded60a750c10b0834b0cd3ca501aee
+    witness:
+      witness_id: w-xtdb-v2-2-0--boundary-order
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/kotlin/xtdb/indexer/BlockCutter.kt
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/kotlin/xtdb/indexer/BlockCutter.kt#L150
+      visibility: public
+  xtdb-v2-2-0--call-removed:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/call-removed.clj
+      sha256: sha256:8a39c693548cb8afa9488f069e3e4e2229fb7dc776ebcfe50c38f34298dcae87
+      mode: excerpt
+      excerpt:
+        lines:
+          - 145
+          - 149
+      upstream_sha256: sha256:b3d248ace6d5c89e89746e25bab6eb8c2b8505a6d25d6594a0e30f5c16539f04
+    witness:
+      witness_id: w-xtdb-v2-2-0--call-removed
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: api/src/main/clojure/xtdb/tx_ops.clj
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/api/src/main/clojure/xtdb/tx_ops.clj#L145-L149
+      visibility: public
+  xtdb-v2-2-0--claim-leadership:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/claim-leadership.kt
+      sha256: sha256:0f553cabaa6f1376fb7530ec87b26424e1ff0cc1f347a59309c5dd72c9c08ca6
+      mode: excerpt
+      excerpt:
+        lines:
+          - 287
+          - 287
+      upstream_sha256: sha256:f07451f7b672b170a07a9b584e504762af1577a8626e8d74ad398d9ff09d101f
+    witness:
+      witness_id: w-xtdb-v2-2-0--claim-leadership
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/kotlin/xtdb/indexer/LogProcessor.kt
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/kotlin/xtdb/indexer/LogProcessor.kt#L287
+      visibility: public
+  xtdb-v2-2-0--client-delete:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/client-delete.clj
+      sha256: sha256:40c6f3b7d362957462556a5fe96facb3dcd693cee2993196e7f553189bec070d
+      mode: excerpt
+      excerpt:
+        lines:
+          - 203
+          - 211
+      upstream_sha256: sha256:b16685624979e87259780b9fb3ae9c6af58f040af81115d27ce8987e378acec0
+    witness:
+      witness_id: w-xtdb-v2-2-0--client-delete
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: api/src/main/clojure/xtdb/api.clj
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/api/src/main/clojure/xtdb/api.clj#L203-L211
+      visibility: public
+  xtdb-v2-2-0--client-erase:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/client-erase.clj
+      sha256: sha256:f462e486895eaa326b627ac185cf5a66128041a1e0ef21378d6fd4cf62d30bdc
+      mode: excerpt
+      excerpt:
+        lines:
+          - 213
+          - 216
+      upstream_sha256: sha256:b16685624979e87259780b9fb3ae9c6af58f040af81115d27ce8987e378acec0
+    witness:
+      witness_id: w-xtdb-v2-2-0--client-erase
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: api/src/main/clojure/xtdb/api.clj
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/api/src/main/clojure/xtdb/api.clj#L213-L216
+      visibility: public
+  xtdb-v2-2-0--clj-compactor:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/clj-compactor.clj
+      sha256: sha256:b53789335c943b316cd864988eaf9138d44f6495a5f4cd763684dc9f4a33fbe2
+      mode: excerpt
+      excerpt:
+        lines:
+          - 61
+          - 63
+      upstream_sha256: sha256:2b4fff0beb7cf8d1c5cf82c80d7152568e25f2d6fbce4b707b02b598df434f93
+    witness:
+      witness_id: w-xtdb-v2-2-0--clj-compactor
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/clojure/xtdb/node.clj
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/clojure/xtdb/node.clj#L61-L63
+      visibility: public
+  xtdb-v2-2-0--clj-config:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/clj-config.clj
+      sha256: sha256:00ef2ae93e1e1cf88299b0f0ffb2921b7dc738f2f23f144aad1d6773f326b454
+      mode: excerpt
+      excerpt:
+        lines:
+          - 5
+          - 11
+      upstream_sha256: sha256:8855f253e224bcf11ac444d900f2713306332df460f01e852d2fcd3da73c7806
+    witness:
+      witness_id: w-xtdb-v2-2-0--clj-config
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/clojure/xtdb/garbage_collector.clj
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/clojure/xtdb/garbage_collector.clj#L5-L11
+      visibility: public
+  xtdb-v2-2-0--clj-flight:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/clj-flight.clj
+      sha256: sha256:88bfb2e571652f97691a0489c061657be8a2721a009c05feee5484483884b04c
+      mode: excerpt
+      excerpt:
+        lines:
+          - 72
+          - 73
+      upstream_sha256: sha256:2b4fff0beb7cf8d1c5cf82c80d7152568e25f2d6fbce4b707b02b598df434f93
+    witness:
+      witness_id: w-xtdb-v2-2-0--clj-flight
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/clojure/xtdb/node.clj
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/clojure/xtdb/node.clj#L72-L73
+      visibility: public
+  xtdb-v2-2-0--clj-gc:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/clj-gc.clj
+      sha256: sha256:6231dcbf890237298f3999b73d3d3d1facec8a79f78052f5aaee1acff836068b
+      mode: excerpt
+      excerpt:
+        lines:
+          - 84
+          - 85
+      upstream_sha256: sha256:2b4fff0beb7cf8d1c5cf82c80d7152568e25f2d6fbce4b707b02b598df434f93
+    witness:
+      witness_id: w-xtdb-v2-2-0--clj-gc
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/clojure/xtdb/node.clj
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/clojure/xtdb/node.clj#L84-L85
+      visibility: public
+  xtdb-v2-2-0--clj-indexer:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/clj-indexer.clj
+      sha256: sha256:9936f9e04757c879989ebc1f8d2514f1edf22f416e2aa73234206233f729102b
+      mode: excerpt
+      excerpt:
+        lines:
+          - 52
+          - 59
+      upstream_sha256: sha256:2b4fff0beb7cf8d1c5cf82c80d7152568e25f2d6fbce4b707b02b598df434f93
+    witness:
+      witness_id: w-xtdb-v2-2-0--clj-indexer
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/clojure/xtdb/node.clj
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/clojure/xtdb/node.clj#L52-L59
+      visibility: public
+  xtdb-v2-2-0--clj-log:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/clj-log.clj
+      sha256: sha256:0306e490101f0e9628b357b315b6cc63493ada00a5b5a2aa9969af9495fe9458
+      mode: excerpt
+      excerpt:
+        lines:
+          - 40
+          - 41
+      upstream_sha256: sha256:2b4fff0beb7cf8d1c5cf82c80d7152568e25f2d6fbce4b707b02b598df434f93
+    witness:
+      witness_id: w-xtdb-v2-2-0--clj-log
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/clojure/xtdb/node.clj
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/clojure/xtdb/node.clj#L40-L41
+      visibility: public
+  xtdb-v2-2-0--clj-server:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/clj-server.clj
+      sha256: sha256:f8a5a8ad8a08ec86e8fa5ec9854e5908081c5a92c32550ee0ff8b5a3c19fb615
+      mode: excerpt
+      excerpt:
+        lines:
+          - 75
+          - 76
+      upstream_sha256: sha256:2b4fff0beb7cf8d1c5cf82c80d7152568e25f2d6fbce4b707b02b598df434f93
+    witness:
+      witness_id: w-xtdb-v2-2-0--clj-server
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/clojure/xtdb/node.clj
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/clojure/xtdb/node.clj#L75-L76
+      visibility: public
+  xtdb-v2-2-0--clj-storage:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/clj-storage.clj
+      sha256: sha256:0f99f60b71f3a7809fb0606d0c133129e5ede2da69542b5bcd03ca0713b49df5
+      mode: excerpt
+      excerpt:
+        lines:
+          - 40
+          - 46
+      upstream_sha256: sha256:39771a40952cdb10badcd78c7efca4e2246b46ee4502827476f32f82d14d71c4
+    witness:
+      witness_id: w-xtdb-v2-2-0--clj-storage
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/clojure/xtdb/buffer_pool.clj
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/clojure/xtdb/buffer_pool.clj#L40-L46
+      visibility: public
+  xtdb-v2-2-0--compactor-config:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/compactor-config.kt
+      sha256: sha256:f39f6cb3d4a5d27b8b9917039f370e2d3908d58d1f0c8298c366ce26fbea8678
+      mode: excerpt
+      excerpt:
+        lines:
+          - 10
+          - 10
+      upstream_sha256: sha256:161279d29274a5803eca7fbb4d0cd44c0598618e92fd17a1a211726cf808e721
+    witness:
+      witness_id: w-xtdb-v2-2-0--compactor-config
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/kotlin/xtdb/api/CompactorConfig.kt
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/kotlin/xtdb/api/CompactorConfig.kt#L10
+      visibility: public
+  xtdb-v2-2-0--compactor-factory:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/compactor-factory.clj
+      sha256: sha256:9ef81a4c8c420754dd0fc79902c1d81b5ca7b619d0bfb01eb7f8163e607518ba
+      mode: excerpt
+      excerpt:
+        lines:
+          - 11
+          - 19
+      upstream_sha256: sha256:269eb5a9b320076e8ffa1afb078c3e5a4ff979a6d8d031110ee6522a39ed8afa
+    witness:
+      witness_id: w-xtdb-v2-2-0--compactor-factory
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/clojure/xtdb/compactor.clj
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/clojure/xtdb/compactor.clj#L11-L19
+      visibility: public
+  xtdb-v2-2-0--compactor-publish:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/compactor-publish.kt
+      sha256: sha256:b666b4339ff79a430a93bd8e87460c73c493cf91f653b07273cda821a16502d1
+      mode: excerpt
+      excerpt:
+        lines:
+          - 151
+          - 151
+      upstream_sha256: sha256:dd8ce9f92898e9b7c4bb10a59a0aeb7c573b01ad9a25d366db9a065f7ec387e7
+    witness:
+      witness_id: w-xtdb-v2-2-0--compactor-publish
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/kotlin/xtdb/compactor/Compactor.kt
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/kotlin/xtdb/compactor/Compactor.kt#L151
+      visibility: public
+  xtdb-v2-2-0--compactor-threads:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/compactor-threads.kt
+      sha256: sha256:e0e86bb26beb1167cbd04582980b0c044c6cc6530789c4568de36d775f759f2e
+      mode: excerpt
+      excerpt:
+        lines:
+          - 14
+          - 14
+      upstream_sha256: sha256:161279d29274a5803eca7fbb4d0cd44c0598618e92fd17a1a211726cf808e721
+    witness:
+      witness_id: w-xtdb-v2-2-0--compactor-threads
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/kotlin/xtdb/api/CompactorConfig.kt
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/kotlin/xtdb/api/CompactorConfig.kt#L14
+      visibility: public
+  xtdb-v2-2-0--config-flight-default:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/config-flight-default.kt
+      sha256: sha256:265a2f201b3e3660a30f2d151ee26c08f22c6c42114f0f6f8d48b989e71bf067
+      mode: excerpt
+      excerpt:
+        lines:
+          - 1630
+          - 1630
+      upstream_sha256: sha256:b45623d110421c444bed0e14060094417d68c5f29346a4c4251536a34dcaf440
+    witness:
+      witness_id: w-xtdb-v2-2-0--config-flight-default
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/kotlin/xtdb/api/Xtdb.kt
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/kotlin/xtdb/api/Xtdb.kt#L1630
+      visibility: public
+  xtdb-v2-2-0--config-log-default:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/config-log-default.kt
+      sha256: sha256:1597438aaafbbee7d02dcb50fc3c7dfe164d579af5aa19d16d1e700db581a925
+      mode: excerpt
+      excerpt:
+        lines:
+          - 1633
+          - 1633
+      upstream_sha256: sha256:b45623d110421c444bed0e14060094417d68c5f29346a4c4251536a34dcaf440
+    witness:
+      witness_id: w-xtdb-v2-2-0--config-log-default
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/kotlin/xtdb/api/Xtdb.kt
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/kotlin/xtdb/api/Xtdb.kt#L1633
+      visibility: public
+  xtdb-v2-2-0--config-server-default:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/config-server-default.kt
+      sha256: sha256:3684893ed9a171f580e56d4926f98eb45e11e0db3c6e2e86a0e1c4f9671b77e0
+      mode: excerpt
+      excerpt:
+        lines:
+          - 1629
+          - 1629
+      upstream_sha256: sha256:b45623d110421c444bed0e14060094417d68c5f29346a4c4251536a34dcaf440
+    witness:
+      witness_id: w-xtdb-v2-2-0--config-server-default
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/kotlin/xtdb/api/Xtdb.kt
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/kotlin/xtdb/api/Xtdb.kt#L1629
+      visibility: public
+  xtdb-v2-2-0--config-storage-default:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/config-storage-default.kt
+      sha256: sha256:f573244a7f1f47ecff1398314f4e12812220f8c51789ef6f0573c3d9150926e4
+      mode: excerpt
+      excerpt:
+        lines:
+          - 1634
+          - 1634
+      upstream_sha256: sha256:b45623d110421c444bed0e14060094417d68c5f29346a4c4251536a34dcaf440
+    witness:
+      witness_id: w-xtdb-v2-2-0--config-storage-default
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/kotlin/xtdb/api/Xtdb.kt
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/kotlin/xtdb/api/Xtdb.kt#L1634
+      visibility: public
+  xtdb-v2-2-0--core-artifact:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/core-artifact.md
+      sha256: sha256:7a66ee2be6ce694cdd4e8a585da9bd03a6d32b013190afe2d59f1989f720e0a9
+      mode: excerpt
+      excerpt:
+        lines:
+          - 65
+          - 65
+      upstream_sha256: sha256:a85045e00caaf460373ad41d46052cb00f74e3838af9a7f564eda0157ec6a2d5
+    witness:
+      witness_id: w-xtdb-v2-2-0--core-artifact
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: docs/src/content/docs/drivers/clojure.md
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/docs/src/content/docs/drivers/clojure.md#L65
+      visibility: public
+  xtdb-v2-2-0--core-flight-sql:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/core-flight-sql.kts
+      sha256: sha256:d50d6ff28ffce37244d5ef477cde39e6d7597e61ba6cee47d5aa3dd62af50b52
+      mode: excerpt
+      excerpt:
+        lines:
+          - 47
+          - 47
+      upstream_sha256: sha256:246af2ebdd9ac6c1b5517ba98b2bdd441e5e39d8dc11ddf89002f527a90d9ebe
+    witness:
+      witness_id: w-xtdb-v2-2-0--core-flight-sql
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/build.gradle.kts
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/build.gradle.kts#L47
+      visibility: public
+  xtdb-v2-2-0--create-table-only:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/create-table-only.g4
+      sha256: sha256:c4d90f59780a9bdee5127f9d90b7868330900de991249e5d07afc718dae27054
+      mode: excerpt
+      excerpt:
+        lines:
+          - 62
+          - 62
+      upstream_sha256: sha256:46ac30b2a5b2cd94b60d4dba7f3e0e89e0bacdc05ab86f7d6367aed2d891840e
+    witness:
+      witness_id: w-xtdb-v2-2-0--create-table-only
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/antlr/xtdb/antlr/Sql.g4
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/antlr/xtdb/antlr/Sql.g4#L62
+      visibility: public
+  xtdb-v2-2-0--data-path:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/data-path.kt
+      sha256: sha256:84dfb21a459227fd48dfd3d0c3413483a35029b7417f17602ec8843aeea18d4a
+      mode: excerpt
+      excerpt:
+        lines:
+          - 21
+          - 21
+      upstream_sha256: sha256:c150ad9602aff55046157338811844703bbfcd433511728c702ebdf27ef9ad9e
+    witness:
+      witness_id: w-xtdb-v2-2-0--data-path
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/kotlin/xtdb/table/TableSlug.kt
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/kotlin/xtdb/table/TableSlug.kt#L21
+      visibility: public
+  xtdb-v2-2-0--db-catalog:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/db-catalog.kt
+      sha256: sha256:ec90d146113319c3ca62dcabad0b3a78d2d76122ef305f4291ca0a3b2bcc1a27
+      mode: excerpt
+      excerpt:
+        lines:
+          - 214
+          - 214
+      upstream_sha256: sha256:f04e77365de3ab836d2da6b9814a73537bb6eb6da9f5415364239649794d6635
+    witness:
+      witness_id: w-xtdb-v2-2-0--db-catalog
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/kotlin/xtdb/database/DatabaseCatalog.kt
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/kotlin/xtdb/database/DatabaseCatalog.kt#L214
+      visibility: public
+  xtdb-v2-2-0--db-close:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/db-close.kt
+      sha256: sha256:9dfad175d715437880614325a4bf21ace6b557151a9cf6b3c1c0b70424efc552
+      mode: excerpt
+      excerpt:
+        lines:
+          - 154
+          - 154
+      upstream_sha256: sha256:8455da9db9cca14d33952a061154466d8c5972e4385020b437c95e5d6bf0a087
+    witness:
+      witness_id: w-xtdb-v2-2-0--db-close
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/kotlin/xtdb/database/Database.kt
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/kotlin/xtdb/database/Database.kt#L154
+      visibility: public
+  xtdb-v2-2-0--db-config-log:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/db-config-log.kt
+      sha256: sha256:08b381969672a1c33ecf5f07c5d1fe0f81df4db4f3a7ca720f659f6ab9621e19
+      mode: excerpt
+      excerpt:
+        lines:
+          - 440
+          - 440
+      upstream_sha256: sha256:8455da9db9cca14d33952a061154466d8c5972e4385020b437c95e5d6bf0a087
+    witness:
+      witness_id: w-xtdb-v2-2-0--db-config-log
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/kotlin/xtdb/database/Database.kt
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/kotlin/xtdb/database/Database.kt#L440
+      visibility: public
+  xtdb-v2-2-0--db-config-mode:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/db-config-mode.kt
+      sha256: sha256:3daa0aad2328ca4f931650a8d67b6e29e4c4fdb241b706a20c2b6aeb839fb42c
+      mode: excerpt
+      excerpt:
+        lines:
+          - 442
+          - 442
+      upstream_sha256: sha256:8455da9db9cca14d33952a061154466d8c5972e4385020b437c95e5d6bf0a087
+    witness:
+      witness_id: w-xtdb-v2-2-0--db-config-mode
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/kotlin/xtdb/database/Database.kt
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/kotlin/xtdb/database/Database.kt#L442
+      visibility: public
+  xtdb-v2-2-0--db-config-storage:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/db-config-storage.kt
+      sha256: sha256:09afde7ad79d0271404017ec5d418ed0a2b79406575333adfbafbef3ddc8c742
+      mode: excerpt
+      excerpt:
+        lines:
+          - 441
+          - 441
+      upstream_sha256: sha256:8455da9db9cca14d33952a061154466d8c5972e4385020b437c95e5d6bf0a087
+    witness:
+      witness_id: w-xtdb-v2-2-0--db-config-storage
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/kotlin/xtdb/database/Database.kt
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/kotlin/xtdb/database/Database.kt#L441
+      visibility: public
+  xtdb-v2-2-0--db-gc:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/db-gc.kt
+      sha256: sha256:73e7a5a6e551b47a1d448ea4361528125750aa86d7e1d68165123f10cddf3963
+      mode: excerpt
+      excerpt:
+        lines:
+          - 22
+          - 139
+      upstream_sha256: sha256:686fa80ff8902bd6b1cda961f0b6719c8142322e51111d6c1e69da5b8c31c15b
+    witness:
+      witness_id: w-xtdb-v2-2-0--db-gc
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/kotlin/xtdb/indexer/GarbageCollector.kt
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/kotlin/xtdb/indexer/GarbageCollector.kt#L22-L139
+      visibility: public
+  xtdb-v2-2-0--db-open:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/db-open.kt
+      sha256: sha256:1dd1bfcb25c82de1c4f61df8658be957c6074bf7beae04942b270c02ed938ec7
+      mode: excerpt
+      excerpt:
+        lines:
+          - 121
+          - 121
+      upstream_sha256: sha256:f04e77365de3ab836d2da6b9814a73537bb6eb6da9f5415364239649794d6635
+    witness:
+      witness_id: w-xtdb-v2-2-0--db-open
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/kotlin/xtdb/database/DatabaseCatalog.kt
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/kotlin/xtdb/database/DatabaseCatalog.kt#L121
+      visibility: public
+  xtdb-v2-2-0--delete-removed:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/delete-removed.clj
+      sha256: sha256:c84df131d43e84da93aa45126a49e121c2f7132b8f010ad741a497934060b021
+      mode: excerpt
+      excerpt:
+        lines:
+          - 106
+          - 110
+      upstream_sha256: sha256:b3d248ace6d5c89e89746e25bab6eb8c2b8505a6d25d6594a0e30f5c16539f04
+    witness:
+      witness_id: w-xtdb-v2-2-0--delete-removed
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: api/src/main/clojure/xtdb/tx_ops.clj
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/api/src/main/clojure/xtdb/tx_ops.clj#L106-L110
+      visibility: public
+  xtdb-v2-2-0--disk-cache-ratio:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/disk-cache-ratio.kt
+      sha256: sha256:d2480a28b7854f560ec4e9da3527904890262d5b09b39d7a751ced820265b6dd
+      mode: excerpt
+      excerpt:
+        lines:
+          - 33
+          - 33
+      upstream_sha256: sha256:94930fe0040777e7c3608a982cf40d2e38040c333151ab04d6a96a8c2e0cdf36
+    witness:
+      witness_id: w-xtdb-v2-2-0--disk-cache-ratio
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/kotlin/xtdb/cache/DiskCache.kt
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/kotlin/xtdb/cache/DiskCache.kt#L33
+      visibility: public
+  xtdb-v2-2-0--disk-cache-size:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/disk-cache-size.kt
+      sha256: sha256:730d9d858742881ea6246184687c2f90b53662d522b2003c862ceb0f98431507
+      mode: excerpt
+      excerpt:
+        lines:
+          - 41
+          - 41
+      upstream_sha256: sha256:94930fe0040777e7c3608a982cf40d2e38040c333151ab04d6a96a8c2e0cdf36
+    witness:
+      witness_id: w-xtdb-v2-2-0--disk-cache-size
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/kotlin/xtdb/cache/DiskCache.kt
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/kotlin/xtdb/cache/DiskCache.kt#L41
+      visibility: public
+  xtdb-v2-2-0--docs-about-dbs-in-xtdb:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/docs/src/content/docs/about/dbs-in-xtdb.md
+      sha256: sha256:e16d4906a819c11e582dfd6b490a7caf12ba19085a405e64e38c68819bdd1786
+      mode: verbatim
+    witness:
+      witness_id: w-xtdb-v2-2-0--docs-about-dbs-in-xtdb
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: docs/src/content/docs/about/dbs-in-xtdb.md
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/docs/src/content/docs/about/dbs-in-xtdb.md
+      visibility: public
+  xtdb-v2-2-0--docs-about-time-in-xtdb:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/docs/src/content/docs/about/time-in-xtdb.md
+      sha256: sha256:2502c541c3f698128057c71242561ea6a695c6a795dafe01a356bbf7d89b5985
+      mode: verbatim
+    witness:
+      witness_id: w-xtdb-v2-2-0--docs-about-time-in-xtdb
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: docs/src/content/docs/about/time-in-xtdb.md
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/docs/src/content/docs/about/time-in-xtdb.md
+      visibility: public
+  xtdb-v2-2-0--docs-ops-config:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/docs/src/content/docs/ops/config.md
+      sha256: sha256:98c110eb1ccda6a27c91d0a5f66edfb9d3ece474f61f31f731daee323c48a9ee
+      mode: verbatim
+    witness:
+      witness_id: w-xtdb-v2-2-0--docs-ops-config
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: docs/src/content/docs/ops/config.md
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/docs/src/content/docs/ops/config.md
+      visibility: public
+  xtdb-v2-2-0--docs-ops-config-log:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/docs/src/content/docs/ops/config/log.md
+      sha256: sha256:3efbdaa952144ae19923873cf82a1bb29e8fcfd9e4b28a1e2a50a46e3f7d4c42
+      mode: verbatim
+    witness:
+      witness_id: w-xtdb-v2-2-0--docs-ops-config-log
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: docs/src/content/docs/ops/config/log.md
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/docs/src/content/docs/ops/config/log.md
+      visibility: public
+  xtdb-v2-2-0--docs-ops-config-log-kafka:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/docs/src/content/docs/ops/config/log/kafka.md
+      sha256: sha256:b4f7e14501e3dd54e1bf1c67175764a7197166919696c6691bc17c3dc673134e
+      mode: verbatim
+    witness:
+      witness_id: w-xtdb-v2-2-0--docs-ops-config-log-kafka
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: docs/src/content/docs/ops/config/log/kafka.md
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/docs/src/content/docs/ops/config/log/kafka.md
+      visibility: public
+  xtdb-v2-2-0--docs-quickstart-sql-overview:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/docs/src/content/docs/quickstart/sql-overview.mdx
+      sha256: sha256:ab1f914585b4bc1149437cd38879591234094a8c7d5cff7ca1315fa2aacde5c9
+      mode: verbatim
+    witness:
+      witness_id: w-xtdb-v2-2-0--docs-quickstart-sql-overview
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: docs/src/content/docs/quickstart/sql-overview.mdx
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/docs/src/content/docs/quickstart/sql-overview.mdx
+      visibility: public
+  xtdb-v2-2-0--docs-reference-main-sql-txs:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/docs/src/content/docs/reference/main/sql/txs.md
+      sha256: sha256:71a104fc43f42fd9137c05c0d04932c30220cbee8fb77e4afcf4e64fffefa1ef
+      mode: verbatim
+    witness:
+      witness_id: w-xtdb-v2-2-0--docs-reference-main-sql-txs
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: docs/src/content/docs/reference/main/sql/txs.md
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/docs/src/content/docs/reference/main/sql/txs.md
+      visibility: public
+  xtdb-v2-2-0--docs-reference-main-stdlib-predicates:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/docs/src/content/docs/reference/main/stdlib/predicates.md
+      sha256: sha256:5e42c091c5fbedfff041f10441e59c8e8d7934a4e7f83e17369bf7e73ee87f94
+      mode: verbatim
+    witness:
+      witness_id: w-xtdb-v2-2-0--docs-reference-main-stdlib-predicates
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: docs/src/content/docs/reference/main/stdlib/predicates.md
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/docs/src/content/docs/reference/main/stdlib/predicates.md
+      visibility: public
+  xtdb-v2-2-0--docs-reference-main-xtql-queries:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/docs/src/content/docs/reference/main/xtql/queries.md
+      sha256: sha256:8d5836c622280ce7f041f4997735c1b930cd5b3d4b082de93d56e939b0dab701
+      mode: verbatim
+    witness:
+      witness_id: w-xtdb-v2-2-0--docs-reference-main-xtql-queries
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: docs/src/content/docs/reference/main/xtql/queries.md
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/docs/src/content/docs/reference/main/xtql/queries.md
+      visibility: public
+  xtdb-v2-2-0--docs-reference-main-xtql-txs:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/docs/src/content/docs/reference/main/xtql/txs.md
+      sha256: sha256:68c444c3aff1c1edfa66077a786588a49a814ad4e09ff6374b778bb60cdfe12a
+      mode: verbatim
+    witness:
+      witness_id: w-xtdb-v2-2-0--docs-reference-main-xtql-txs
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: docs/src/content/docs/reference/main/xtql/txs.md
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/docs/src/content/docs/reference/main/xtql/txs.md
+      visibility: public
+  xtdb-v2-2-0--drop-l0:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/drop-l0.clj
+      sha256: sha256:d993214064a10fba1c72b18a1ea64c6195e9950d6660e73a7b95f1879fdfeb52
+      mode: excerpt
+      excerpt:
+        lines:
+          - 183
+          - 191
+      upstream_sha256: sha256:25f22caa5f5ee7277e861e7ef9cd7ed4598e318bc2affa6faa838a835fc7229d
+    witness:
+      witness_id: w-xtdb-v2-2-0--drop-l0
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/clojure/xtdb/trie_catalog.clj
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/clojure/xtdb/trie_catalog.clj#L183-L191
+      visibility: public
+  xtdb-v2-2-0--duration-serde:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/duration-serde.kt
+      sha256: sha256:0948aa014184b5d6aa54bbeec0b6c2afebb1c412669561f93a54034fb8a11914
+      mode: excerpt
+      excerpt:
+        lines:
+          - 31
+          - 64
+      upstream_sha256: sha256:9e346113d1200c7c2f4989b8246c78951ba7e1495908a5ff9d6abb3511e05f3e
+    witness:
+      witness_id: w-xtdb-v2-2-0--duration-serde
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: api/src/main/kotlin/xtdb/Serde.kt
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/api/src/main/kotlin/xtdb/Serde.kt#L31-L64
+      visibility: public
+  xtdb-v2-2-0--election-driver:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/election-driver.kt
+      sha256: sha256:9db6e40b10fa15342efdb698d891f2fb9f4f613cfa840eafee22548482c567ab
+      mode: excerpt
+      excerpt:
+        lines:
+          - 96
+          - 96
+      upstream_sha256: sha256:f07451f7b672b170a07a9b584e504762af1577a8626e8d74ad398d9ff09d101f
+    witness:
+      witness_id: w-xtdb-v2-2-0--election-driver
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/kotlin/xtdb/indexer/LogProcessor.kt
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/kotlin/xtdb/indexer/LogProcessor.kt#L96
+      visibility: public
+  xtdb-v2-2-0--empty-block:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/empty-block.kt
+      sha256: sha256:d8227eb0dda557e07b5b87a28e567f22a581ac1cacc30fe74fb3cbad9c08d23a
+      mode: excerpt
+      excerpt:
+        lines:
+          - 15
+          - 15
+      upstream_sha256: sha256:64e1a02bf5fecfbb4208ef09d6f7d8d1de2630a0c5fcb31a4262b921bb9c574e
+    witness:
+      witness_id: w-xtdb-v2-2-0--empty-block
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/kotlin/xtdb/indexer/BlockFlusher.kt
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/kotlin/xtdb/indexer/BlockFlusher.kt#L15
+      visibility: public
+  xtdb-v2-2-0--erase-removed:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/erase-removed.clj
+      sha256: sha256:5f879fe63eb127343e444191d6956f0e28292b52c38ae09124a13d03c5cbfc2c
+      mode: excerpt
+      excerpt:
+        lines:
+          - 122
+          - 126
+      upstream_sha256: sha256:b3d248ace6d5c89e89746e25bab6eb8c2b8505a6d25d6594a0e30f5c16539f04
+    witness:
+      witness_id: w-xtdb-v2-2-0--erase-removed
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: api/src/main/clojure/xtdb/tx_ops.clj
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/api/src/main/clojure/xtdb/tx_ops.clj#L122-L126
+      visibility: public
+  xtdb-v2-2-0--event-order:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/event-order.kt
+      sha256: sha256:e49bac70f56a8e9875b147c0ffb6931dc6e6e342703fb6110f08561346f332b3
+      mode: excerpt
+      excerpt:
+        lines:
+          - 10
+          - 125
+      upstream_sha256: sha256:ca9a5ea3520a79c0b0bf42f19aa695b8ab50769e0611e6015aeab264e0a3831a
+    witness:
+      witness_id: w-xtdb-v2-2-0--event-order
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/kotlin/xtdb/trie/EventRowPointer.kt
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/kotlin/xtdb/trie/EventRowPointer.kt#L10-L125
+      visibility: public
+  xtdb-v2-2-0--execute-tx-throws:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/execute-tx-throws.clj
+      sha256: sha256:cdd01b792b694978c274750dd493051096ab98bfda7160e99a9e252ab6b82b5d
+      mode: excerpt
+      excerpt:
+        lines:
+          - 320
+          - 320
+      upstream_sha256: sha256:b16685624979e87259780b9fb3ae9c6af58f040af81115d27ce8987e378acec0
+    witness:
+      witness_id: w-xtdb-v2-2-0--execute-tx-throws
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: api/src/main/clojure/xtdb/api.clj
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/api/src/main/clojure/xtdb/api.clj#L320
+      visibility: public
+  xtdb-v2-2-0--finish-block:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/finish-block.kt
+      sha256: sha256:11f39771bca0581dde7665f2aa87e384bae00226de48ff7aad1cd43b77b1b999
+      mode: excerpt
+      excerpt:
+        lines:
+          - 183
+          - 183
+      upstream_sha256: sha256:5d85297ae6aa79d28e165dce2829b71ed1ded60a750c10b0834b0cd3ca501aee
+    witness:
+      witness_id: w-xtdb-v2-2-0--finish-block
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/kotlin/xtdb/indexer/BlockCutter.kt
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/kotlin/xtdb/indexer/BlockCutter.kt#L183
+      visibility: public
+  xtdb-v2-2-0--flight-clj:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/flight-clj.clj
+      sha256: sha256:481ff873ccdb0e96b16352fea074fc10a8ef1c08f24dae7c8c6f9a496b47a577
+      mode: excerpt
+      excerpt:
+        lines:
+          - 34
+          - 41
+      upstream_sha256: sha256:3ef8aede846c770a0192d893d400928433f3ce0aeb8dc9e195305337498464dd
+    witness:
+      witness_id: w-xtdb-v2-2-0--flight-clj
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/clojure/xtdb/flight_sql.clj
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/clojure/xtdb/flight_sql.clj#L34-L41
+      visibility: public
+  xtdb-v2-2-0--flight-host:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/flight-host.kt
+      sha256: sha256:f9b3fd8dd04b98f76c691b8a6c03c291f6a71a80c3174ab6390f87060b05313e
+      mode: excerpt
+      excerpt:
+        lines:
+          - 12
+          - 12
+      upstream_sha256: sha256:b41eb31053035b299126d33ba9891430c9fe4098f8e7d0e9f98467e23a1576b5
+    witness:
+      witness_id: w-xtdb-v2-2-0--flight-host
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/kotlin/xtdb/api/FlightSqlConfig.kt
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/kotlin/xtdb/api/FlightSqlConfig.kt#L12
+      visibility: public
+  xtdb-v2-2-0--flight-port-doc:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/flight-port-doc.kt
+      sha256: sha256:87498591783fdfc100d48c4dadb22e58c01745e7e41e3c4da8272a1cfa1d7f3a
+      mode: excerpt
+      excerpt:
+        lines:
+          - 30
+          - 30
+      upstream_sha256: sha256:b41eb31053035b299126d33ba9891430c9fe4098f8e7d0e9f98467e23a1576b5
+    witness:
+      witness_id: w-xtdb-v2-2-0--flight-port-doc
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/kotlin/xtdb/api/FlightSqlConfig.kt
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/kotlin/xtdb/api/FlightSqlConfig.kt#L30
+      visibility: public
+  xtdb-v2-2-0--flight-sql-lib:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/flight-sql-lib.toml
+      sha256: sha256:2a833c3afa8381e97abf635d42047ff0473bf38bb49d477ce9b062a2a9e2065f
+      mode: excerpt
+      excerpt:
+        lines:
+          - 45
+          - 45
+      upstream_sha256: sha256:5821ded748c3a3415dfcba2995871de80c962e0b3a5351645089087f4656749d
+    witness:
+      witness_id: w-xtdb-v2-2-0--flight-sql-lib
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: gradle/libs.versions.toml
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/gradle/libs.versions.toml#L45
+      visibility: public
+  xtdb-v2-2-0--garbage-fn:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/garbage-fn.clj
+      sha256: sha256:2ba00debc5ca70b610542c8de3c2d452d49568b7d18370bc645f8b1463d93a4c
+      mode: excerpt
+      excerpt:
+        lines:
+          - 324
+          - 327
+      upstream_sha256: sha256:25f22caa5f5ee7277e861e7ef9cd7ed4598e318bc2affa6faa838a835fc7229d
+    witness:
+      witness_id: w-xtdb-v2-2-0--garbage-fn
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/clojure/xtdb/trie_catalog.clj
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/clojure/xtdb/trie_catalog.clj#L324-L327
+      visibility: public
+  xtdb-v2-2-0--garbage-tries:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/garbage-tries.clj
+      sha256: sha256:a99b5c536cbc6ba8747bced804e791b1e49d9f0f5244c3078e57441f9ae7bd92
+      mode: excerpt
+      excerpt:
+        lines:
+          - 329
+          - 331
+      upstream_sha256: sha256:25f22caa5f5ee7277e861e7ef9cd7ed4598e318bc2affa6faa838a835fc7229d
+    witness:
+      witness_id: w-xtdb-v2-2-0--garbage-tries
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/clojure/xtdb/trie_catalog.clj
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/clojure/xtdb/trie_catalog.clj#L329-L331
+      visibility: public
+  xtdb-v2-2-0--gc-all:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/gc-all.kt
+      sha256: sha256:211442a06680c5fb07c4d5eeb4df7fe3295ce94993c2be95846bdba36cab656e
+      mode: excerpt
+      excerpt:
+        lines:
+          - 193
+          - 193
+      upstream_sha256: sha256:8455da9db9cca14d33952a061154466d8c5972e4385020b437c95e5d6bf0a087
+    witness:
+      witness_id: w-xtdb-v2-2-0--gc-all
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/kotlin/xtdb/database/Database.kt
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/kotlin/xtdb/database/Database.kt#L193
+      visibility: public
+  xtdb-v2-2-0--gc-await:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/gc-await.kt
+      sha256: sha256:4588a9880f914f26cbc0e085c0a4adcfe4c4d06f09b52e3fa625cb70d6164487
+      mode: excerpt
+      excerpt:
+        lines:
+          - 514
+          - 514
+      upstream_sha256: sha256:f07451f7b672b170a07a9b584e504762af1577a8626e8d74ad398d9ff09d101f
+    witness:
+      witness_id: w-xtdb-v2-2-0--gc-await
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/kotlin/xtdb/indexer/LogProcessor.kt
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/kotlin/xtdb/indexer/LogProcessor.kt#L514
+      visibility: public
+  xtdb-v2-2-0--gc-config:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/gc-config.kt
+      sha256: sha256:6766c3f7688c8c5f06b17d94e8de643885d5fd2cdc6cdf884a420923ce23257e
+      mode: excerpt
+      excerpt:
+        lines:
+          - 9
+          - 21
+      upstream_sha256: sha256:88cf8f595a3594dccc6bd9e51c06e8eb9511b242595c18c6d0a940adfae318f7
+    witness:
+      witness_id: w-xtdb-v2-2-0--gc-config
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/kotlin/xtdb/api/GarbageCollectorConfig.kt
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/kotlin/xtdb/api/GarbageCollectorConfig.kt#L9-L21
+      visibility: public
+  xtdb-v2-2-0--gc-grace:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/gc-grace.allium
+      sha256: sha256:9dd13b024ee88ca17a990ae881c2223f26fa044a3e04fde1794528dc61d28cb4
+      mode: excerpt
+      excerpt:
+        lines:
+          - 278
+          - 278
+      upstream_sha256: sha256:c7abbec538572e4bd23bdb313cb8864e12d219b7c8a3c76289734278235a193e
+    witness:
+      witness_id: w-xtdb-v2-2-0--gc-grace
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: dev/doc/gc.allium
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/dev/doc/gc.allium#L278
+      visibility: public
+  xtdb-v2-2-0--indexer-config:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/indexer-config.kt
+      sha256: sha256:19f54ec51db8af3ebea2399474eb7b04368d35fab6ea7214810c14e696fed6f3
+      mode: excerpt
+      excerpt:
+        lines:
+          - 12
+          - 31
+      upstream_sha256: sha256:044f354ba3717826ca8501ec2a152be417b1528fca918b87c55152a185094e18
+    witness:
+      witness_id: w-xtdb-v2-2-0--indexer-config
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/kotlin/xtdb/api/IndexerConfig.kt
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/kotlin/xtdb/api/IndexerConfig.kt#L12-L31
+      visibility: public
+  xtdb-v2-2-0--insert-into-removed:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/insert-into-removed.clj
+      sha256: sha256:9984e3aef97ad23e5b81e50bd917735effe27be4e0a3dec8025876002c636a80
+      mode: excerpt
+      excerpt:
+        lines:
+          - 94
+          - 98
+      upstream_sha256: sha256:b3d248ace6d5c89e89746e25bab6eb8c2b8505a6d25d6594a0e30f5c16539f04
+    witness:
+      witness_id: w-xtdb-v2-2-0--insert-into-removed
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: api/src/main/clojure/xtdb/tx_ops.clj
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/api/src/main/clojure/xtdb/tx_ops.clj#L94-L98
+      visibility: public
+  xtdb-v2-2-0--jvm-opts-alias:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/jvm-opts-alias.md
+      sha256: sha256:76f774ac05028e04b96eda760a47c7513fed7d867b036eb81888c5cb6ae4f4bc
+      mode: excerpt
+      excerpt:
+        lines:
+          - 69
+          - 69
+      upstream_sha256: sha256:a85045e00caaf460373ad41d46052cb00f74e3838af9a7f564eda0157ec6a2d5
+    witness:
+      witness_id: w-xtdb-v2-2-0--jvm-opts-alias
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: docs/src/content/docs/drivers/clojure.md
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/docs/src/content/docs/drivers/clojure.md#L69
+      visibility: public
+  xtdb-v2-2-0--jvm-opts-jdk25:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/jvm-opts-jdk25.md
+      sha256: sha256:7269270807cbf683e9be690a9e9746e81e4244ab259dd04dfa62e0b14d93054f
+      mode: excerpt
+      excerpt:
+        lines:
+          - 89
+          - 89
+      upstream_sha256: sha256:a85045e00caaf460373ad41d46052cb00f74e3838af9a7f564eda0157ec6a2d5
+    witness:
+      witness_id: w-xtdb-v2-2-0--jvm-opts-jdk25
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: docs/src/content/docs/drivers/clojure.md
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/docs/src/content/docs/drivers/clojure.md#L89
+      visibility: public
+  xtdb-v2-2-0--jvm-opts-why:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/jvm-opts-why.md
+      sha256: sha256:5adb4c024508ae2a5fe5f457e9e346403eeffc5bc9d446f0b20423983aa6ad29
+      mode: excerpt
+      excerpt:
+        lines:
+          - 85
+          - 85
+      upstream_sha256: sha256:a85045e00caaf460373ad41d46052cb00f74e3838af9a7f564eda0157ec6a2d5
+    witness:
+      witness_id: w-xtdb-v2-2-0--jvm-opts-why
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: docs/src/content/docs/drivers/clojure.md
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/docs/src/content/docs/drivers/clojure.md#L85
+      visibility: public
+  xtdb-v2-2-0--kafka-module-clients:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/kafka-module-clients.kts
+      sha256: sha256:8155ec708eccb32f8ead9faccb22fdb0b2dfd9ef4c1e085e0deca6eaa890cc18
+      mode: excerpt
+      excerpt:
+        lines:
+          - 30
+          - 30
+      upstream_sha256: sha256:e9ed9f7422b17fd63483b944dfca739e533251b7b7762f2d0a51c6c7a72bbbe1
+    witness:
+      witness_id: w-xtdb-v2-2-0--kafka-module-clients
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: modules/kafka/build.gradle.kts
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/modules/kafka/build.gradle.kts#L30
+      visibility: public
+  xtdb-v2-2-0--kafka-replica-topic:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/kafka-replica-topic.kt
+      sha256: sha256:ebea9e183f4c13fd666e7071417b8a4243798480c3547451d17c6ff97a4ea4bf
+      mode: excerpt
+      excerpt:
+        lines:
+          - 426
+          - 426
+      upstream_sha256: sha256:1c3e731b31a13ed417bb47c89f947c5643fa83191c73bd4244ebe223671ad0b1
+    witness:
+      witness_id: w-xtdb-v2-2-0--kafka-replica-topic
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: modules/kafka/src/main/kotlin/xtdb/api/log/KafkaCluster.kt
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/modules/kafka/src/main/kotlin/xtdb/api/log/KafkaCluster.kt#L426
+      visibility: public
+  xtdb-v2-2-0--kafka-topic:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/kafka-topic.kt
+      sha256: sha256:3a04baad21748a32f67a6436becb3f89c2bf3369417f4905a20337d0b4dd14c2
+      mode: excerpt
+      excerpt:
+        lines:
+          - 122
+          - 474
+      upstream_sha256: sha256:1c3e731b31a13ed417bb47c89f947c5643fa83191c73bd4244ebe223671ad0b1
+    witness:
+      witness_id: w-xtdb-v2-2-0--kafka-topic
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: modules/kafka/src/main/kotlin/xtdb/api/log/KafkaCluster.kt
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/modules/kafka/src/main/kotlin/xtdb/api/log/KafkaCluster.kt#L122-L474
+      visibility: public
+  xtdb-v2-2-0--kafka-version:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/kafka-version.toml
+      sha256: sha256:5ec249cdf838663b17a6901077c69fbeece2ca9d470e286cc1cd48507b72f452
+      mode: excerpt
+      excerpt:
+        lines:
+          - 14
+          - 14
+      upstream_sha256: sha256:5821ded748c3a3415dfcba2995871de80c962e0b3a5351645089087f4656749d
+    witness:
+      witness_id: w-xtdb-v2-2-0--kafka-version
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: gradle/libs.versions.toml
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/gradle/libs.versions.toml#L14
+      visibility: public
+  xtdb-v2-2-0--key-block:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/key-block.kt
+      sha256: sha256:933924bc9e5b3a005dd405255ed8bad3ef00c08cf385855a3156154f6483661f
+      mode: excerpt
+      excerpt:
+        lines:
+          - 47
+          - 47
+      upstream_sha256: sha256:9807a438cdd7780a7dda0c081ba831129e6fdc1dfbc0d9d9bafb34af584eaf06
+    witness:
+      witness_id: w-xtdb-v2-2-0--key-block
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/kotlin/xtdb/trie/Trie.kt
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/kotlin/xtdb/trie/Trie.kt#L47
+      visibility: public
+  xtdb-v2-2-0--key-format:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/key-format.kt
+      sha256: sha256:3db42d7c5b72e2a3efecf654e5e9addc13882ec5b3ba9d419e01937f1e0c13c3
+      mode: excerpt
+      excerpt:
+        lines:
+          - 44
+          - 44
+      upstream_sha256: sha256:9807a438cdd7780a7dda0c081ba831129e6fdc1dfbc0d9d9bafb34af584eaf06
+    witness:
+      witness_id: w-xtdb-v2-2-0--key-format
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/kotlin/xtdb/trie/Trie.kt
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/kotlin/xtdb/trie/Trie.kt#L44
+      visibility: public
+  xtdb-v2-2-0--key-recency:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/key-recency.kt
+      sha256: sha256:0c5854081a5057917b864d169b549296bf3c27fdce5c0eb0f925f4382f1bcd16
+      mode: excerpt
+      excerpt:
+        lines:
+          - 45
+          - 45
+      upstream_sha256: sha256:9807a438cdd7780a7dda0c081ba831129e6fdc1dfbc0d9d9bafb34af584eaf06
+    witness:
+      witness_id: w-xtdb-v2-2-0--key-recency
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/kotlin/xtdb/trie/Trie.kt
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/kotlin/xtdb/trie/Trie.kt#L45
+      visibility: public
+  xtdb-v2-2-0--l0-key:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/l0-key.kt
+      sha256: sha256:0aa63f2e9bf0f106953ac59fd084814241078ad5b44f950a5ae7ecc2726b660f
+      mode: excerpt
+      excerpt:
+        lines:
+          - 54
+          - 54
+      upstream_sha256: sha256:9807a438cdd7780a7dda0c081ba831129e6fdc1dfbc0d9d9bafb34af584eaf06
+    witness:
+      witness_id: w-xtdb-v2-2-0--l0-key
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/kotlin/xtdb/trie/Trie.kt
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/kotlin/xtdb/trie/Trie.kt#L54
+      visibility: public
+  xtdb-v2-2-0--leader-add-tries:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/leader-add-tries.kt
+      sha256: sha256:aae0df40a9236df75ad3eb4274a7410244779dd247eac8480e9a0fda8aecf3f6
+      mode: excerpt
+      excerpt:
+        lines:
+          - 198
+          - 198
+      upstream_sha256: sha256:ad6da8578c62e173e6a32e925a9dcab1446da6cb6d21c2ad6c2c5b08bbd7ab14
+    witness:
+      witness_id: w-xtdb-v2-2-0--leader-add-tries
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/kotlin/xtdb/indexer/LeaderLogProcessor.kt
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/kotlin/xtdb/indexer/LeaderLogProcessor.kt#L198
+      visibility: public
+  xtdb-v2-2-0--leader-gc:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/leader-gc.kt
+      sha256: sha256:baca4dd8e17fd678198f228746ca7642c2f8369928673d0b5cffaec9e455425a
+      mode: excerpt
+      excerpt:
+        lines:
+          - 79
+          - 79
+      upstream_sha256: sha256:ad6da8578c62e173e6a32e925a9dcab1446da6cb6d21c2ad6c2c5b08bbd7ab14
+    witness:
+      witness_id: w-xtdb-v2-2-0--leader-gc
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/kotlin/xtdb/indexer/LeaderLogProcessor.kt
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/kotlin/xtdb/indexer/LeaderLogProcessor.kt#L79
+      visibility: public
+  xtdb-v2-2-0--leader-gc-run:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/leader-gc-run.kt
+      sha256: sha256:96582740832088f7840359eb6337065c6da90e372a56a6ab8889afdb820a218f
+      mode: excerpt
+      excerpt:
+        lines:
+          - 241
+          - 241
+      upstream_sha256: sha256:ad6da8578c62e173e6a32e925a9dcab1446da6cb6d21c2ad6c2c5b08bbd7ab14
+    witness:
+      witness_id: w-xtdb-v2-2-0--leader-gc-run
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/kotlin/xtdb/indexer/LeaderLogProcessor.kt
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/kotlin/xtdb/indexer/LeaderLogProcessor.kt#L241
+      visibility: public
+  xtdb-v2-2-0--ledger-package:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/ledger-package.java
+      sha256: sha256:4df9dcd39f64f6ba7a0a8f6b548973e78bbcf3c827d50cd752e12a1ca37d791b
+      mode: excerpt
+      excerpt:
+        lines:
+          - 17
+          - 17
+      upstream_sha256: sha256:b066f02660d8f1475ff191019f7b08031aab164b942672e1e6908b25a0eb6ca1
+    witness:
+      witness_id: w-xtdb-v2-2-0--ledger-package
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/java/org/apache/arrow/memory/BufferLedger.java
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/java/org/apache/arrow/memory/BufferLedger.java#L17
+      visibility: public
+  xtdb-v2-2-0--ledger-retain-xtdb:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/ledger-retain-xtdb.java
+      sha256: sha256:a9201195da59dbace323104db6ef9f4d6c7cc0c33fe6cedccf6ab9c66a2e1674
+      mode: excerpt
+      excerpt:
+        lines:
+          - 179
+          - 179
+      upstream_sha256: sha256:b066f02660d8f1475ff191019f7b08031aab164b942672e1e6908b25a0eb6ca1
+    witness:
+      witness_id: w-xtdb-v2-2-0--ledger-retain-xtdb
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/java/org/apache/arrow/memory/BufferLedger.java
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/java/org/apache/arrow/memory/BufferLedger.java#L179
+      visibility: public
+  xtdb-v2-2-0--lex-hex:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/lex-hex.kt
+      sha256: sha256:dc4dd52fe03025c53d6ab7941be9ae0b0df3376d65befffbb5483cf70bcacb58
+      mode: excerpt
+      excerpt:
+        lines:
+          - 167
+          - 167
+      upstream_sha256: sha256:9a0c8a5bab5c3ff845139361475be0e3649b923aad20ffa6a4fa3cfea5b730df
+    witness:
+      witness_id: w-xtdb-v2-2-0--lex-hex
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/kotlin/xtdb/util/StringUtil.kt
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/kotlin/xtdb/util/StringUtil.kt#L167
+      visibility: public
+  xtdb-v2-2-0--live-table-l0:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/live-table-l0.kt
+      sha256: sha256:4d0db59b08a4b3f31487253558397fdcbcbaabc943afb5b2217404ed5b4cf4eb
+      mode: excerpt
+      excerpt:
+        lines:
+          - 195
+          - 195
+      upstream_sha256: sha256:6193ab693970b560f7c6896f5772704951de244d6c1bb164d8ee539264078df9
+    witness:
+      witness_id: w-xtdb-v2-2-0--live-table-l0
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/kotlin/xtdb/indexer/LiveTable.kt
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/kotlin/xtdb/indexer/LiveTable.kt#L195
+      visibility: public
+  xtdb-v2-2-0--local-log:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/local-log.kt
+      sha256: sha256:dd9ff1bb3b0b0516e88423be5afa1a43a311839562f45eb9d99eafcf49ef88cc
+      mode: excerpt
+      excerpt:
+        lines:
+          - 45
+          - 362
+      upstream_sha256: sha256:39f86a5215d46e8c294386b0c508ca21c5dfd808cd7a8b285dac6450b94d2763
+    witness:
+      witness_id: w-xtdb-v2-2-0--local-log
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/kotlin/xtdb/api/log/LocalLog.kt
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/kotlin/xtdb/api/log/LocalLog.kt#L45-L362
+      visibility: public
+  xtdb-v2-2-0--local-replica-log:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/local-replica-log.kt
+      sha256: sha256:859d326a945e46c69a7b51cea46699d735e066936e11b06c92729c8b4257158c
+      mode: excerpt
+      excerpt:
+        lines:
+          - 350
+          - 350
+      upstream_sha256: sha256:39f86a5215d46e8c294386b0c508ca21c5dfd808cd7a8b285dac6450b94d2763
+    witness:
+      witness_id: w-xtdb-v2-2-0--local-replica-log
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/kotlin/xtdb/api/log/LocalLog.kt
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/kotlin/xtdb/api/log/LocalLog.kt#L350
+      visibility: public
+  xtdb-v2-2-0--log-factory:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/log-factory.clj
+      sha256: sha256:603eee52a3d272c21120c73a5d77eeb38263b02905df14db6a9dd6b7c2decdd9
+      mode: excerpt
+      excerpt:
+        lines:
+          - 75
+          - 79
+      upstream_sha256: sha256:9fbc14acf10355792b27b917c42bc05dfad6d465ff1d6674750cc30781d3d344
+    witness:
+      witness_id: w-xtdb-v2-2-0--log-factory
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/clojure/xtdb/log.clj
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/clojure/xtdb/log.clj#L75-L79
+      visibility: public
+  xtdb-v2-2-0--log-in-memory:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/log-in-memory.clj
+      sha256: sha256:33c069f0e790dc4146fe53a9a3916ea1f880d3694694935eaa093c7a20ebc353
+      mode: excerpt
+      excerpt:
+        lines:
+          - 81
+          - 81
+      upstream_sha256: sha256:9fbc14acf10355792b27b917c42bc05dfad6d465ff1d6674750cc30781d3d344
+    witness:
+      witness_id: w-xtdb-v2-2-0--log-in-memory
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/clojure/xtdb/log.clj
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/clojure/xtdb/log.clj#L81
+      visibility: public
+  xtdb-v2-2-0--log-kafka:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/log-kafka.clj
+      sha256: sha256:bb0c84dd7ab973fec569ef5a0d5e8aaad207983260f6845e939608512f1481b3
+      mode: excerpt
+      excerpt:
+        lines:
+          - 83
+          - 83
+      upstream_sha256: sha256:9fbc14acf10355792b27b917c42bc05dfad6d465ff1d6674750cc30781d3d344
+    witness:
+      witness_id: w-xtdb-v2-2-0--log-kafka
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/clojure/xtdb/log.clj
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/clojure/xtdb/log.clj#L83
+      visibility: public
+  xtdb-v2-2-0--memory-cache-ratio:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/memory-cache-ratio.kt
+      sha256: sha256:7330d70338be2a650868529fb3a3e0a649650f02a43a619243f08262995f4e13
+      mode: excerpt
+      excerpt:
+        lines:
+          - 250
+          - 250
+      upstream_sha256: sha256:12f69d36f71cb4b4a7b63579a262fafeb2926df2d03c351c5249e806dddecfeb
+    witness:
+      witness_id: w-xtdb-v2-2-0--memory-cache-ratio
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/kotlin/xtdb/cache/MemoryCache.kt
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/kotlin/xtdb/cache/MemoryCache.kt#L250
+      visibility: public
+  xtdb-v2-2-0--meta-path:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/meta-path.kt
+      sha256: sha256:7a7464b66c2a39d76b19559eb800bf8cb615ca56df18b553ccdda031f928f964
+      mode: excerpt
+      excerpt:
+        lines:
+          - 25
+          - 25
+      upstream_sha256: sha256:c150ad9602aff55046157338811844703bbfcd433511728c702ebdf27ef9ad9e
+    witness:
+      witness_id: w-xtdb-v2-2-0--meta-path
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/kotlin/xtdb/table/TableSlug.kt
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/kotlin/xtdb/table/TableSlug.kt#L25
+      visibility: public
+  xtdb-v2-2-0--no-rows:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/no-rows.kt
+      sha256: sha256:878d6399267f1f2aab874f44571aa6004081f420f7a87049f142efacf703412a
+      mode: excerpt
+      excerpt:
+        lines:
+          - 193
+          - 193
+      upstream_sha256: sha256:6193ab693970b560f7c6896f5772704951de244d6c1bb164d8ee539264078df9
+    witness:
+      witness_id: w-xtdb-v2-2-0--no-rows
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/kotlin/xtdb/indexer/LiveTable.kt
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/kotlin/xtdb/indexer/LiveTable.kt#L193
+      visibility: public
+  xtdb-v2-2-0--node-config:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/node-config.kt
+      sha256: sha256:c757e990b4b1a11faef2ddde6715d3c2ab7195c28e2241a21d896334f400837a
+      mode: excerpt
+      excerpt:
+        lines:
+          - 1642
+          - 1642
+      upstream_sha256: sha256:b45623d110421c444bed0e14060094417d68c5f29346a4c4251536a34dcaf440
+    witness:
+      witness_id: w-xtdb-v2-2-0--node-config
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/kotlin/xtdb/api/Xtdb.kt
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/kotlin/xtdb/api/Xtdb.kt#L1642
+      visibility: public
+  xtdb-v2-2-0--node-delete-erase:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/node-delete-erase.clj
+      sha256: sha256:35a6365572ed63cedc4a09c127d4623e045836a934c8b7a8a00922aa4df3b6a0
+      mode: excerpt
+      excerpt:
+        lines:
+          - 97
+          - 119
+      upstream_sha256: sha256:7bac64747688c5712bf3ccfb14b7c0f9f2ad8a86bd00e81a5e9431b966aac519
+    witness:
+      witness_id: w-xtdb-v2-2-0--node-delete-erase
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/clojure/xtdb/adbc.clj
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/clojure/xtdb/adbc.clj#L97-L119
+      visibility: public
+  xtdb-v2-2-0--plan-q:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/plan-q.clj
+      sha256: sha256:c4444a0d030981b1da8b98659e67e6e144abed9f37ada788db3accc8a68f6499
+      mode: excerpt
+      excerpt:
+        lines:
+          - 94
+          - 118
+      upstream_sha256: sha256:b16685624979e87259780b9fb3ae9c6af58f040af81115d27ce8987e378acec0
+    witness:
+      witness_id: w-xtdb-v2-2-0--plan-q
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: api/src/main/clojure/xtdb/api.clj
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/api/src/main/clojure/xtdb/api.clj#L94-L118
+      visibility: public
+  xtdb-v2-2-0--polygon-erase:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/polygon-erase.kt
+      sha256: sha256:44d1f3a91e4eb44fe45ad4abfdc8e3ee4052ae4d11223341191403f432eea819
+      mode: excerpt
+      excerpt:
+        lines:
+          - 7
+          - 48
+      upstream_sha256: sha256:1336cfc627fcc45c293691197c0b78d68ce977724ae2fe73631ff74b5f21f3f5
+    witness:
+      witness_id: w-xtdb-v2-2-0--polygon-erase
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/kotlin/xtdb/bitemporal/PolygonCalculator.kt
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/kotlin/xtdb/bitemporal/PolygonCalculator.kt#L7-L48
+      visibility: public
+  xtdb-v2-2-0--primary-db:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/primary-db.clj
+      sha256: sha256:03204d9db7d61f5872de2e662048f3405c09f40bba63183d45281e8a736b99d4
+      mode: excerpt
+      excerpt:
+        lines:
+          - 20
+          - 23
+      upstream_sha256: sha256:24d072d93ca8149dcc5362d63ed6725a71d24f194e516eeceda350912ddafb37
+    witness:
+      witness_id: w-xtdb-v2-2-0--primary-db
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/clojure/xtdb/db_catalog.clj
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/clojure/xtdb/db_catalog.clj#L20-L23
+      visibility: public
+  xtdb-v2-2-0--put-fn-removed:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/put-fn-removed.clj
+      sha256: sha256:8cd3d1b47538b8a16bdba6511fc6d6e7a512270cf4616e6a131246e9f629eb50
+      mode: excerpt
+      excerpt:
+        lines:
+          - 75
+          - 79
+      upstream_sha256: sha256:b3d248ace6d5c89e89746e25bab6eb8c2b8505a6d25d6594a0e30f5c16539f04
+    witness:
+      witness_id: w-xtdb-v2-2-0--put-fn-removed
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: api/src/main/clojure/xtdb/tx_ops.clj
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/api/src/main/clojure/xtdb/tx_ops.clj#L75-L79
+      visibility: public
+  xtdb-v2-2-0--q-opts:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/q-opts.clj
+      sha256: sha256:96510f5d25f82dcf43e23275c3a44c85013476da53b37df1db6b5f3e179c6fcb
+      mode: excerpt
+      excerpt:
+        lines:
+          - 120
+          - 164
+      upstream_sha256: sha256:b16685624979e87259780b9fb3ae9c6af58f040af81115d27ce8987e378acec0
+    witness:
+      witness_id: w-xtdb-v2-2-0--q-opts
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: api/src/main/clojure/xtdb/api.clj
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/api/src/main/clojure/xtdb/api.clj#L120-L164
+      visibility: public
+  xtdb-v2-2-0--q-snapshot-time:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/q-snapshot-time.clj
+      sha256: sha256:8b37db79990f78b9ac78cbf45645d22d85f7da099da0d22edead291afe1356c0
+      mode: excerpt
+      excerpt:
+        lines:
+          - 156
+          - 156
+      upstream_sha256: sha256:b16685624979e87259780b9fb3ae9c6af58f040af81115d27ce8987e378acec0
+    witness:
+      witness_id: w-xtdb-v2-2-0--q-snapshot-time
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: api/src/main/clojure/xtdb/api.clj
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/api/src/main/clojure/xtdb/api.clj#L156
+      visibility: public
+  xtdb-v2-2-0--quiet-flush:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/quiet-flush.kt
+      sha256: sha256:3ce1df395fd4fccc4a5c4451defb3117a8f044e51547483b45c2b0b8c430170c
+      mode: excerpt
+      excerpt:
+        lines:
+          - 11
+          - 11
+      upstream_sha256: sha256:64e1a02bf5fecfbb4208ef09d6f7d8d1de2630a0c5fcb31a4262b921bb9c574e
+    witness:
+      witness_id: w-xtdb-v2-2-0--quiet-flush
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/kotlin/xtdb/indexer/BlockFlusher.kt
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/kotlin/xtdb/indexer/BlockFlusher.kt#L11
+      visibility: public
+  xtdb-v2-2-0--read-only-compactor:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/read-only-compactor.kt
+      sha256: sha256:3c23c2f982f11f29c74fa043c6b581bdecd07c222a6493bde76fa968aaba1dd9
+      mode: excerpt
+      excerpt:
+        lines:
+          - 328
+          - 328
+      upstream_sha256: sha256:8455da9db9cca14d33952a061154466d8c5972e4385020b437c95e5d6bf0a087
+    witness:
+      witness_id: w-xtdb-v2-2-0--read-only-compactor
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/kotlin/xtdb/database/Database.kt
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/kotlin/xtdb/database/Database.kt#L328
+      visibility: public
+  xtdb-v2-2-0--read-only-follows:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/read-only-follows.kt
+      sha256: sha256:99c424786b327a73b2f2df91fd85dbf7c62f277d4252bc803a8b2a884d414c75
+      mode: excerpt
+      excerpt:
+        lines:
+          - 280
+          - 280
+      upstream_sha256: sha256:f07451f7b672b170a07a9b584e504762af1577a8626e8d74ad398d9ff09d101f
+    witness:
+      witness_id: w-xtdb-v2-2-0--read-only-follows
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/kotlin/xtdb/indexer/LogProcessor.kt
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/kotlin/xtdb/indexer/LogProcessor.kt#L280
+      visibility: public
+  xtdb-v2-2-0--resolver-system-time:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/resolver-system-time.kt
+      sha256: sha256:027af995a2a61aff77b132d5a353af1849a080a51b46640c5801bae7f7ac6693
+      mode: excerpt
+      excerpt:
+        lines:
+          - 215
+          - 215
+      upstream_sha256: sha256:1df9150eebf9aa07a00b7f9a72d395b533a606c8da910194951c29a9ff4c95d5
+    witness:
+      witness_id: w-xtdb-v2-2-0--resolver-system-time
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/kotlin/xtdb/indexer/TxResolver.kt
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/kotlin/xtdb/indexer/TxResolver.kt#L215
+      visibility: public
+  xtdb-v2-2-0--rollback-reads:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/rollback-reads.kt
+      sha256: sha256:286fd0bee7fb5fc8899bd6e93d691978a4d8732c64c06e9b3a68429228fbbedd
+      mode: excerpt
+      excerpt:
+        lines:
+          - 68
+          - 68
+      upstream_sha256: sha256:827018e0dc48337b8869ef7c2f4cf66c8cc24d36d37b952b1c14bf47e0ae99f2
+    witness:
+      witness_id: w-xtdb-v2-2-0--rollback-reads
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/kotlin/xtdb/api/storage/Storage.kt
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/kotlin/xtdb/api/storage/Storage.kt#L68
+      visibility: public
+  xtdb-v2-2-0--segment-merge:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/segment-merge.kt
+      sha256: sha256:73eb670af8c549da726526263e4f2e188340dffde247f1e3f5cf9fbde866e80a
+      mode: excerpt
+      excerpt:
+        lines:
+          - 115
+          - 316
+      upstream_sha256: sha256:7488cc3e1a1ce1750261f9f2c9a2633fbf50c2dc9a761ef204d5eae550519550
+    witness:
+      witness_id: w-xtdb-v2-2-0--segment-merge
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/kotlin/xtdb/compactor/SegmentMerge.kt
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/kotlin/xtdb/compactor/SegmentMerge.kt#L115-L316
+      visibility: public
+  xtdb-v2-2-0--server-host:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/server-host.kt
+      sha256: sha256:51c72239650be74d2753c7dfdd4d2209157007f92d75a3f73c5630db7eb26860
+      mode: excerpt
+      excerpt:
+        lines:
+          - 12
+          - 12
+      upstream_sha256: sha256:221ed9d565a715314d50a334f6ed7d7df38ecdd3c605fef7f3c1b6fda2708797
+    witness:
+      witness_id: w-xtdb-v2-2-0--server-host
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/kotlin/xtdb/api/ServerConfig.kt
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/kotlin/xtdb/api/ServerConfig.kt#L12
+      visibility: public
+  xtdb-v2-2-0--server-nil:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/server-nil.clj
+      sha256: sha256:9cf702acb4989b0c27e453cd019931380c0d9b602325f07359d2500f564d0e07
+      mode: excerpt
+      excerpt:
+        lines:
+          - 1893
+          - 1909
+      upstream_sha256: sha256:b5189f1fa27e644d609b549ce7b323b92dccf3eda43a8c79a05adf7c83d9f853
+    witness:
+      witness_id: w-xtdb-v2-2-0--server-nil
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/clojure/xtdb/pgwire.clj
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/clojure/xtdb/pgwire.clj#L1893-L1909
+      visibility: public
+  xtdb-v2-2-0--server-port:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/server-port.kt
+      sha256: sha256:e373e68b270fd73363ca4d8736a47f3e20bd2cf3fb471e570077c55435fb773b
+      mode: excerpt
+      excerpt:
+        lines:
+          - 30
+          - 30
+      upstream_sha256: sha256:221ed9d565a715314d50a334f6ed7d7df38ecdd3c605fef7f3c1b6fda2708797
+    witness:
+      witness_id: w-xtdb-v2-2-0--server-port
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/kotlin/xtdb/api/ServerConfig.kt
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/kotlin/xtdb/api/ServerConfig.kt#L30
+      visibility: public
+  xtdb-v2-2-0--signal-compactor:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/signal-compactor.kt
+      sha256: sha256:2c52afc406dd64cf4b66f51e55a0265df06ce39a77c13c1a407d911444a936a5
+      mode: excerpt
+      excerpt:
+        lines:
+          - 295
+          - 295
+      upstream_sha256: sha256:5d85297ae6aa79d28e165dce2829b71ed1ded60a750c10b0834b0cd3ca501aee
+    witness:
+      witness_id: w-xtdb-v2-2-0--signal-compactor
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/kotlin/xtdb/indexer/BlockCutter.kt
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/kotlin/xtdb/indexer/BlockCutter.kt#L295
+      visibility: public
+  xtdb-v2-2-0--single-partition-keys:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/single-partition-keys.kt
+      sha256: sha256:fb7c96338fdd228b20729d6653dbbe98995cd3bd99814b66f56dccbcd656ecfa
+      mode: excerpt
+      excerpt:
+        lines:
+          - 66
+          - 66
+      upstream_sha256: sha256:827018e0dc48337b8869ef7c2f4cf66c8cc24d36d37b952b1c14bf47e0ae99f2
+    witness:
+      witness_id: w-xtdb-v2-2-0--single-partition-keys
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/kotlin/xtdb/api/storage/Storage.kt
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/kotlin/xtdb/api/storage/Storage.kt#L66
+      visibility: public
+  xtdb-v2-2-0--single-partition-layout:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/single-partition-layout.kt
+      sha256: sha256:8c685add39f4ab044a37cb665e22b8f59c7f859fb676c30b9d83541999ea0892
+      mode: excerpt
+      excerpt:
+        lines:
+          - 67
+          - 67
+      upstream_sha256: sha256:827018e0dc48337b8869ef7c2f4cf66c8cc24d36d37b952b1c14bf47e0ae99f2
+    witness:
+      witness_id: w-xtdb-v2-2-0--single-partition-layout
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/kotlin/xtdb/api/storage/Storage.kt
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/kotlin/xtdb/api/storage/Storage.kt#L67
+      visibility: public
+  xtdb-v2-2-0--snapshot-lifetime:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/snapshot-lifetime.kt
+      sha256: sha256:84c667821feb0e616976927494e5d3f747f0b01f9aedd19db4820ddb0cf65873
+      mode: excerpt
+      excerpt:
+        lines:
+          - 40
+          - 40
+      upstream_sha256: sha256:4b47a9bd9c536a01aa73b6662840ab921ad43ae3f94706c399e0bbcae5dd14de
+    witness:
+      witness_id: w-xtdb-v2-2-0--snapshot-lifetime
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/kotlin/xtdb/trie/TrieCatalog.kt
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/kotlin/xtdb/trie/TrieCatalog.kt#L40
+      visibility: public
+  xtdb-v2-2-0--sql-op:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/sql-op.clj
+      sha256: sha256:af4d0271bc2cfa898c114457e1cd37d6b4189e0aaeca165007b402729d4784a2
+      mode: excerpt
+      excerpt:
+        lines:
+          - 53
+          - 57
+      upstream_sha256: sha256:b3d248ace6d5c89e89746e25bab6eb8c2b8505a6d25d6594a0e30f5c16539f04
+    witness:
+      witness_id: w-xtdb-v2-2-0--sql-op
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: api/src/main/clojure/xtdb/tx_ops.clj
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/api/src/main/clojure/xtdb/tx_ops.clj#L53-L57
+      visibility: public
+  xtdb-v2-2-0--src-array-length:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/src-array-length.clj
+      sha256: sha256:b668bbdd056526add0693bf6729273fb3bf9d662e589bd131f21fa44a2eb1536
+      mode: excerpt
+      excerpt:
+        lines:
+          - 2292
+          - 2300
+      upstream_sha256: sha256:ee03eee26f16d63bc7bd27df80d675d3c65ce3b7db35e3d5d93aef872dc814f4
+    witness:
+      witness_id: w-xtdb-v2-2-0--src-array-length
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/clojure/xtdb/expression.clj
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/clojure/xtdb/expression.clj#L2292-L2300
+      visibility: public
+  xtdb-v2-2-0--src-cardinality:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/src-cardinality.clj
+      sha256: sha256:f721b1d9eee9ec55391e5c045e8a6a3c369d1b649efc596309142b809f7e4359
+      mode: excerpt
+      excerpt:
+        lines:
+          - 2242
+          - 2244
+      upstream_sha256: sha256:ee03eee26f16d63bc7bd27df80d675d3c65ce3b7db35e3d5d93aef872dc814f4
+    witness:
+      witness_id: w-xtdb-v2-2-0--src-cardinality
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/clojure/xtdb/expression.clj
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/clojure/xtdb/expression.clj#L2242-L2244
+      visibility: public
+  xtdb-v2-2-0--src-character-length:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/src-character-length.clj
+      sha256: sha256:398a698b7c6d0ce152e75ebe42b12359aa4500986e0bccdabb749a421fcb4648
+      mode: excerpt
+      excerpt:
+        lines:
+          - 1568
+          - 1570
+      upstream_sha256: sha256:ee03eee26f16d63bc7bd27df80d675d3c65ce3b7db35e3d5d93aef872dc814f4
+    witness:
+      witness_id: w-xtdb-v2-2-0--src-character-length
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/clojure/xtdb/expression.clj
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/clojure/xtdb/expression.clj#L1568-L1570
+      visibility: public
+  xtdb-v2-2-0--src-from-opt-keys:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/src-from-opt-keys.clj
+      sha256: sha256:11d8e9bca2ba18885289f3b8e51167224094043175b02efbb0163395c5507e7a
+      mode: excerpt
+      excerpt:
+        lines:
+          - 343
+          - 343
+      upstream_sha256: sha256:8b16aba608098aa608ea1025fa216a78d5942be3b45056103afec804cd2e3040
+    witness:
+      witness_id: w-xtdb-v2-2-0--src-from-opt-keys
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/clojure/xtdb/xtql.clj
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/clojure/xtdb/xtql.clj#L343
+      visibility: public
+  xtdb-v2-2-0--src-length-list:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/src-length-list.clj
+      sha256: sha256:f73dedf85b8b6f9b0b36a11e9c99b24ee42d692b29bd881420b6a4e18f7909a9
+      mode: excerpt
+      excerpt:
+        lines:
+          - 2252
+          - 2253
+      upstream_sha256: sha256:ee03eee26f16d63bc7bd27df80d675d3c65ce3b7db35e3d5d93aef872dc814f4
+    witness:
+      witness_id: w-xtdb-v2-2-0--src-length-list
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/clojure/xtdb/expression.clj
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/clojure/xtdb/expression.clj#L2252-L2253
+      visibility: public
+  xtdb-v2-2-0--src-length-set:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/src-length-set.clj
+      sha256: sha256:07b8de836a2434545fe7c35eba0f34551c5c79ea2f2e3d40d18c1b29b66f6bf8
+      mode: excerpt
+      excerpt:
+        lines:
+          - 2255
+          - 2257
+      upstream_sha256: sha256:ee03eee26f16d63bc7bd27df80d675d3c65ce3b7db35e3d5d93aef872dc814f4
+    witness:
+      witness_id: w-xtdb-v2-2-0--src-length-set
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/clojure/xtdb/expression.clj
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/clojure/xtdb/expression.clj#L2255-L2257
+      visibility: public
+  xtdb-v2-2-0--src-length-utf8:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/src-length-utf8.clj
+      sha256: sha256:6f581edb86bde2a883cdd8e07a98dde579fbd13a92889a82d789aef5f42f94e1
+      mode: excerpt
+      excerpt:
+        lines:
+          - 2246
+          - 2247
+      upstream_sha256: sha256:ee03eee26f16d63bc7bd27df80d675d3c65ce3b7db35e3d5d93aef872dc814f4
+    witness:
+      witness_id: w-xtdb-v2-2-0--src-length-utf8
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/clojure/xtdb/expression.clj
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/clojure/xtdb/expression.clj#L2246-L2247
+      visibility: public
+  xtdb-v2-2-0--src-nth:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/src-nth.clj
+      sha256: sha256:ff1813dd1b190396f0b1531188456912a495db527374c230c15dd74ee4c0c9f5
+      mode: excerpt
+      excerpt:
+        lines:
+          - 2225
+          - 2237
+      upstream_sha256: sha256:ee03eee26f16d63bc7bd27df80d675d3c65ce3b7db35e3d5d93aef872dc814f4
+    witness:
+      witness_id: w-xtdb-v2-2-0--src-nth
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/clojure/xtdb/expression.clj
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/clojure/xtdb/expression.clj#L2225-L2237
+      visibility: public
+  xtdb-v2-2-0--src-parse-expr:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/src-parse-expr.clj
+      sha256: sha256:ecb644d73c51c9349c46072280c107e18d7ff4defc6645849cd4e4f53d35a840
+      mode: excerpt
+      excerpt:
+        lines:
+          - 106
+          - 170
+      upstream_sha256: sha256:8b16aba608098aa608ea1025fa216a78d5942be3b45056103afec804cd2e3040
+    witness:
+      witness_id: w-xtdb-v2-2-0--src-parse-expr
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/clojure/xtdb/xtql.clj
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/clojure/xtdb/xtql.clj#L106-L170
+      visibility: public
+  xtdb-v2-2-0--src-parse-temporal-filter:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/src-parse-temporal-filter.clj
+      sha256: sha256:b55475908a5e902c8ea188759df0d16d7df37d363afebee041049fce57376a07
+      mode: excerpt
+      excerpt:
+        lines:
+          - 233
+          - 264
+      upstream_sha256: sha256:8b16aba608098aa608ea1025fa216a78d5942be3b45056103afec804cd2e3040
+    witness:
+      witness_id: w-xtdb-v2-2-0--src-parse-temporal-filter
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/clojure/xtdb/xtql.clj
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/clojure/xtdb/xtql.clj#L233-L264
+      visibility: public
+  xtdb-v2-2-0--src-recursive-cte:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/src-recursive-cte.clj
+      sha256: sha256:72c1a15d886d70dbc927973181c1e596b90332d9128dc6a2b6a86dd614af660b
+      mode: excerpt
+      excerpt:
+        lines:
+          - 265
+          - 265
+      upstream_sha256: sha256:1ace785e9d1b580b3144b33a915333a5977911f01258dc093b2c8f068a7c4e1a
+    witness:
+      witness_id: w-xtdb-v2-2-0--src-recursive-cte
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/clojure/xtdb/sql.clj
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/clojure/xtdb/sql.clj#L265
+      visibility: public
+  xtdb-v2-2-0--src-subquery-forms:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/src-subquery-forms.clj
+      sha256: sha256:c77b2332cc6f5b6e6782728cc43b8ad59b4aca936fec8c52e3c667b9cc40bf30
+      mode: excerpt
+      excerpt:
+        lines:
+          - 141
+          - 141
+      upstream_sha256: sha256:8b16aba608098aa608ea1025fa216a78d5942be3b45056103afec804cd2e3040
+    witness:
+      witness_id: w-xtdb-v2-2-0--src-subquery-forms
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/clojure/xtdb/xtql.clj
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/clojure/xtdb/xtql.clj#L141
+      visibility: public
+  xtdb-v2-2-0--src-union-all:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/src-union-all.clj
+      sha256: sha256:b980624f5eab962fbd14aef04ec86c8a9562610da72d183316206e95ae2ba017
+      mode: excerpt
+      excerpt:
+        lines:
+          - 614
+          - 617
+      upstream_sha256: sha256:8b16aba608098aa608ea1025fa216a78d5942be3b45056103afec804cd2e3040
+    witness:
+      witness_id: w-xtdb-v2-2-0--src-union-all
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/clojure/xtdb/xtql.clj
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/clojure/xtdb/xtql.clj#L614-L617
+      visibility: public
+  xtdb-v2-2-0--src-unknown-clause:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/src-unknown-clause.clj
+      sha256: sha256:6ee92c9e3cc54338ba12ad82e98bb112d256239e8e3d932c457d9bf40e7c3c10
+      mode: excerpt
+      excerpt:
+        lines:
+          - 77
+          - 78
+      upstream_sha256: sha256:8b16aba608098aa608ea1025fa216a78d5942be3b45056103afec804cd2e3040
+    witness:
+      witness_id: w-xtdb-v2-2-0--src-unknown-clause
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/clojure/xtdb/xtql.clj
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/clojure/xtdb/xtql.clj#L77-L78
+      visibility: public
+  xtdb-v2-2-0--src-unknown-op:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/src-unknown-op.clj
+      sha256: sha256:73d5c433176003efd03693f77f5b649dd138acfb5e97ed3350b680ebbca21300
+      mode: excerpt
+      excerpt:
+        lines:
+          - 44
+          - 45
+      upstream_sha256: sha256:8b16aba608098aa608ea1025fa216a78d5942be3b45056103afec804cd2e3040
+    witness:
+      witness_id: w-xtdb-v2-2-0--src-unknown-op
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/clojure/xtdb/xtql.clj
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/clojure/xtdb/xtql.clj#L44-L45
+      visibility: public
+  xtdb-v2-2-0--start-node:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/start-node.clj
+      sha256: sha256:95b739109ad8f4b2cfcb4e7f663fbf21958b78e04ba47d57d823b82148e54e8f
+      mode: excerpt
+      excerpt:
+        lines:
+          - 102
+          - 119
+      upstream_sha256: sha256:2b4fff0beb7cf8d1c5cf82c80d7152568e25f2d6fbce4b707b02b598df434f93
+    witness:
+      witness_id: w-xtdb-v2-2-0--start-node
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/clojure/xtdb/node.clj
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/clojure/xtdb/node.clj#L102-L119
+      visibility: public
+  xtdb-v2-2-0--storage-bump:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/storage-bump.kt
+      sha256: sha256:6c03e5f6afb18165c78473ac7d51fb94a1dd68f9e684d79d1a5298c7171b0938
+      mode: excerpt
+      excerpt:
+        lines:
+          - 39
+          - 39
+      upstream_sha256: sha256:827018e0dc48337b8869ef7c2f4cf66c8cc24d36d37b952b1c14bf47e0ae99f2
+    witness:
+      witness_id: w-xtdb-v2-2-0--storage-bump
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/kotlin/xtdb/api/storage/Storage.kt
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/kotlin/xtdb/api/storage/Storage.kt#L39
+      visibility: public
+  xtdb-v2-2-0--storage-root:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/storage-root.kt
+      sha256: sha256:c5afda492ac5a4319c16ad12539e9831fce2e55b7ddcf5e37d298ad5a8057d2d
+      mode: excerpt
+      excerpt:
+        lines:
+          - 45
+          - 45
+      upstream_sha256: sha256:827018e0dc48337b8869ef7c2f4cf66c8cc24d36d37b952b1c14bf47e0ae99f2
+    witness:
+      witness_id: w-xtdb-v2-2-0--storage-root
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/kotlin/xtdb/api/storage/Storage.kt
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/kotlin/xtdb/api/storage/Storage.kt#L45
+      visibility: public
+  xtdb-v2-2-0--storage-version:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/storage-version.kt
+      sha256: sha256:233843199246762b99118b786b49b3a0d61305e20dc247797e5fb7870a48ac22
+      mode: excerpt
+      excerpt:
+        lines:
+          - 40
+          - 40
+      upstream_sha256: sha256:827018e0dc48337b8869ef7c2f4cf66c8cc24d36d37b952b1c14bf47e0ae99f2
+    witness:
+      witness_id: w-xtdb-v2-2-0--storage-version
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/kotlin/xtdb/api/storage/Storage.kt
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/kotlin/xtdb/api/storage/Storage.kt#L40
+      visibility: public
+  xtdb-v2-2-0--string-length:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/string-length.md
+      sha256: sha256:f470758c7c748fe3e634297ef79e1cd9588490b2cb780c907e3956db4072c498
+      mode: excerpt
+      excerpt:
+        lines:
+          - 10
+          - 10
+      upstream_sha256: sha256:e6654e3c1d98a1fa9ebe3d4e5f2200e0f87a45c02a42a89558f0a69e771a4790
+    witness:
+      witness_id: w-xtdb-v2-2-0--string-length
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: docs/src/content/docs/reference/main/stdlib/string.md
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/docs/src/content/docs/reference/main/stdlib/string.md#L10
+      visibility: public
+  xtdb-v2-2-0--submit-tx-opts:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/submit-tx-opts.clj
+      sha256: sha256:86fc76975645029d4b25db9e9277abf7a1ad127fd601133b648045dd70310c44
+      mode: excerpt
+      excerpt:
+        lines:
+          - 258
+          - 303
+      upstream_sha256: sha256:b16685624979e87259780b9fb3ae9c6af58f040af81115d27ce8987e378acec0
+    witness:
+      witness_id: w-xtdb-v2-2-0--submit-tx-opts
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: api/src/main/clojure/xtdb/api.clj
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/api/src/main/clojure/xtdb/api.clj#L258-L303
+      visibility: public
+  xtdb-v2-2-0--supersede:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/supersede.clj
+      sha256: sha256:0bfec097a6404dae92b0bd993c0b2dd7f731201a227782ee3e34dc688d275e26
+      mode: excerpt
+      excerpt:
+        lines:
+          - 169
+          - 181
+      upstream_sha256: sha256:25f22caa5f5ee7277e861e7ef9cd7ed4598e318bc2affa6faa838a835fc7229d
+    witness:
+      witness_id: w-xtdb-v2-2-0--supersede
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/clojure/xtdb/trie_catalog.clj
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/clojure/xtdb/trie_catalog.clj#L169-L181
+      visibility: public
+  xtdb-v2-2-0--system-logger:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/system-logger.kt
+      sha256: sha256:2eae6a14d6ede0a09f963da56faa0409a1d15b15ea68c332f6ad307d1bfd16aa
+      mode: excerpt
+      excerpt:
+        lines:
+          - 8
+          - 8
+      upstream_sha256: sha256:8bf96dcea818b9cf7496a96862de40283ad6b49160792f66752d3900ca4d31a5
+    witness:
+      witness_id: w-xtdb-v2-2-0--system-logger
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/kotlin/xtdb/util/SystemLogger.kt
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/kotlin/xtdb/util/SystemLogger.kt#L8
+      visibility: public
+  xtdb-v2-2-0--template:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/template.clj
+      sha256: sha256:ad73962f342febfac46e6a728a27f6450bca55d6d4f7005afe8b37b43234f310
+      mode: excerpt
+      excerpt:
+        lines:
+          - 468
+          - 481
+      upstream_sha256: sha256:b16685624979e87259780b9fb3ae9c6af58f040af81115d27ce8987e378acec0
+    witness:
+      witness_id: w-xtdb-v2-2-0--template
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: api/src/main/clojure/xtdb/api.clj
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/api/src/main/clojure/xtdb/api.clj#L468-L481
+      visibility: public
+  xtdb-v2-2-0--to-config:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/to-config.clj
+      sha256: sha256:2be83eba03d8ffe6271d0bdbcc22c0a7849a9ceacc102476bed9705f9bb249ee
+      mode: excerpt
+      excerpt:
+        lines:
+          - 90
+          - 100
+      upstream_sha256: sha256:2b4fff0beb7cf8d1c5cf82c80d7152568e25f2d6fbce4b707b02b598df434f93
+    witness:
+      witness_id: w-xtdb-v2-2-0--to-config
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/clojure/xtdb/node.clj
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/clojure/xtdb/node.clj#L90-L100
+      visibility: public
+  xtdb-v2-2-0--trie-gc:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/trie-gc.kt
+      sha256: sha256:884263c576a130ad547b25016da645af474510784e836650551aa4e0c77d7567
+      mode: excerpt
+      excerpt:
+        lines:
+          - 52
+          - 216
+      upstream_sha256: sha256:3ffe4dc06d949c5170bd7212ffd2dd95c894aca26dbc5edaf430523cdd4dfdb7
+    witness:
+      witness_id: w-xtdb-v2-2-0--trie-gc
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/kotlin/xtdb/garbage_collector/TrieGarbageCollector.kt
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/kotlin/xtdb/garbage_collector/TrieGarbageCollector.kt#L52-L216
+      visibility: public
+  xtdb-v2-2-0--trie-writer-data:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/trie-writer-data.kt
+      sha256: sha256:570f64f8d9ec6e464bcb07ef0da30f6151951f2139fbe91b56002e41f94429f4
+      mode: excerpt
+      excerpt:
+        lines:
+          - 14
+          - 14
+      upstream_sha256: sha256:202228b0efa298257e167081a09a2a52c900c28fdbf130c20853c2559ac7d461
+    witness:
+      witness_id: w-xtdb-v2-2-0--trie-writer-data
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/kotlin/xtdb/trie/LiveTrieWriter.kt
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/kotlin/xtdb/trie/LiveTrieWriter.kt#L14
+      visibility: public
+  xtdb-v2-2-0--trie-writer-meta:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/trie-writer-meta.kt
+      sha256: sha256:cd7df97349a294f85ed5290f45edf4f48a0d4a2c85d2c7fd466e83c4a7181098
+      mode: excerpt
+      excerpt:
+        lines:
+          - 15
+          - 15
+      upstream_sha256: sha256:202228b0efa298257e167081a09a2a52c900c28fdbf130c20853c2559ac7d461
+    witness:
+      witness_id: w-xtdb-v2-2-0--trie-writer-meta
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/kotlin/xtdb/trie/LiveTrieWriter.kt
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/kotlin/xtdb/trie/LiveTrieWriter.kt#L15
+      visibility: public
+  xtdb-v2-2-0--tx-rows:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/tx-rows.kt
+      sha256: sha256:ede79bf879760c48774a4891ca0bb0eb088b0ea3f355dfd727218f19afb5b51e
+      mode: excerpt
+      excerpt:
+        lines:
+          - 141
+          - 141
+      upstream_sha256: sha256:5d85297ae6aa79d28e165dce2829b71ed1ded60a750c10b0834b0cd3ca501aee
+    witness:
+      witness_id: w-xtdb-v2-2-0--tx-rows
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/kotlin/xtdb/indexer/BlockCutter.kt
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/kotlin/xtdb/indexer/BlockCutter.kt#L141
+      visibility: public
+  xtdb-v2-2-0--txs-atomic:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/txs-atomic.md
+      sha256: sha256:f78178bc35ca7d91c2e1cdfc65d771cd0200601f974858ff5dfb4d38942a9e07
+      mode: excerpt
+      excerpt:
+        lines:
+          - 34
+          - 34
+      upstream_sha256: sha256:0b6454114048ecba211fb9895bf042877acc6e9999bf1281d0fc5d0a39b70424
+    witness:
+      witness_id: w-xtdb-v2-2-0--txs-atomic
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: docs/src/content/docs/about/txs-in-xtdb.md
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/docs/src/content/docs/about/txs-in-xtdb.md#L34
+      visibility: public
+  xtdb-v2-2-0--unknown-key:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/unknown-key.clj
+      sha256: sha256:bcbe401afe7d2b285f3af3f266402d6321ebde034ab698ef3f7678433594ca71
+      mode: excerpt
+      excerpt:
+        lines:
+          - 87
+          - 88
+      upstream_sha256: sha256:2b4fff0beb7cf8d1c5cf82c80d7152568e25f2d6fbce4b707b02b598df434f93
+    witness:
+      witness_id: w-xtdb-v2-2-0--unknown-key
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/clojure/xtdb/node.clj
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/clojure/xtdb/node.clj#L87-L88
+      visibility: public
+  xtdb-v2-2-0--unknown-query-op:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/unknown-query-op.clj
+      sha256: sha256:689d8d1d8430403684a85f56937f4f69251a2e930cae5b13575abbeef8adab28
+      mode: excerpt
+      excerpt:
+        lines:
+          - 45
+          - 45
+      upstream_sha256: sha256:8b16aba608098aa608ea1025fa216a78d5942be3b45056103afec804cd2e3040
+    witness:
+      witness_id: w-xtdb-v2-2-0--unknown-query-op
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/clojure/xtdb/xtql.clj
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/clojure/xtdb/xtql.clj#L45
+      visibility: public
+  xtdb-v2-2-0--unknown-query-type:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/unknown-query-type.clj
+      sha256: sha256:827fb1c562dcfb618729c081ba13965f2b0d9ff6ea9930d75ca9c5598eb8c43a
+      mode: excerpt
+      excerpt:
+        lines:
+          - 116
+          - 116
+      upstream_sha256: sha256:b16685624979e87259780b9fb3ae9c6af58f040af81115d27ce8987e378acec0
+    witness:
+      witness_id: w-xtdb-v2-2-0--unknown-query-type
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: api/src/main/clojure/xtdb/api.clj
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/api/src/main/clojure/xtdb/api.clj#L116
+      visibility: public
+  xtdb-v2-2-0--unknown-tx-op:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/unknown-tx-op.clj
+      sha256: sha256:048a63729f179ea1eb357ac8b4f840468547ad0755982fadc27da5b40cd68d1d
+      mode: excerpt
+      excerpt:
+        lines:
+          - 27
+          - 27
+      upstream_sha256: sha256:b3d248ace6d5c89e89746e25bab6eb8c2b8505a6d25d6594a0e30f5c16539f04
+    witness:
+      witness_id: w-xtdb-v2-2-0--unknown-tx-op
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: api/src/main/clojure/xtdb/tx_ops.clj
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/api/src/main/clojure/xtdb/tx_ops.clj#L27
+      visibility: public
+  xtdb-v2-2-0--unknown-unify-clause:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/unknown-unify-clause.clj
+      sha256: sha256:9c9f68df1aa5a7fc4c4f1c65287ac2072ccbc0ab10fde909eb3d4837425c66b8
+      mode: excerpt
+      excerpt:
+        lines:
+          - 78
+          - 78
+      upstream_sha256: sha256:8b16aba608098aa608ea1025fa216a78d5942be3b45056103afec804cd2e3040
+    witness:
+      witness_id: w-xtdb-v2-2-0--unknown-unify-clause
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/clojure/xtdb/xtql.clj
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/clojure/xtdb/xtql.clj#L78
+      visibility: public
+  xtdb-v2-2-0--update-removed:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/update-removed.clj
+      sha256: sha256:f6187b267b0d90c65319f7078b060462ed5ca78e0060e82e8fa2c81bd7c02fb6
+      mode: excerpt
+      excerpt:
+        lines:
+          - 100
+          - 104
+      upstream_sha256: sha256:b3d248ace6d5c89e89746e25bab6eb8c2b8505a6d25d6594a0e30f5c16539f04
+    witness:
+      witness_id: w-xtdb-v2-2-0--update-removed
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: api/src/main/clojure/xtdb/tx_ops.clj
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/api/src/main/clojure/xtdb/tx_ops.clj#L100-L104
+      visibility: public
+  xtdb-v2-2-0--xtdb-closeable:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/xtdb-closeable.kt
+      sha256: sha256:1c33ac6feef0d3c225e70c6a41cd78bccd61e1a762bcb088a104a87c7f16e483
+      mode: excerpt
+      excerpt:
+        lines:
+          - 80
+          - 80
+      upstream_sha256: sha256:b45623d110421c444bed0e14060094417d68c5f29346a4c4251536a34dcaf440
+    witness:
+      witness_id: w-xtdb-v2-2-0--xtdb-closeable
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/kotlin/xtdb/api/Xtdb.kt
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/kotlin/xtdb/api/Xtdb.kt#L80
+      visibility: public
+  xtdb-v2-2-0--xtql-in-sql:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/xtql-in-sql.g4
+      sha256: sha256:d337ae400be77026e23464d12752b33079be47dec611b2619e584daf33dab635
+      mode: excerpt
+      excerpt:
+        lines:
+          - 704
+          - 704
+      upstream_sha256: sha256:46ac30b2a5b2cd94b60d4dba7f3e0e89e0bacdc05ab86f7d6367aed2d891840e
+    witness:
+      witness_id: w-xtdb-v2-2-0--xtql-in-sql
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/antlr/xtdb/antlr/Sql.g4
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/antlr/xtdb/antlr/Sql.g4#L704
+      visibility: public
+  xtdb-v2-2-0--xtql-sql:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/xtql-sql.clj
+      sha256: sha256:eb52615fd84318f52432e9c5cb99babc47d26f6d9c4ed121caef47c7cc108325
+      mode: excerpt
+      excerpt:
+        lines:
+          - 61
+          - 71
+      upstream_sha256: sha256:b16685624979e87259780b9fb3ae9c6af58f040af81115d27ce8987e378acec0
+    witness:
+      witness_id: w-xtdb-v2-2-0--xtql-sql
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: api/src/main/clojure/xtdb/api.clj
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/api/src/main/clojure/xtdb/api.clj#L61-L71
+      visibility: public
+  xtdb-v2-2-0--yaml-config:
+    profile: upstream-source
+    snapshot:
+      path: xtdb-v2-2-0/excerpts/yaml-config.kt
+      sha256: sha256:5a7edee3f6f6f895e056bd7a990c378672a70e251c4227feef7268cb61557d74
+      mode: excerpt
+      excerpt:
+        lines:
+          - 90
+          - 101
+      upstream_sha256: sha256:691aff28bf8581c194eb8821add4b1eb37a0eb10c4f7f79d3677813baba67cbc
+    witness:
+      witness_id: w-xtdb-v2-2-0--yaml-config
+      work_id: xtdb-v2-2-0
+      kind: git_file
+      repo: https://github.com/xtdb/xtdb.git
+      rev: c6c19623d90c658c15400fb46dc056f3735ed57b
+      path: core/src/main/kotlin/xtdb/api/YamlSerde.kt
+      presentation_url: https://github.com/xtdb/xtdb/blob/v2.2.0/core/src/main/kotlin/xtdb/api/YamlSerde.kt#L90-L101
+      visibility: public

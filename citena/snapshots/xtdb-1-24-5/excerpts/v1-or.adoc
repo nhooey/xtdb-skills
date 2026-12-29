@@ -1,0 +1,1 @@
+An `or` clause is satisfied if any of its legs are satisfied.

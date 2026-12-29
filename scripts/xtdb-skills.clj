@@ -2,23 +2,27 @@
 ;; xtdb-skills: the repository's commands, one tool with a command per job.
 ;;
 ;;   xtdb-skills test                              unit tests (no XTDB, Docker or network)
+;;   xtdb-skills verify [--target-release v2.2.0]  offline citena citation and ledger audit
+;;   xtdb-skills sync-ledgers [--check]            sync citena/ledgers/*.yaml from evals/
 ;;   xtdb-skills node start|stop                   the eval's XTDB container
 ;;   xtdb-skills eval seed|prompt|score|examples|storage SUITE...
 ;;   xtdb-skills releases SUITE... [--storage] [--tags REGEX]
-;;   xtdb-skills drift [SKILL...] [--to TAG] [--report FILE]
+;;   xtdb-skills drift [--to TAG] [--report FILE] [--log-url URL]
 ;;
 ;; Every command takes --help. It runs from the checkout holding the current
 ;; directory, so the dev shell and `nix run .#xtdb-skills` act on the same
-;; files. Each command but `drift` builds one process plan, a pure value
+;; files. Each command except `drift` builds one process plan, a pure value
 ;; that --dry-run prints instead of running.
 ;;
 ;; Exit status: 0 success, 1 failure (or, for `drift`, a cited span
-;; differs), 2 bad usage, 3 `skill-citations` itself failed.
+;; differs), 2 bad usage, 3 `citena` or `git` itself failed.
 
 (ns xtdb-skills
   (:require [babashka.cli :as cli]
             [babashka.fs :as fs]
             [babashka.process :as p]
+            [cheshire.core :as json]
+            [clj-yaml.core :as yaml]
             [clojure.edn :as edn]
             [clojure.string :as str]))
 
@@ -26,7 +30,10 @@
 ;; The commands, as data: usage, help and options for each.
 
 (def default-port 15432)
+(def default-target-release "v2.2.0")
 (def container "xtdb-eval")
+(def xtdb-repo-url "https://github.com/xtdb/xtdb.git")
+(def tag-re #"^v(2\.\d+\.\d+)(?:-((?:beta|rc)\d+(?:\.\d+)?))?$")
 
 (def port-opt {:port {:desc "Host port of the eval's XTDB node (default: XTDB_PORT, else 15432)" :coerce :long}})
 (def dry-run-opt {:dry-run {:desc "Print the command instead of running it" :coerce :boolean}})
@@ -36,9 +43,26 @@
    {:usage "xtdb-skills test"
     :summary "Run the unit tests"
     :help "Run the unit tests: the eval's pure parts, the release script's tag
-ordering and merging, this tool's plans, and the skills' names. None needs
-XTDB, Docker or the network; `nix flake check` runs them too."
+ordering and merging, this tool's plans, skill layout, and footnote-to-citena
+parity. None needs XTDB, Docker or the network; `nix flake check` runs them too."
     :spec dry-run-opt}
+
+   ["verify"]
+   {:usage "xtdb-skills verify [--target-release v2.2.0]"
+    :summary "Run offline citena verification across citations and ledgers"
+    :help "Run `citena verify --strict --public-only --full-audit` against
+citena/ and citena/snapshots/ with zero network I/O."
+    :spec (merge dry-run-opt
+                 {:target-release {:desc "XTDB release tag for ledger release_range checks (default: v2.2.0)"}})}
+
+   ["sync-ledgers"]
+   {:usage "xtdb-skills sync-ledgers [--check]"
+    :summary "Sync citena/ledgers/*.yaml from evals/*/releases.edn"
+    :help "Update citena/ledgers/*.yaml and experiment witness artifact_hashes
+in citena/sources.yaml from evals/*/examples.edn and evals/*/releases.edn.
+Pass --check to fail if any ledger or witness hash is out of date."
+    :spec (merge dry-run-opt
+                 {:check {:desc "Verify ledgers are up to date without writing" :coerce :boolean}})}
 
    ["node" "start"]
    {:usage "xtdb-skills node start [--port 15432] [--version 2.2.0]"
@@ -90,22 +114,23 @@ their own. xtdb-storage-gc and xtdb-write-path need Docker."
    {:usage "xtdb-skills releases SUITE... [--storage] [--tags REGEX] [--port 15432]"
     :summary "Run suites on every XTDB 2.x tag, write releases.edn"
     :help "Run suites against every XTDB 2.x tag with an image and a client on
-Maven Central, and write evals/SUITE/releases.edn, which `skill-citations
-lock` turns into footnotes. --tags narrows the tags and merges into the file."
+Maven Central, and write evals/SUITE/releases.edn, which `xtdb-skills
+sync-ledgers` projects into citena/ledgers/*.yaml. --tags narrows the tags and
+merges into the file."
     :args [1 nil]
     :spec (merge port-opt dry-run-opt
                  {:storage {:desc "Run the storage suites instead of the examples" :coerce :boolean}
                   :tags {:desc "Only the tags this regex finds"}})}
 
    ["drift"]
-   {:usage "xtdb-skills drift [SKILL...] [--to latest] [--report FILE] [--log-url URL]"
-    :summary "Check every skill's citations against a newer tag"
-    :help "Run `skill-citations drift` for each skill (default: every skill with a
-citations.edn), printing its diffs. --report writes an issue body: the steps
-to bump, then each drifted skill's report without its diffs, cut to fit in
-an issue. Exits 1 when any cited span differs."
-    :args [0 nil]
-    :spec {:to {:desc "Tag to compare against" :default "latest"}
+   {:usage "xtdb-skills drift [--to latest] [--report FILE] [--log-url URL]"
+    :summary "Check citena citations against a newer xtdb/xtdb tag"
+    :help "Run `citena drift` against xtdb/xtdb at --to (default: latest 2.x tag)
+for every primary xtdb/xtdb source in citena/sources.yaml, printing drifted
+citations and diffs. --report writes an issue body cut to fit GitHub's limit.
+Exits 1 when any cited span drifts."
+    :args [0 0]
+    :spec {:to {:desc "XTDB tag to compare against" :default "latest"}
            :report {:desc "Write the issue body here"}
            :log-url {:desc "Link the issue body gives for the full diffs"}}}})
 
@@ -190,6 +215,13 @@ the checkout; `version` is the client version evals/deps.edn pins."
         port-env (when (:port opts) {"XTDB_PORT" (str (:port opts))})]
     (case command
       ["test"] {:cmd ["bb" "test"] :dir root}
+      ["verify"] {:cmd ["citena" "verify" "--strict" "--public-only"
+                        "--target-release" (or (:target-release opts) default-target-release)
+                        "--full-audit" "--format" "human"]
+                  :dir root}
+      ["sync-ledgers"] {:cmd (cond-> ["bb" (str (fs/path root "scripts" "sync-ledgers.clj"))]
+                               (:check opts) (conj "--check"))
+                        :dir root}
       ["node" "start"] {:cmd ["docker" "run" "-d" "--rm" "--name" container
                               "-p" (str (:port opts) ":5432")
                               (str "ghcr.io/xtdb/xtdb:" (or (:version opts) version))]
@@ -202,11 +234,40 @@ the checkout; `version` is the client version evals/deps.edn pins."
       ;; every `eval` command
       {:cmd (into ["clojure" "-M:eval" (second command)] args) :dir evals :env port-env})))
 
-(defn drift-summary
-  "`skill-citations drift` output without its diff lines, which can push an
-issue body past GitHub's limit."
-  [out]
-  (str/join "\n" (remove #(re-find #"^ {12}[-+]" %) (str/split-lines out))))
+(defn latest-2x-tag
+  "Latest XTDB 2.x tag among `names` (given in creatordate order): sorted by
+  numeric version, prereleases before releases, then original order."
+  [names]
+  (->> names
+       (keep-indexed (fn [i t]
+                       (when-let [[_ v pre] (re-matches tag-re t)]
+                         {:tag t
+                          :order [(mapv parse-long (str/split v #"\.")) (if pre 0 1) i]})))
+       (sort-by :order)
+       last
+       :tag))
+
+(defn format-drift-items
+  "Group failed `citena drift` JSON result items by skill prefix
+  (`xtdb-clojure:...` -> `skills/xtdb-clojure`) and render compact summary
+  lines without raw unified diff hunks."
+  [results]
+  (let [failed (filter :failed results)
+        skill-of (fn [cid]
+                   (if (and cid (str/includes? cid ":"))
+                     (str "skills/" (first (str/split cid #":" 2)))
+                     "citena"))]
+    (->> failed
+         (group-by #(skill-of (:citation_id %)))
+         (sort-by key)
+         (mapv (fn [[skill items]]
+                 [skill
+                  (str/join "\n"
+                            (for [item (sort-by :citation_id items)]
+                              (str "  [" (:status item) "/" (:reason item) "] "
+                                   (or (:citation_id item) (:source_id item))
+                                   (when-let [p (:path item)] (str " (" p ")"))
+                                   (when-let [m (:message item)] (str " — " m)))))])))))
 
 (def report-limit
   "GitHub caps an issue body at 65,536 characters by its own count; stop
@@ -214,19 +275,19 @@ well short of it."
   50000)
 
 (defn drift-report
-  "The issue body for `drifted`, [[skill output]...]: the steps to bump, a
+  "The issue body for `drifted`, [[skill summary]...]: the steps to bump, a
 link to the full diffs, then each skill's summary, cut at `report-limit` on a
 line boundary with its code block closed."
   [drifted log-url]
   (let [body (str "A newer XTDB tag changes spans the skills cite. For each skill:\n\n"
-                  "1. Fix the claims whose spans changed, then `skill-citations bump <skill> --to <tag>`.\n"
+                  "1. Update claims whose spans changed, refresh `citena/snapshots/`, and re-pin changed anchors in `citena/sources.yaml` and `citena/ir.yaml` via `citena pin`.\n"
                   "2. Move the eval to the same version: the `ghcr.io/xtdb/xtdb` image and the client in `evals/deps.edn`.\n"
-                  "3. Re-run `xtdb-skills eval examples` and `xtdb-skills eval storage`, which re-check the observed footnotes.\n\n"
+                  "3. Re-run `xtdb-skills eval examples`, `xtdb-skills eval storage`, `xtdb-skills releases`, and `xtdb-skills sync-ledgers`, then run `nix flake check`.\n\n"
                   "The diffs of each changed span are in "
                   (if log-url (str "[the run's log](" log-url ")") "the run's log")
-                  ", or from `skill-citations drift <skill> --to latest`.\n\n"
+                  ", or from `xtdb-skills drift --to latest`.\n\n"
                   (str/join (for [[skill out] drifted]
-                              (str "## " skill "\n\n```\n" (drift-summary out) "\n```\n\n"))))]
+                              (str "## " skill "\n\n```\n" out "\n```\n\n"))))]
     (if (<= (count body) report-limit)
       body
       (let [cut (subs body 0 report-limit)
@@ -253,27 +314,73 @@ line boundary with its code block closed."
 (defn exec! [{:keys [cmd dir env]}]
   (:exit (apply p/shell {:dir dir :extra-env (or env {}) :continue true} cmd)))
 
-(defn drift! [root {:keys [opts args]}]
-  (let [skills (if (seq args)
-                 args
-                 (sort (map #(str (fs/relativize root (fs/parent %)))
-                            (fs/glob root "skills/*/citations.edn"))))
-        results (doall
-                 (for [skill skills]
-                   (let [{:keys [exit out err]} (p/shell {:dir root :out :string :err :string :continue true}
-                                                         "skill-citations" "drift" skill "--to" (:to opts))
-                         out (str out err)]
-                     (println out)
-                     [skill exit out])))
-        failed (remove #(#{0 1} (second %)) results)
-        drifted (for [[skill exit out] results :when (= 1 exit)] [skill out])]
-    (when (:report opts)
-      (spit (:report opts) (drift-report drifted (:log-url opts))))
-    (cond (seq failed) (do (binding [*out* *err*]
-                             (println "skill-citations failed on" (str/join ", " (map first failed))))
-                           3)
-          (seq drifted) 1
-          :else 0)))
+(defn- fetch-xtdb-cache!
+  []
+  (let [git-dir (str (or (System/getenv "XDG_CACHE_HOME") (str (fs/home) "/.cache"))
+                     "/xtdb-skills/github.com/xtdb/xtdb.git")]
+    (when-not (fs/exists? git-dir)
+      (fs/create-dirs (fs/parent git-dir))
+      (p/shell {:out :string :err :string} "git" "init" "--bare" "--quiet" git-dir))
+    (let [{:keys [exit err]} (p/shell {:out :string :err :string :continue true}
+                                      "git" "--git-dir" git-dir "fetch" "--quiet" "--tags" "--force" xtdb-repo-url)]
+      (when-not (zero? exit)
+        (throw (ex-info (str "git fetch failed: " err) {:exit 3})))
+      git-dir)))
+
+(defn drift!
+  [root {:keys [opts]}]
+  (try
+    (let [git-dir (fetch-xtdb-cache!)
+          tag (if (= "latest" (:to opts))
+                (let [{:keys [out]} (p/shell {:out :string}
+                                             "git" "--git-dir" git-dir "for-each-ref"
+                                             "--sort=creatordate" "--format=%(refname:short)" "refs/tags")]
+                  (or (latest-2x-tag (str/split-lines out))
+                      (throw (ex-info "no XTDB 2.x tags found" {:exit 3}))))
+                (:to opts))
+          sources-doc (yaml/parse-string (slurp (str (fs/path root "citena" "sources.yaml"))))
+          primary-sources (for [[sid entry] (:sources sources-doc)
+                                :when (= "xtdb-v2-2-0" (get-in entry [:witness :work_id]))]
+                            [(name sid) (get-in entry [:witness :path])])
+          tmp-dir (fs/create-temp-dir {:prefix "xtdb-skills-drift-"})]
+      (try
+        (doseq [rel (distinct (map second primary-sources))]
+          (let [{:keys [exit out]} (p/shell {:out :bytes :err :string :continue true}
+                                            "git" "--git-dir" git-dir "show" (str tag ":" rel))]
+            (when (zero? exit)
+              (let [target (fs/path tmp-dir rel)]
+                (fs/create-dirs (fs/parent target))
+                (fs/write-bytes target out)))))
+        (let [source-flags (mapcat (fn [[sid _]] ["--source" (str sid "=" tmp-dir)]) primary-sources)
+              {:keys [exit out err]} (apply p/shell {:dir root :out :string :err :string :continue true}
+                                            "citena" "drift" "--no-strict" "--format" "json" source-flags)]
+          (when-not (#{0 1} exit)
+            (binding [*out* *err*] (println (str "citena drift failed: " err out)))
+            3)
+          (if (#{0 1} exit)
+            (let [report (json/parse-string out true)
+                  drifted (format-drift-items (:results report))]
+              (println (str "xtdb/xtdb " tag ": "
+                            "total=" (get-in report [:summary :total])
+                            " fresh=" (get-in report [:summary :fresh])
+                            " ambient_update=" (get-in report [:summary :ambient_update])
+                            " context_drift=" (get-in report [:summary :context_drift])
+                            " quote_drift=" (get-in report [:summary :quote_drift])
+                            " failed=" (get-in report [:summary :failed])))
+              (doseq [[skill summary] drifted]
+                (println (str "\n" skill "\n" summary)))
+              (doseq [item (:results report)
+                      :when (and (:failed item) (get-in item [:diff :diff]))]
+                (println (str "\n--- " (or (:citation_id item) (:source_id item)) "\n" (get-in item [:diff :diff]))))
+              (when (:report opts)
+                (spit (:report opts) (drift-report drifted (:log-url opts))))
+              (if (seq drifted) 1 0))
+            3))
+        (finally
+          (fs/delete-tree tmp-dir))))
+    (catch clojure.lang.ExceptionInfo e
+      (binding [*out* *err*] (println (str "xtdb-skills drift: " (ex-message e))))
+      (or (:exit (ex-data e)) 3))))
 
 (defn -main [args]
   (let [{:keys [help error command opts] :as parsed} (parse args)]

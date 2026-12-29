@@ -1,0 +1,1 @@
+`CHARACTER_LENGTH(s)` | `CHAR_LENGTH(s)`
