@@ -1,0 +1,1 @@
+  - XTDB arrays are 1-dimensional, so `dimension` must be `1`; any other value throws.

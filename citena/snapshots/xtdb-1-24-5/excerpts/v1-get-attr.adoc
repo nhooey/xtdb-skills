@@ -1,0 +1,1 @@
+Where fine-grained query join ordering control is desired, and in particularly the `e` should always be resolved before the `v`, the built-in (see https://github.com/xtdb/xtdb/blob/e2f51ed99fc2716faa8ad254c0b18166c937b134/test/test/xtdb/query_test.clj#L1054[`get-attr`]) lookup function may be a useful substitute to consider instead of a triple clause.

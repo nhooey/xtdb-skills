@@ -1,0 +1,1220 @@
+schema_version: 1
+ledger_id: xtdb-clojure
+description: Empirical XTDB 2.x release-matrix observations backing footnotes in skills/xtdb-clojure.
+entries:
+  - id: obs-v1-map
+    subject: v1-query-map
+    observed_at: '2026-11-01'
+    outcome: confirmed
+    artifact_hashes:
+      evals/xtdb-xtql-queries/examples.edn: sha256:6d0e281db78fa7120e1608dfb649f45f256079699336d29e11180db5168f46dd
+      evals/xtdb-xtql-queries/releases.edn: sha256:df6ca218c540b8ee6b87dea97198a85dfaca0dcc4ccebc04fd7191a93dc674d8
+    witness_ids:
+      - w-eval-xtdb-xtql-queries
+    details:
+      suite: xtdb-xtql-queries
+      example: v1-query-map
+      observed_on: XTDB
+      tested_on: v2.2.0
+    release_range:
+      since: v2.0.0-beta2
+  - id: obs-v1-rules
+    subject: v1-rules
+    observed_at: '2026-10-29'
+    outcome: confirmed
+    artifact_hashes:
+      evals/xtdb-1-to-2/examples.edn: sha256:f0af576488eee3417c179111a4473581d488a0ff58bdf31bad31fc39be9b2d5e
+      evals/xtdb-1-to-2/releases.edn: sha256:74dfc31ba9a451a9d6dac37f96166cadf80e66d888b0ea2d02b7901fc0973229
+    witness_ids:
+      - w-eval-xtdb-1-to-2
+    details:
+      suite: xtdb-1-to-2
+      example: v1-rules
+      observed_on: XTDB
+      tested_on: v2.2.0
+    release_range:
+      since: v2.0.0-beta2
+  - id: obs-v1-or-clause
+    subject: v1-or-clause
+    observed_at: '2026-10-29'
+    outcome: confirmed
+    artifact_hashes:
+      evals/xtdb-1-to-2/examples.edn: sha256:f0af576488eee3417c179111a4473581d488a0ff58bdf31bad31fc39be9b2d5e
+      evals/xtdb-1-to-2/releases.edn: sha256:74dfc31ba9a451a9d6dac37f96166cadf80e66d888b0ea2d02b7901fc0973229
+    witness_ids:
+      - w-eval-xtdb-1-to-2
+    details:
+      suite: xtdb-1-to-2
+      example: v1-or-clause
+      observed_on: XTDB
+      tested_on: v2.2.0
+    release_range:
+      since: v2.0.0-beta2
+  - id: obs-not-exists-fn
+    subject: not-exists-fn
+    observed_at: '2026-10-29'
+    outcome: confirmed
+    artifact_hashes:
+      evals/xtdb-1-to-2/examples.edn: sha256:f0af576488eee3417c179111a4473581d488a0ff58bdf31bad31fc39be9b2d5e
+      evals/xtdb-1-to-2/releases.edn: sha256:74dfc31ba9a451a9d6dac37f96166cadf80e66d888b0ea2d02b7901fc0973229
+    witness_ids:
+      - w-eval-xtdb-1-to-2
+    details:
+      suite: xtdb-1-to-2
+      example: not-exists-fn
+      observed_on: XTDB
+      tested_on: v2.2.0
+    release_range:
+      since: v2.0.0-beta2
+  - id: obs-v1-get-attr
+    subject: v1-get-attr
+    observed_at: '2026-10-29'
+    outcome: confirmed
+    artifact_hashes:
+      evals/xtdb-1-to-2/examples.edn: sha256:f0af576488eee3417c179111a4473581d488a0ff58bdf31bad31fc39be9b2d5e
+      evals/xtdb-1-to-2/releases.edn: sha256:74dfc31ba9a451a9d6dac37f96166cadf80e66d888b0ea2d02b7901fc0973229
+    witness_ids:
+      - w-eval-xtdb-1-to-2
+    details:
+      suite: xtdb-1-to-2
+      example: v1-get-attr
+      observed_on: XTDB
+      tested_on: v2.2.0
+    release_range:
+      since: v2.0.0-beta2
+  - id: obs-star-in-unify
+    subject: star-in-unify
+    observed_at: '2026-11-01'
+    outcome: confirmed
+    artifact_hashes:
+      evals/xtdb-xtql-queries/examples.edn: sha256:6d0e281db78fa7120e1608dfb649f45f256079699336d29e11180db5168f46dd
+      evals/xtdb-xtql-queries/releases.edn: sha256:df6ca218c540b8ee6b87dea97198a85dfaca0dcc4ccebc04fd7191a93dc674d8
+    witness_ids:
+      - w-eval-xtdb-xtql-queries
+    details:
+      suite: xtdb-xtql-queries
+      example: star-in-unify
+      observed_on: XTDB
+      tested_on: v2.2.0
+    release_range:
+      since: v2.0.0-beta2
+  - id: obs-args-map-ignored
+    subject: args-map-ignored
+    observed_at: '2026-11-01'
+    outcome: confirmed
+    artifact_hashes:
+      evals/xtdb-xtql-queries/examples.edn: sha256:6d0e281db78fa7120e1608dfb649f45f256079699336d29e11180db5168f46dd
+      evals/xtdb-xtql-queries/releases.edn: sha256:df6ca218c540b8ee6b87dea97198a85dfaca0dcc4ccebc04fd7191a93dc674d8
+    witness_ids:
+      - w-eval-xtdb-xtql-queries
+    details:
+      suite: xtdb-xtql-queries
+      example: args-map-ignored
+      observed_on: XTDB
+      tested_on: v2.2.0
+    release_range:
+      since: v2.0.0-beta2
+  - id: obs-q-in-with
+    subject: q-in-with
+    observed_at: '2026-11-01'
+    outcome: confirmed
+    artifact_hashes:
+      evals/xtdb-xtql-queries/examples.edn: sha256:6d0e281db78fa7120e1608dfb649f45f256079699336d29e11180db5168f46dd
+      evals/xtdb-xtql-queries/releases.edn: sha256:df6ca218c540b8ee6b87dea97198a85dfaca0dcc4ccebc04fd7191a93dc674d8
+    witness_ids:
+      - w-eval-xtdb-xtql-queries
+    details:
+      suite: xtdb-xtql-queries
+      example: q-in-with
+      observed_on: XTDB
+      tested_on: v2.2.0
+    release_range:
+      since: v2.0.0-beta8
+  - id: obs-exists-in-where
+    subject: not-exists-vector
+    observed_at: '2026-11-01'
+    outcome: confirmed
+    artifact_hashes:
+      evals/xtdb-xtql-queries/examples.edn: sha256:6d0e281db78fa7120e1608dfb649f45f256079699336d29e11180db5168f46dd
+      evals/xtdb-xtql-queries/releases.edn: sha256:df6ca218c540b8ee6b87dea97198a85dfaca0dcc4ccebc04fd7191a93dc674d8
+    witness_ids:
+      - w-eval-xtdb-xtql-queries
+    details:
+      suite: xtdb-xtql-queries
+      example: not-exists-vector
+      observed_on: XTDB
+      tested_on: v2.2.0
+    release_range:
+      since: v2.0.0-beta8
+  - id: obs-exists-with-fn
+    subject: exists-bare
+    observed_at: '2026-11-01'
+    outcome: confirmed
+    artifact_hashes:
+      evals/xtdb-xtql-queries/examples.edn: sha256:6d0e281db78fa7120e1608dfb649f45f256079699336d29e11180db5168f46dd
+      evals/xtdb-xtql-queries/releases.edn: sha256:df6ca218c540b8ee6b87dea97198a85dfaca0dcc4ccebc04fd7191a93dc674d8
+    witness_ids:
+      - w-eval-xtdb-xtql-queries
+    details:
+      suite: xtdb-xtql-queries
+      example: exists-bare
+      observed_on: XTDB
+      tested_on: v2.2.0
+    release_range:
+      since: v2.0.0-beta8
+  - id: obs-rel-ids
+    subject: rel-ids
+    observed_at: '2026-11-01'
+    outcome: confirmed
+    artifact_hashes:
+      evals/xtdb-xtql-queries/examples.edn: sha256:6d0e281db78fa7120e1608dfb649f45f256079699336d29e11180db5168f46dd
+      evals/xtdb-xtql-queries/releases.edn: sha256:df6ca218c540b8ee6b87dea97198a85dfaca0dcc4ccebc04fd7191a93dc674d8
+    witness_ids:
+      - w-eval-xtdb-xtql-queries
+    details:
+      suite: xtdb-xtql-queries
+      example: rel-ids
+      observed_on: XTDB
+      tested_on: v2.2.0
+    release_range:
+      since: v2.0.0-beta8
+  - id: obs-temporal-columns
+    subject: temporal-columns
+    observed_at: '2026-11-01'
+    outcome: confirmed
+    artifact_hashes:
+      evals/xtdb-xtql-queries/examples.edn: sha256:6d0e281db78fa7120e1608dfb649f45f256079699336d29e11180db5168f46dd
+      evals/xtdb-xtql-queries/releases.edn: sha256:df6ca218c540b8ee6b87dea97198a85dfaca0dcc4ccebc04fd7191a93dc674d8
+    witness_ids:
+      - w-eval-xtdb-xtql-queries
+    details:
+      suite: xtdb-xtql-queries
+      example: temporal-columns
+      observed_on: XTDB
+      tested_on: v2.2.0
+    release_range:
+      since: v2.0.0-beta2
+  - id: obs-system-columns
+    subject: system-columns
+    observed_at: '2026-11-01'
+    outcome: confirmed
+    artifact_hashes:
+      evals/xtdb-xtql-queries/examples.edn: sha256:6d0e281db78fa7120e1608dfb649f45f256079699336d29e11180db5168f46dd
+      evals/xtdb-xtql-queries/releases.edn: sha256:df6ca218c540b8ee6b87dea97198a85dfaca0dcc4ccebc04fd7191a93dc674d8
+    witness_ids:
+      - w-eval-xtdb-xtql-queries
+    details:
+      suite: xtdb-xtql-queries
+      example: system-columns
+      observed_on: XTDB
+      tested_on: v2.2.0
+    release_range:
+      since: v2.0.0-beta2
+  - id: obs-current-system-to
+    subject: current-system-to-absent
+    observed_at: '2026-11-01'
+    outcome: confirmed
+    artifact_hashes:
+      evals/xtdb-xtql-queries/examples.edn: sha256:6d0e281db78fa7120e1608dfb649f45f256079699336d29e11180db5168f46dd
+      evals/xtdb-xtql-queries/releases.edn: sha256:df6ca218c540b8ee6b87dea97198a85dfaca0dcc4ccebc04fd7191a93dc674d8
+    witness_ids:
+      - w-eval-xtdb-xtql-queries
+    details:
+      suite: xtdb-xtql-queries
+      example: current-system-to-absent
+      observed_on: XTDB
+      tested_on: v2.2.0
+    release_range:
+      since: v2.0.0-beta2
+  - id: obs-q-in-return
+    subject: q-in-return
+    observed_at: '2026-11-01'
+    outcome: confirmed
+    artifact_hashes:
+      evals/xtdb-xtql-queries/examples.edn: sha256:6d0e281db78fa7120e1608dfb649f45f256079699336d29e11180db5168f46dd
+      evals/xtdb-xtql-queries/releases.edn: sha256:df6ca218c540b8ee6b87dea97198a85dfaca0dcc4ccebc04fd7191a93dc674d8
+    witness_ids:
+      - w-eval-xtdb-xtql-queries
+    details:
+      suite: xtdb-xtql-queries
+      example: q-in-return
+      observed_on: XTDB
+      tested_on: v2.2.0
+    release_range:
+      since: v2.0.0-beta8
+  - id: obs-row-count-zero
+    subject: row-count-zero
+    observed_at: '2026-11-01'
+    outcome: confirmed
+    artifact_hashes:
+      evals/xtdb-xtql-queries/examples.edn: sha256:6d0e281db78fa7120e1608dfb649f45f256079699336d29e11180db5168f46dd
+      evals/xtdb-xtql-queries/releases.edn: sha256:df6ca218c540b8ee6b87dea97198a85dfaca0dcc4ccebc04fd7191a93dc674d8
+    witness_ids:
+      - w-eval-xtdb-xtql-queries
+    details:
+      suite: xtdb-xtql-queries
+      example: row-count-zero
+      observed_on: XTDB
+      tested_on: v2.2.0
+    release_range:
+      since: v2.0.0-beta8
+  - id: obs-subquery-name-clash
+    subject: subquery-name-clash
+    observed_at: '2026-11-01'
+    outcome: confirmed
+    artifact_hashes:
+      evals/xtdb-xtql-queries/examples.edn: sha256:6d0e281db78fa7120e1608dfb649f45f256079699336d29e11180db5168f46dd
+      evals/xtdb-xtql-queries/releases.edn: sha256:df6ca218c540b8ee6b87dea97198a85dfaca0dcc4ccebc04fd7191a93dc674d8
+    witness_ids:
+      - w-eval-xtdb-xtql-queries
+    details:
+      suite: xtdb-xtql-queries
+      example: subquery-name-clash
+      observed_on: XTDB
+      tested_on: v2.2.0
+    release_range:
+      since: v2.0.0-beta8
+  - id: obs-subquery-name-renamed
+    subject: subquery-renamed
+    observed_at: '2026-11-01'
+    outcome: confirmed
+    artifact_hashes:
+      evals/xtdb-xtql-queries/examples.edn: sha256:6d0e281db78fa7120e1608dfb649f45f256079699336d29e11180db5168f46dd
+      evals/xtdb-xtql-queries/releases.edn: sha256:df6ca218c540b8ee6b87dea97198a85dfaca0dcc4ccebc04fd7191a93dc674d8
+    witness_ids:
+      - w-eval-xtdb-xtql-queries
+    details:
+      suite: xtdb-xtql-queries
+      example: subquery-renamed
+      observed_on: XTDB
+      tested_on: v2.2.0
+    release_range:
+      since: v2.0.0-beta8
+  - id: obs-pull
+    subject: pull-one
+    observed_at: '2026-11-01'
+    outcome: confirmed
+    artifact_hashes:
+      evals/xtdb-xtql-queries/examples.edn: sha256:6d0e281db78fa7120e1608dfb649f45f256079699336d29e11180db5168f46dd
+      evals/xtdb-xtql-queries/releases.edn: sha256:df6ca218c540b8ee6b87dea97198a85dfaca0dcc4ccebc04fd7191a93dc674d8
+    witness_ids:
+      - w-eval-xtdb-xtql-queries
+    details:
+      suite: xtdb-xtql-queries
+      example: pull-one
+      observed_on: XTDB
+      tested_on: v2.2.0
+    release_range:
+      since: v2.0.0-beta8
+  - id: obs-pull-star
+    subject: pull-many
+    observed_at: '2026-11-01'
+    outcome: confirmed
+    artifact_hashes:
+      evals/xtdb-xtql-queries/examples.edn: sha256:6d0e281db78fa7120e1608dfb649f45f256079699336d29e11180db5168f46dd
+      evals/xtdb-xtql-queries/releases.edn: sha256:df6ca218c540b8ee6b87dea97198a85dfaca0dcc4ccebc04fd7191a93dc674d8
+    witness_ids:
+      - w-eval-xtdb-xtql-queries
+    details:
+      suite: xtdb-xtql-queries
+      example: pull-many
+      observed_on: XTDB
+      tested_on: v2.2.0
+    release_range:
+      since: v2.0.0-beta8
+  - id: obs-pull-no-match
+    subject: pull-no-match
+    observed_at: '2026-11-01'
+    outcome: confirmed
+    artifact_hashes:
+      evals/xtdb-xtql-queries/examples.edn: sha256:6d0e281db78fa7120e1608dfb649f45f256079699336d29e11180db5168f46dd
+      evals/xtdb-xtql-queries/releases.edn: sha256:df6ca218c540b8ee6b87dea97198a85dfaca0dcc4ccebc04fd7191a93dc674d8
+    witness_ids:
+      - w-eval-xtdb-xtql-queries
+    details:
+      suite: xtdb-xtql-queries
+      example: pull-no-match
+      observed_on: XTDB
+      tested_on: v2.2.0
+    release_range:
+      since: v2.0.0-beta8
+  - id: obs-pull-cardinality
+    subject: pull-cardinality
+    observed_at: '2026-11-01'
+    outcome: confirmed
+    artifact_hashes:
+      evals/xtdb-xtql-queries/examples.edn: sha256:6d0e281db78fa7120e1608dfb649f45f256079699336d29e11180db5168f46dd
+      evals/xtdb-xtql-queries/releases.edn: sha256:df6ca218c540b8ee6b87dea97198a85dfaca0dcc4ccebc04fd7191a93dc674d8
+    witness_ids:
+      - w-eval-xtdb-xtql-queries
+    details:
+      suite: xtdb-xtql-queries
+      example: pull-cardinality
+      observed_on: XTDB
+      tested_on: v2.2.0
+    release_range:
+      since: v2.0.0-beta8
+  - id: obs-pull-in-return
+    subject: pull-in-return
+    observed_at: '2026-11-01'
+    outcome: confirmed
+    artifact_hashes:
+      evals/xtdb-xtql-queries/examples.edn: sha256:6d0e281db78fa7120e1608dfb649f45f256079699336d29e11180db5168f46dd
+      evals/xtdb-xtql-queries/releases.edn: sha256:df6ca218c540b8ee6b87dea97198a85dfaca0dcc4ccebc04fd7191a93dc674d8
+    witness_ids:
+      - w-eval-xtdb-xtql-queries
+    details:
+      suite: xtdb-xtql-queries
+      example: pull-in-return
+      observed_on: XTDB
+      tested_on: v2.2.0
+    release_range:
+      since: v2.0.0-beta8
+  - id: obs-character-length
+    subject: character-length
+    observed_at: '2026-11-01'
+    outcome: confirmed
+    artifact_hashes:
+      evals/xtdb-xtql-queries/examples.edn: sha256:6d0e281db78fa7120e1608dfb649f45f256079699336d29e11180db5168f46dd
+      evals/xtdb-xtql-queries/releases.edn: sha256:df6ca218c540b8ee6b87dea97198a85dfaca0dcc4ccebc04fd7191a93dc674d8
+    witness_ids:
+      - w-eval-xtdb-xtql-queries
+    details:
+      suite: xtdb-xtql-queries
+      example: character-length
+      observed_on: XTDB
+      tested_on: v2.2.0
+    release_range:
+      since: v2.0.0-beta2
+  - id: obs-char-length-fails
+    subject: char-length-fails
+    observed_at: '2026-11-01'
+    outcome: confirmed
+    artifact_hashes:
+      evals/xtdb-xtql-queries/examples.edn: sha256:6d0e281db78fa7120e1608dfb649f45f256079699336d29e11180db5168f46dd
+      evals/xtdb-xtql-queries/releases.edn: sha256:df6ca218c540b8ee6b87dea97198a85dfaca0dcc4ccebc04fd7191a93dc674d8
+    witness_ids:
+      - w-eval-xtdb-xtql-queries
+    details:
+      suite: xtdb-xtql-queries
+      example: char-length-fails
+      observed_on: XTDB
+      tested_on: v2.2.0
+    release_range:
+      since: v2.0.0-beta2
+  - id: obs-list-lengths
+    subject: list-lengths
+    observed_at: '2026-11-01'
+    outcome: confirmed
+    artifact_hashes:
+      evals/xtdb-xtql-queries/examples.edn: sha256:6d0e281db78fa7120e1608dfb649f45f256079699336d29e11180db5168f46dd
+      evals/xtdb-xtql-queries/releases.edn: sha256:df6ca218c540b8ee6b87dea97198a85dfaca0dcc4ccebc04fd7191a93dc674d8
+    witness_ids:
+      - w-eval-xtdb-xtql-queries
+    details:
+      suite: xtdb-xtql-queries
+      example: list-lengths
+      observed_on: XTDB
+      tested_on: v2.2.0
+    release_range:
+      since: v2.2.0-beta1
+  - id: obs-set-length
+    subject: set-length
+    observed_at: '2026-11-01'
+    outcome: confirmed
+    artifact_hashes:
+      evals/xtdb-xtql-queries/examples.edn: sha256:6d0e281db78fa7120e1608dfb649f45f256079699336d29e11180db5168f46dd
+      evals/xtdb-xtql-queries/releases.edn: sha256:df6ca218c540b8ee6b87dea97198a85dfaca0dcc4ccebc04fd7191a93dc674d8
+    witness_ids:
+      - w-eval-xtdb-xtql-queries
+    details:
+      suite: xtdb-xtql-queries
+      example: set-length
+      observed_on: XTDB
+      tested_on: v2.2.0
+    release_range:
+      since: v2.0.0-beta2
+  - id: obs-set-cardinality-fails
+    subject: set-cardinality-fails
+    observed_at: '2026-11-01'
+    outcome: confirmed
+    artifact_hashes:
+      evals/xtdb-xtql-queries/examples.edn: sha256:6d0e281db78fa7120e1608dfb649f45f256079699336d29e11180db5168f46dd
+      evals/xtdb-xtql-queries/releases.edn: sha256:df6ca218c540b8ee6b87dea97198a85dfaca0dcc4ccebc04fd7191a93dc674d8
+    witness_ids:
+      - w-eval-xtdb-xtql-queries
+    details:
+      suite: xtdb-xtql-queries
+      example: set-cardinality-fails
+      observed_on: XTDB
+      tested_on: v2.2.0
+    release_range:
+      since: v2.0.0-beta2
+  - id: obs-nth-from-zero
+    subject: nth-from-zero
+    observed_at: '2026-11-01'
+    outcome: confirmed
+    artifact_hashes:
+      evals/xtdb-xtql-queries/examples.edn: sha256:6d0e281db78fa7120e1608dfb649f45f256079699336d29e11180db5168f46dd
+      evals/xtdb-xtql-queries/releases.edn: sha256:df6ca218c540b8ee6b87dea97198a85dfaca0dcc4ccebc04fd7191a93dc674d8
+    witness_ids:
+      - w-eval-xtdb-xtql-queries
+    details:
+      suite: xtdb-xtql-queries
+      example: nth-from-zero
+      observed_on: XTDB
+      tested_on: v2.2.0
+    release_range:
+      since: v2.0.0-beta2
+  - id: obs-two-hop
+    subject: two-hop
+    observed_at: '2026-11-01'
+    outcome: confirmed
+    artifact_hashes:
+      evals/xtdb-xtql-queries/examples.edn: sha256:6d0e281db78fa7120e1608dfb649f45f256079699336d29e11180db5168f46dd
+      evals/xtdb-xtql-queries/releases.edn: sha256:df6ca218c540b8ee6b87dea97198a85dfaca0dcc4ccebc04fd7191a93dc674d8
+    witness_ids:
+      - w-eval-xtdb-xtql-queries
+    details:
+      suite: xtdb-xtql-queries
+      example: two-hop
+      observed_on: XTDB
+      tested_on: v2.2.0
+    release_range:
+      since: v2.0.0-beta8
+  - id: obs-up-to-three-hops
+    subject: up-to-three-hops
+    observed_at: '2026-11-01'
+    outcome: confirmed
+    artifact_hashes:
+      evals/xtdb-xtql-queries/examples.edn: sha256:6d0e281db78fa7120e1608dfb649f45f256079699336d29e11180db5168f46dd
+      evals/xtdb-xtql-queries/releases.edn: sha256:df6ca218c540b8ee6b87dea97198a85dfaca0dcc4ccebc04fd7191a93dc674d8
+    witness_ids:
+      - w-eval-xtdb-xtql-queries
+    details:
+      suite: xtdb-xtql-queries
+      example: up-to-three-hops
+      observed_on: XTDB
+      tested_on: v2.2.0
+    release_range:
+      since: v2.0.0-beta8
+  - id: obs-frontier-step
+    subject: frontier-step
+    observed_at: '2026-11-01'
+    outcome: confirmed
+    artifact_hashes:
+      evals/xtdb-xtql-queries/examples.edn: sha256:6d0e281db78fa7120e1608dfb649f45f256079699336d29e11180db5168f46dd
+      evals/xtdb-xtql-queries/releases.edn: sha256:df6ca218c540b8ee6b87dea97198a85dfaca0dcc4ccebc04fd7191a93dc674d8
+    witness_ids:
+      - w-eval-xtdb-xtql-queries
+    details:
+      suite: xtdb-xtql-queries
+      example: frontier-step
+      observed_on: XTDB
+      tested_on: v2.2.0
+    release_range:
+      since: v2.0.0-beta8
+  - id: obs-union-all-unplanned
+    subject: union-all-unplanned
+    observed_at: '2026-11-01'
+    outcome: confirmed
+    artifact_hashes:
+      evals/xtdb-xtql-queries/examples.edn: sha256:6d0e281db78fa7120e1608dfb649f45f256079699336d29e11180db5168f46dd
+      evals/xtdb-xtql-queries/releases.edn: sha256:df6ca218c540b8ee6b87dea97198a85dfaca0dcc4ccebc04fd7191a93dc674d8
+    witness_ids:
+      - w-eval-xtdb-xtql-queries
+    details:
+      suite: xtdb-xtql-queries
+      example: union-all-unplanned
+      observed_on: XTDB
+      tested_on: v2.2.0
+    release_range:
+      since: v2.0.0-beta2
+  - id: obs-snapshot-time
+    subject: snapshot-time-hides-later-txs
+    observed_at: '2026-11-01'
+    outcome: confirmed
+    artifact_hashes:
+      evals/xtdb-xtql-queries/examples.edn: sha256:6d0e281db78fa7120e1608dfb649f45f256079699336d29e11180db5168f46dd
+      evals/xtdb-xtql-queries/releases.edn: sha256:df6ca218c540b8ee6b87dea97198a85dfaca0dcc4ccebc04fd7191a93dc674d8
+    witness_ids:
+      - w-eval-xtdb-xtql-queries
+    details:
+      suite: xtdb-xtql-queries
+      example: snapshot-time-hides-later-txs
+      observed_on: XTDB
+      tested_on: v2.2.0
+    release_range:
+      since: v2.0.0-beta4
+  - id: obs-current-time-valid-time
+    subject: current-time-sets-valid-time
+    observed_at: '2026-11-01'
+    outcome: confirmed
+    artifact_hashes:
+      evals/xtdb-xtql-queries/examples.edn: sha256:6d0e281db78fa7120e1608dfb649f45f256079699336d29e11180db5168f46dd
+      evals/xtdb-xtql-queries/releases.edn: sha256:df6ca218c540b8ee6b87dea97198a85dfaca0dcc4ccebc04fd7191a93dc674d8
+    witness_ids:
+      - w-eval-xtdb-xtql-queries
+    details:
+      suite: xtdb-xtql-queries
+      example: current-time-sets-valid-time
+      observed_on: XTDB
+      tested_on: v2.2.0
+    release_range:
+      since: v2.0.0-beta4
+  - id: obs-current-time-default
+    subject: current-time-default-valid-time
+    observed_at: '2026-11-01'
+    outcome: confirmed
+    artifact_hashes:
+      evals/xtdb-xtql-queries/examples.edn: sha256:6d0e281db78fa7120e1608dfb649f45f256079699336d29e11180db5168f46dd
+      evals/xtdb-xtql-queries/releases.edn: sha256:df6ca218c540b8ee6b87dea97198a85dfaca0dcc4ccebc04fd7191a93dc674d8
+    witness_ids:
+      - w-eval-xtdb-xtql-queries
+    details:
+      suite: xtdb-xtql-queries
+      example: current-time-default-valid-time
+      observed_on: XTDB
+      tested_on: v2.2.0
+    release_range:
+      since: v2.0.0-beta2
+  - id: obs-current-time-not-system-time
+    subject: current-time-not-system-time
+    observed_at: '2026-11-01'
+    outcome: confirmed
+    artifact_hashes:
+      evals/xtdb-xtql-queries/examples.edn: sha256:6d0e281db78fa7120e1608dfb649f45f256079699336d29e11180db5168f46dd
+      evals/xtdb-xtql-queries/releases.edn: sha256:df6ca218c540b8ee6b87dea97198a85dfaca0dcc4ccebc04fd7191a93dc674d8
+    witness_ids:
+      - w-eval-xtdb-xtql-queries
+    details:
+      suite: xtdb-xtql-queries
+      example: current-time-not-system-time
+      observed_on: XTDB
+      tested_on: v2.2.0
+    release_range:
+      since: v2.0.0-beta2
+  - id: obs-or-in-where
+    subject: or-in-where
+    observed_at: '2026-10-29'
+    outcome: confirmed
+    artifact_hashes:
+      evals/xtdb-1-to-2/examples.edn: sha256:f0af576488eee3417c179111a4473581d488a0ff58bdf31bad31fc39be9b2d5e
+      evals/xtdb-1-to-2/releases.edn: sha256:74dfc31ba9a451a9d6dac37f96166cadf80e66d888b0ea2d02b7901fc0973229
+    witness_ids:
+      - w-eval-xtdb-1-to-2
+    details:
+      suite: xtdb-1-to-2
+      example: or-in-where
+      observed_on: XTDB
+      tested_on: v2.2.0
+    release_range:
+      since: v2.0.0-beta2
+  - id: obs-guard-commits
+    subject: guard-commits
+    observed_at: '2026-10-29'
+    outcome: confirmed
+    artifact_hashes:
+      evals/xtdb-1-to-2/examples.edn: sha256:f0af576488eee3417c179111a4473581d488a0ff58bdf31bad31fc39be9b2d5e
+      evals/xtdb-1-to-2/releases.edn: sha256:74dfc31ba9a451a9d6dac37f96166cadf80e66d888b0ea2d02b7901fc0973229
+    witness_ids:
+      - w-eval-xtdb-1-to-2
+    details:
+      suite: xtdb-1-to-2
+      example: guard-commits
+      observed_on: XTDB
+      tested_on: v2.2.0
+    release_range:
+      since: v2.0.0-beta8
+  - id: obs-guard-aborts
+    subject: guard-aborts
+    observed_at: '2026-10-29'
+    outcome: confirmed
+    artifact_hashes:
+      evals/xtdb-1-to-2/examples.edn: sha256:f0af576488eee3417c179111a4473581d488a0ff58bdf31bad31fc39be9b2d5e
+      evals/xtdb-1-to-2/releases.edn: sha256:74dfc31ba9a451a9d6dac37f96166cadf80e66d888b0ea2d02b7901fc0973229
+    witness_ids:
+      - w-eval-xtdb-1-to-2
+    details:
+      suite: xtdb-1-to-2
+      example: guard-aborts
+      observed_on: XTDB
+      tested_on: v2.2.0
+    release_range:
+      since: v2.0.0-beta8
+  - id: obs-guard-no-params
+    subject: guard-no-params
+    observed_at: '2026-10-29'
+    outcome: confirmed
+    artifact_hashes:
+      evals/xtdb-1-to-2/examples.edn: sha256:f0af576488eee3417c179111a4473581d488a0ff58bdf31bad31fc39be9b2d5e
+      evals/xtdb-1-to-2/releases.edn: sha256:74dfc31ba9a451a9d6dac37f96166cadf80e66d888b0ea2d02b7901fc0973229
+    witness_ids:
+      - w-eval-xtdb-1-to-2
+    details:
+      suite: xtdb-1-to-2
+      example: guard-no-params
+      observed_on: XTDB
+      tested_on: v2.2.0
+    release_range:
+      since: v2.0.0-beta8
+  - id: obs-guard-params-need-parens
+    subject: guard-params-need-parens
+    observed_at: '2026-10-29'
+    outcome: confirmed
+    artifact_hashes:
+      evals/xtdb-1-to-2/examples.edn: sha256:f0af576488eee3417c179111a4473581d488a0ff58bdf31bad31fc39be9b2d5e
+      evals/xtdb-1-to-2/releases.edn: sha256:74dfc31ba9a451a9d6dac37f96166cadf80e66d888b0ea2d02b7901fc0973229
+    witness_ids:
+      - w-eval-xtdb-1-to-2
+    details:
+      suite: xtdb-1-to-2
+      example: guard-params-need-parens
+      observed_on: XTDB
+      tested_on: v2.2.0
+    release_range:
+      since: v2.0.0-beta2
+  - id: obs-history-all-time
+    subject: history-all-time
+    observed_at: '2026-10-29'
+    outcome: confirmed
+    artifact_hashes:
+      evals/xtdb-1-to-2/examples.edn: sha256:f0af576488eee3417c179111a4473581d488a0ff58bdf31bad31fc39be9b2d5e
+      evals/xtdb-1-to-2/releases.edn: sha256:74dfc31ba9a451a9d6dac37f96166cadf80e66d888b0ea2d02b7901fc0973229
+    witness_ids:
+      - w-eval-xtdb-1-to-2
+    details:
+      suite: xtdb-1-to-2
+      example: history-all-time
+      observed_on: XTDB
+      tested_on: v2.2.0
+    release_range:
+      since: v2.0.0-beta2
+  - id: obs-v1-datalog-map
+    subject: v1-datalog-map
+    observed_at: '2026-10-29'
+    outcome: confirmed
+    artifact_hashes:
+      evals/xtdb-1-to-2/examples.edn: sha256:f0af576488eee3417c179111a4473581d488a0ff58bdf31bad31fc39be9b2d5e
+      evals/xtdb-1-to-2/releases.edn: sha256:74dfc31ba9a451a9d6dac37f96166cadf80e66d888b0ea2d02b7901fc0973229
+    witness_ids:
+      - w-eval-xtdb-1-to-2
+    details:
+      suite: xtdb-1-to-2
+      example: v1-datalog-map
+      observed_on: XTDB
+      tested_on: v2.2.0
+    release_range:
+      since: v2.0.0-beta2
+  - id: obs-v1-not-clause
+    subject: v1-not-clause
+    observed_at: '2026-10-29'
+    outcome: confirmed
+    artifact_hashes:
+      evals/xtdb-1-to-2/examples.edn: sha256:f0af576488eee3417c179111a4473581d488a0ff58bdf31bad31fc39be9b2d5e
+      evals/xtdb-1-to-2/releases.edn: sha256:74dfc31ba9a451a9d6dac37f96166cadf80e66d888b0ea2d02b7901fc0973229
+    witness_ids:
+      - w-eval-xtdb-1-to-2
+    details:
+      suite: xtdb-1-to-2
+      example: v1-not-clause
+      observed_on: XTDB
+      tested_on: v2.2.0
+    release_range:
+      since: v2.0.0-beta2
+  - id: obs-v1-api-gone
+    subject: v1-api-gone
+    observed_at: '2026-10-29'
+    outcome: confirmed
+    artifact_hashes:
+      evals/xtdb-1-to-2/examples.edn: sha256:f0af576488eee3417c179111a4473581d488a0ff58bdf31bad31fc39be9b2d5e
+      evals/xtdb-1-to-2/releases.edn: sha256:74dfc31ba9a451a9d6dac37f96166cadf80e66d888b0ea2d02b7901fc0973229
+    witness_ids:
+      - w-eval-xtdb-1-to-2
+    details:
+      suite: xtdb-1-to-2
+      example: v1-api-gone
+      observed_on: XTDB
+      tested_on: v2.2.0
+    release_range:
+      since: v2.0.0-beta2
+  - id: obs-v1-put-op
+    subject: v1-put-op
+    observed_at: '2026-10-29'
+    outcome: confirmed
+    artifact_hashes:
+      evals/xtdb-1-to-2/examples.edn: sha256:f0af576488eee3417c179111a4473581d488a0ff58bdf31bad31fc39be9b2d5e
+      evals/xtdb-1-to-2/releases.edn: sha256:74dfc31ba9a451a9d6dac37f96166cadf80e66d888b0ea2d02b7901fc0973229
+    witness_ids:
+      - w-eval-xtdb-1-to-2
+    details:
+      suite: xtdb-1-to-2
+      example: v1-put-op
+      observed_on: XTDB
+      tested_on: v2.2.0
+    release_range:
+      since: v2.0.0-beta2
+  - id: obs-v1-match-op
+    subject: v1-match-op
+    observed_at: '2026-10-29'
+    outcome: confirmed
+    artifact_hashes:
+      evals/xtdb-1-to-2/examples.edn: sha256:f0af576488eee3417c179111a4473581d488a0ff58bdf31bad31fc39be9b2d5e
+      evals/xtdb-1-to-2/releases.edn: sha256:74dfc31ba9a451a9d6dac37f96166cadf80e66d888b0ea2d02b7901fc0973229
+    witness_ids:
+      - w-eval-xtdb-1-to-2
+    details:
+      suite: xtdb-1-to-2
+      example: v1-match-op
+      observed_on: XTDB
+      tested_on: v2.2.0
+    release_range:
+      since: v2.0.0-beta2
+  - id: obs-v1-evict-op
+    subject: v1-evict-op
+    observed_at: '2026-10-29'
+    outcome: confirmed
+    artifact_hashes:
+      evals/xtdb-1-to-2/examples.edn: sha256:f0af576488eee3417c179111a4473581d488a0ff58bdf31bad31fc39be9b2d5e
+      evals/xtdb-1-to-2/releases.edn: sha256:74dfc31ba9a451a9d6dac37f96166cadf80e66d888b0ea2d02b7901fc0973229
+    witness_ids:
+      - w-eval-xtdb-1-to-2
+    details:
+      suite: xtdb-1-to-2
+      example: v1-evict-op
+      observed_on: XTDB
+      tested_on: v2.2.0
+    release_range:
+      since: v2.0.0-beta2
+  - id: obs-v1-fn-op
+    subject: v1-fn-op
+    observed_at: '2026-10-29'
+    outcome: confirmed
+    artifact_hashes:
+      evals/xtdb-1-to-2/examples.edn: sha256:f0af576488eee3417c179111a4473581d488a0ff58bdf31bad31fc39be9b2d5e
+      evals/xtdb-1-to-2/releases.edn: sha256:74dfc31ba9a451a9d6dac37f96166cadf80e66d888b0ea2d02b7901fc0973229
+    witness_ids:
+      - w-eval-xtdb-1-to-2
+    details:
+      suite: xtdb-1-to-2
+      example: v1-fn-op
+      observed_on: XTDB
+      tested_on: v2.2.0
+    release_range:
+      since: v2.0.0-beta2
+  - id: obs-put-fn-removed
+    subject: put-fn-removed
+    observed_at: '2026-10-29'
+    outcome: confirmed
+    artifact_hashes:
+      evals/xtdb-1-to-2/examples.edn: sha256:f0af576488eee3417c179111a4473581d488a0ff58bdf31bad31fc39be9b2d5e
+      evals/xtdb-1-to-2/releases.edn: sha256:74dfc31ba9a451a9d6dac37f96166cadf80e66d888b0ea2d02b7901fc0973229
+    witness_ids:
+      - w-eval-xtdb-1-to-2
+    details:
+      suite: xtdb-1-to-2
+      example: put-fn-removed
+      observed_on: XTDB
+      tested_on: v2.2.0
+    release_range:
+      since: v2.0.0-beta7
+  - id: obs-call-removed
+    subject: call-removed
+    observed_at: '2026-10-29'
+    outcome: confirmed
+    artifact_hashes:
+      evals/xtdb-1-to-2/examples.edn: sha256:f0af576488eee3417c179111a4473581d488a0ff58bdf31bad31fc39be9b2d5e
+      evals/xtdb-1-to-2/releases.edn: sha256:74dfc31ba9a451a9d6dac37f96166cadf80e66d888b0ea2d02b7901fc0973229
+    witness_ids:
+      - w-eval-xtdb-1-to-2
+    details:
+      suite: xtdb-1-to-2
+      example: call-removed
+      observed_on: XTDB
+      tested_on: v2.2.0
+    release_range:
+      since: v2.0.0-beta7
+  - id: obs-insert-into-removed
+    subject: insert-into-removed
+    observed_at: '2026-10-29'
+    outcome: confirmed
+    artifact_hashes:
+      evals/xtdb-1-to-2/examples.edn: sha256:f0af576488eee3417c179111a4473581d488a0ff58bdf31bad31fc39be9b2d5e
+      evals/xtdb-1-to-2/releases.edn: sha256:74dfc31ba9a451a9d6dac37f96166cadf80e66d888b0ea2d02b7901fc0973229
+    witness_ids:
+      - w-eval-xtdb-1-to-2
+    details:
+      suite: xtdb-1-to-2
+      example: insert-into-removed
+      observed_on: XTDB
+      tested_on: v2.2.0
+    release_range:
+      since: v2.0.0-beta7
+  - id: obs-update-removed
+    subject: update-removed
+    observed_at: '2026-10-29'
+    outcome: confirmed
+    artifact_hashes:
+      evals/xtdb-1-to-2/examples.edn: sha256:f0af576488eee3417c179111a4473581d488a0ff58bdf31bad31fc39be9b2d5e
+      evals/xtdb-1-to-2/releases.edn: sha256:74dfc31ba9a451a9d6dac37f96166cadf80e66d888b0ea2d02b7901fc0973229
+    witness_ids:
+      - w-eval-xtdb-1-to-2
+    details:
+      suite: xtdb-1-to-2
+      example: update-removed
+      observed_on: XTDB
+      tested_on: v2.2.0
+    release_range:
+      since: v2.0.0-beta7
+  - id: obs-delete-removed
+    subject: delete-removed
+    observed_at: '2026-10-29'
+    outcome: confirmed
+    artifact_hashes:
+      evals/xtdb-1-to-2/examples.edn: sha256:f0af576488eee3417c179111a4473581d488a0ff58bdf31bad31fc39be9b2d5e
+      evals/xtdb-1-to-2/releases.edn: sha256:74dfc31ba9a451a9d6dac37f96166cadf80e66d888b0ea2d02b7901fc0973229
+    witness_ids:
+      - w-eval-xtdb-1-to-2
+    details:
+      suite: xtdb-1-to-2
+      example: delete-removed
+      observed_on: XTDB
+      tested_on: v2.2.0
+    release_range:
+      since: v2.0.0-beta7
+  - id: obs-erase-removed
+    subject: erase-removed
+    observed_at: '2026-10-29'
+    outcome: confirmed
+    artifact_hashes:
+      evals/xtdb-1-to-2/examples.edn: sha256:f0af576488eee3417c179111a4473581d488a0ff58bdf31bad31fc39be9b2d5e
+      evals/xtdb-1-to-2/releases.edn: sha256:74dfc31ba9a451a9d6dac37f96166cadf80e66d888b0ea2d02b7901fc0973229
+    witness_ids:
+      - w-eval-xtdb-1-to-2
+    details:
+      suite: xtdb-1-to-2
+      example: erase-removed
+      observed_on: XTDB
+      tested_on: v2.2.0
+    release_range:
+      since: v2.0.0-beta7
+  - id: obs-assert-exists-removed
+    subject: assert-exists-removed
+    observed_at: '2026-10-29'
+    outcome: confirmed
+    artifact_hashes:
+      evals/xtdb-1-to-2/examples.edn: sha256:f0af576488eee3417c179111a4473581d488a0ff58bdf31bad31fc39be9b2d5e
+      evals/xtdb-1-to-2/releases.edn: sha256:74dfc31ba9a451a9d6dac37f96166cadf80e66d888b0ea2d02b7901fc0973229
+    witness_ids:
+      - w-eval-xtdb-1-to-2
+    details:
+      suite: xtdb-1-to-2
+      example: assert-exists-removed
+      observed_on: XTDB
+      tested_on: v2.2.0
+    release_range:
+      since: v2.0.0-beta7
+  - id: obs-assert-not-exists-removed
+    subject: assert-not-exists-removed
+    observed_at: '2026-10-29'
+    outcome: confirmed
+    artifact_hashes:
+      evals/xtdb-1-to-2/examples.edn: sha256:f0af576488eee3417c179111a4473581d488a0ff58bdf31bad31fc39be9b2d5e
+      evals/xtdb-1-to-2/releases.edn: sha256:74dfc31ba9a451a9d6dac37f96166cadf80e66d888b0ea2d02b7901fc0973229
+    witness_ids:
+      - w-eval-xtdb-1-to-2
+    details:
+      suite: xtdb-1-to-2
+      example: assert-not-exists-removed
+      observed_on: XTDB
+      tested_on: v2.2.0
+    release_range:
+      since: v2.0.0-beta7
+  - id: obs-delete-unwritten-table
+    subject: delete-unwritten-table-fails
+    observed_at: '2026-10-29'
+    outcome: confirmed
+    artifact_hashes:
+      evals/xtdb-1-to-2/examples.edn: sha256:f0af576488eee3417c179111a4473581d488a0ff58bdf31bad31fc39be9b2d5e
+      evals/xtdb-1-to-2/releases.edn: sha256:74dfc31ba9a451a9d6dac37f96166cadf80e66d888b0ea2d02b7901fc0973229
+    witness_ids:
+      - w-eval-xtdb-1-to-2
+    details:
+      suite: xtdb-1-to-2
+      example: delete-unwritten-table-fails
+      observed_on: XTDB
+      tested_on: v2.2.0
+    release_range:
+      since: v2.2.0-rc0
+  - id: obs-autocloseable
+    subject: node-autocloseable
+    observed_at: '2026-11-01'
+    outcome: confirmed
+    artifact_hashes:
+      evals/xtdb-embedded-node/examples.edn: sha256:897f0dda0a961f3968bff39c75750f676d6a0e96027cb8452c565e7172f2ffd5
+      evals/xtdb-embedded-node/releases.edn: sha256:03c5ce2a1b2caa660cce0891e95acfd3c829c438e48bd621332227967a99b324
+    witness_ids:
+      - w-eval-xtdb-embedded-node
+    details:
+      suite: xtdb-embedded-node
+      example: node-autocloseable
+      observed_on: XTDB
+      tested_on: v2.2.0
+    release_range:
+      since: v2.2.0-rc1
+  - id: obs-default-servers
+    subject: default-servers
+    observed_at: '2026-11-01'
+    outcome: confirmed
+    artifact_hashes:
+      evals/xtdb-embedded-node/examples.edn: sha256:897f0dda0a961f3968bff39c75750f676d6a0e96027cb8452c565e7172f2ffd5
+      evals/xtdb-embedded-node/releases.edn: sha256:03c5ce2a1b2caa660cce0891e95acfd3c829c438e48bd621332227967a99b324
+    witness_ids:
+      - w-eval-xtdb-embedded-node
+    details:
+      suite: xtdb-embedded-node
+      example: default-servers
+      observed_on: XTDB
+      tested_on: v2.2.0
+    release_range:
+      since: v2.2.0-beta1
+  - id: obs-server-nil
+    subject: server-nil
+    observed_at: '2026-11-01'
+    outcome: confirmed
+    artifact_hashes:
+      evals/xtdb-embedded-node/examples.edn: sha256:897f0dda0a961f3968bff39c75750f676d6a0e96027cb8452c565e7172f2ffd5
+      evals/xtdb-embedded-node/releases.edn: sha256:03c5ce2a1b2caa660cce0891e95acfd3c829c438e48bd621332227967a99b324
+    witness_ids:
+      - w-eval-xtdb-embedded-node
+    details:
+      suite: xtdb-embedded-node
+      example: server-nil
+      observed_on: XTDB
+      tested_on: v2.2.0
+    release_range:
+      since: v2.2.0-rc1
+  - id: obs-flight-nil
+    subject: flight-sql-nil-ignored
+    observed_at: '2026-11-01'
+    outcome: confirmed
+    artifact_hashes:
+      evals/xtdb-embedded-node/examples.edn: sha256:897f0dda0a961f3968bff39c75750f676d6a0e96027cb8452c565e7172f2ffd5
+      evals/xtdb-embedded-node/releases.edn: sha256:03c5ce2a1b2caa660cce0891e95acfd3c829c438e48bd621332227967a99b324
+    witness_ids:
+      - w-eval-xtdb-embedded-node
+    details:
+      suite: xtdb-embedded-node
+      example: flight-sql-nil-ignored
+      observed_on: XTDB
+      tested_on: v2.2.0
+    release_range:
+      since: v2.2.0-beta1
+  - id: obs-flight-port-refused
+    subject: flight-sql-port-refused
+    observed_at: '2026-11-01'
+    outcome: confirmed
+    artifact_hashes:
+      evals/xtdb-embedded-node/examples.edn: sha256:897f0dda0a961f3968bff39c75750f676d6a0e96027cb8452c565e7172f2ffd5
+      evals/xtdb-embedded-node/releases.edn: sha256:03c5ce2a1b2caa660cce0891e95acfd3c829c438e48bd621332227967a99b324
+    witness_ids:
+      - w-eval-xtdb-embedded-node
+    details:
+      suite: xtdb-embedded-node
+      example: flight-sql-port-refused
+      observed_on: XTDB
+      tested_on: v2.2.0
+    release_range:
+      since: v2.2.0-beta1
+  - id: obs-flight-first-map
+    subject: flight-sql-first-map-ignored
+    observed_at: '2026-11-01'
+    outcome: confirmed
+    artifact_hashes:
+      evals/xtdb-embedded-node/examples.edn: sha256:897f0dda0a961f3968bff39c75750f676d6a0e96027cb8452c565e7172f2ffd5
+      evals/xtdb-embedded-node/releases.edn: sha256:03c5ce2a1b2caa660cce0891e95acfd3c829c438e48bd621332227967a99b324
+    witness_ids:
+      - w-eval-xtdb-embedded-node
+    details:
+      suite: xtdb-embedded-node
+      example: flight-sql-first-map-ignored
+      observed_on: XTDB
+      tested_on: v2.2.0
+    release_range:
+      since: v2.2.0-beta1
+  - id: obs-flight-require-first
+    subject: flight-sql-require-first
+    observed_at: '2026-11-01'
+    outcome: confirmed
+    artifact_hashes:
+      evals/xtdb-embedded-node/examples.edn: sha256:897f0dda0a961f3968bff39c75750f676d6a0e96027cb8452c565e7172f2ffd5
+      evals/xtdb-embedded-node/releases.edn: sha256:03c5ce2a1b2caa660cce0891e95acfd3c829c438e48bd621332227967a99b324
+    witness_ids:
+      - w-eval-xtdb-embedded-node
+    details:
+      suite: xtdb-embedded-node
+      example: flight-sql-require-first
+      observed_on: XTDB
+      tested_on: v2.2.0
+    release_range:
+      since: v2.2.0-beta1
+  - id: obs-flight-off
+    subject: flight-sql-off
+    observed_at: '2026-11-01'
+    outcome: confirmed
+    artifact_hashes:
+      evals/xtdb-embedded-node/examples.edn: sha256:897f0dda0a961f3968bff39c75750f676d6a0e96027cb8452c565e7172f2ffd5
+      evals/xtdb-embedded-node/releases.edn: sha256:03c5ce2a1b2caa660cce0891e95acfd3c829c438e48bd621332227967a99b324
+    witness_ids:
+      - w-eval-xtdb-embedded-node
+    details:
+      suite: xtdb-embedded-node
+      example: flight-sql-off
+      observed_on: XTDB
+      tested_on: v2.2.0
+    release_range:
+      since: v2.2.0-rc1
+  - id: obs-storage-v06
+    subject: storage-v06
+    observed_at: '2026-11-01'
+    outcome: confirmed
+    artifact_hashes:
+      evals/xtdb-embedded-node/examples.edn: sha256:897f0dda0a961f3968bff39c75750f676d6a0e96027cb8452c565e7172f2ffd5
+      evals/xtdb-embedded-node/releases.edn: sha256:03c5ce2a1b2caa660cce0891e95acfd3c829c438e48bd621332227967a99b324
+    witness_ids:
+      - w-eval-xtdb-embedded-node
+    details:
+      suite: xtdb-embedded-node
+      example: storage-v06
+      observed_on: XTDB
+      tested_on: v2.2.0
+    release_range:
+      since: v2.2.0-rc1
+  - id: obs-block-without-opts
+    subject: block-without-jvm-opts
+    observed_at: '2026-11-01'
+    outcome: confirmed
+    artifact_hashes:
+      evals/xtdb-embedded-node/examples.edn: sha256:897f0dda0a961f3968bff39c75750f676d6a0e96027cb8452c565e7172f2ffd5
+      evals/xtdb-embedded-node/releases.edn: sha256:03c5ce2a1b2caa660cce0891e95acfd3c829c438e48bd621332227967a99b324
+    witness_ids:
+      - w-eval-xtdb-embedded-node
+    details:
+      suite: xtdb-embedded-node
+      example: block-without-jvm-opts
+      observed_on: XTDB
+      tested_on: v2.2.0
+    release_range:
+      since: v2.2.0-rc1
+  - id: obs-add-opens-only
+    subject: block-add-opens-only
+    observed_at: '2026-11-01'
+    outcome: confirmed
+    artifact_hashes:
+      evals/xtdb-embedded-node/examples.edn: sha256:897f0dda0a961f3968bff39c75750f676d6a0e96027cb8452c565e7172f2ffd5
+      evals/xtdb-embedded-node/releases.edn: sha256:03c5ce2a1b2caa660cce0891e95acfd3c829c438e48bd621332227967a99b324
+    witness_ids:
+      - w-eval-xtdb-embedded-node
+    details:
+      suite: xtdb-embedded-node
+      example: block-add-opens-only
+      observed_on: XTDB
+      tested_on: v2.2.0
+    release_range:
+      since: v2.2.0-rc1
+  - id: obs-ledger-from-core
+    subject: ledger-from-core
+    observed_at: '2026-11-01'
+    outcome: confirmed
+    artifact_hashes:
+      evals/xtdb-embedded-node/examples.edn: sha256:897f0dda0a961f3968bff39c75750f676d6a0e96027cb8452c565e7172f2ffd5
+      evals/xtdb-embedded-node/releases.edn: sha256:03c5ce2a1b2caa660cce0891e95acfd3c829c438e48bd621332227967a99b324
+    witness_ids:
+      - w-eval-xtdb-embedded-node
+    details:
+      suite: xtdb-embedded-node
+      example: ledger-from-core
+      observed_on: XTDB
+      tested_on: v2.2.0
+    release_range:
+      since: v2.1.0-rc0
+  - id: obs-license-dir
+    subject: license-dir-and-file
+    observed_at: '2026-11-01'
+    outcome: confirmed
+    artifact_hashes:
+      evals/xtdb-embedded-node/examples.edn: sha256:897f0dda0a961f3968bff39c75750f676d6a0e96027cb8452c565e7172f2ffd5
+      evals/xtdb-embedded-node/releases.edn: sha256:03c5ce2a1b2caa660cce0891e95acfd3c829c438e48bd621332227967a99b324
+    witness_ids:
+      - w-eval-xtdb-embedded-node
+    details:
+      suite: xtdb-embedded-node
+      example: license-dir-and-file
+      observed_on: XTDB
+      tested_on: v2.2.0
+    release_range:
+      since: v2.2.0-beta1
+  - id: obs-tcnative
+    subject: tcnative-from-flight-sql
+    observed_at: '2026-11-01'
+    outcome: confirmed
+    artifact_hashes:
+      evals/xtdb-embedded-node/examples.edn: sha256:897f0dda0a961f3968bff39c75750f676d6a0e96027cb8452c565e7172f2ffd5
+      evals/xtdb-embedded-node/releases.edn: sha256:03c5ce2a1b2caa660cce0891e95acfd3c829c438e48bd621332227967a99b324
+    witness_ids:
+      - w-eval-xtdb-embedded-node
+    details:
+      suite: xtdb-embedded-node
+      example: tcnative-from-flight-sql
+      observed_on: XTDB
+      tested_on: v2.2.0
+    release_range:
+      since: v2.2.0-beta1
+  - id: obs-uber-collision
+    subject: uber-license-collision
+    observed_at: '2026-11-01'
+    outcome: confirmed
+    artifact_hashes:
+      evals/xtdb-embedded-node/examples.edn: sha256:897f0dda0a961f3968bff39c75750f676d6a0e96027cb8452c565e7172f2ffd5
+      evals/xtdb-embedded-node/releases.edn: sha256:03c5ce2a1b2caa660cce0891e95acfd3c829c438e48bd621332227967a99b324
+    witness_ids:
+      - w-eval-xtdb-embedded-node
+    details:
+      suite: xtdb-embedded-node
+      example: uber-license-collision
+      observed_on: XTDB
+      tested_on: v2.2.0
+    release_range:
+      since: v2.2.0-beta1
+  - id: obs-uber-default-ledger
+    subject: uber-default-ledger
+    observed_at: '2026-11-01'
+    outcome: confirmed
+    artifact_hashes:
+      evals/xtdb-embedded-node/examples.edn: sha256:897f0dda0a961f3968bff39c75750f676d6a0e96027cb8452c565e7172f2ffd5
+      evals/xtdb-embedded-node/releases.edn: sha256:03c5ce2a1b2caa660cce0891e95acfd3c829c438e48bd621332227967a99b324
+    witness_ids:
+      - w-eval-xtdb-embedded-node
+    details:
+      suite: xtdb-embedded-node
+      example: uber-default-ledger
+      observed_on: XTDB
+      tested_on: v2.2.0
+    release_range:
+      since: v2.0.0-beta8.4
+  - id: obs-uber-fixed
+    subject: uber-fixed-runs
+    observed_at: '2026-11-01'
+    outcome: confirmed
+    artifact_hashes:
+      evals/xtdb-embedded-node/examples.edn: sha256:897f0dda0a961f3968bff39c75750f676d6a0e96027cb8452c565e7172f2ffd5
+      evals/xtdb-embedded-node/releases.edn: sha256:03c5ce2a1b2caa660cce0891e95acfd3c829c438e48bd621332227967a99b324
+    witness_ids:
+      - w-eval-xtdb-embedded-node
+    details:
+      suite: xtdb-embedded-node
+      example: uber-fixed-runs
+      observed_on: XTDB
+      tested_on: v2.2.0
+    release_range:
+      since: v2.2.0-rc1

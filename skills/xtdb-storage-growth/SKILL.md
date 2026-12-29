@@ -8,6 +8,15 @@ description: Manage XTDB 2.x storage, history, delete/erase, volatile-field sche
 This router directs XTDB 2.x storage, history, write-path, and garbage-collection tasks to the reference file that covers each topic, with that file's citations.
 For disk-growth diagnosis, most real cases have more than one cause, so check every branch under `Sort the growth`, not only the first that fits.
 
+## Core invariants
+
+- **Verify the project's XTDB version first:** check `com.xtdb/xtdb-api` / `com.xtdb/xtdb-core` or the `ghcr.io/xtdb/xtdb` image tag against the footnotes in `references/` before applying any claim.
+- **Every put or patch stores a whole document version:** even an identical put adds a new version; split high-churn volatile fields into a separate table sharing `:xt/id` and join on `:xt/id` with matching temporal filters.
+- **Distinguish `delete-docs` from `erase-docs`:** `delete-docs` hides the current version while preserving full history, whereas `erase-docs` removes an id across all valid and system time in queries and frees compacted disk space only after compaction and GC run.
+- **Know what GC deletes and what it never deletes:** GC runs at block boundaries (not on `approxRunInterval`) and deletes superseded level-1+ tries and old block files, but never deletes level-0 tries, source/replica logs, or detached databases' storage.
+- **Account for idle replica-log growth and disk caches:** every read-write database leader appends no-op records to its replica log even with zero client writes, and remote-storage disk caches default to `0.75` of filesystem capacity (`diskCache.maxSizeRatio`).
+- **Check every branch of `Sort the growth`:** real growth cases commonly combine version churn, GC/compaction settings, log retention, and cache sizing.
+
 ## Route by task
 
 | Task | Reference |

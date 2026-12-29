@@ -8,6 +8,15 @@ description: Write XTDB 2.x XTQL queries, conditional ASSERT writes, XTDB 1 migr
 This router directs XTDB 2.x Clojure tasks to the reference file that covers each topic, with its pinned `xtdb/xtdb` `v2.2.0` citations and live-node observations.
 Read every reference file that applies and answer from those files, with their footnotes, not from memory.
 
+## Core invariants
+
+- **Verify the project's XTDB version first:** check `com.xtdb/xtdb-api` / `com.xtdb/xtdb-core` or the `ghcr.io/xtdb/xtdb` image tag against the footnotes in `references/` before applying any claim.
+- **Write XTQL lists, never XTDB 1 Datalog:** `xt/q` rejects map queries (`{:find …}`), `:rules`, `get-attr`, `not-exists?`, and `or`/`not` unify clauses; write `from`/`rel`/`unify` pipelines, `(or …)`/`(not …)` inside `where`, and `(not (exists? …))`.
+- **Use XTDB 2.x transaction ops and `ASSERT` guards:** `::xt/put`, `::xt/match`, `::xt/evict`, `::xt/fn`, `:put-fn`, `:call`, and beta XTQL DML ops are removed; write `:put-docs`/`:patch-docs`/`:delete-docs`/`:erase-docs`, and guard conditional writes with `[:sql "ASSERT [NOT] EXISTS (XTQL ($$ … $$, ?))" args]`.
+- **Never wrap `aggregate` specs in a vector or use `[*]` inside `unify`:** pass group-by symbols and aggregate maps as separate arguments to `aggregate`, and spell out columns inside `unify`.
+- **Pass Arrow/Netty JVM options for embedded nodes:** include all four `:jvm-opts` (`--add-opens`, `--enable-native-access`, `tryReflectionSetAccessible`, and `noUnsafe=false` on JDK 25+) because omission fails late on the first block flush rather than at startup.
+- **Close embedded nodes and disable unused servers explicitly:** wrap `xtdb.node/start-node` in `with-open`, pass `:server nil` to disable Postgres-wire, and clear Flight SQL via `(.setFlightSql nil)` on `xtn/->config` (`:flight-sql nil` is ignored in `v2.2.0`).
+
 ## Pick a reference
 
 1. **Writing, reading, or debugging XTQL queries?**

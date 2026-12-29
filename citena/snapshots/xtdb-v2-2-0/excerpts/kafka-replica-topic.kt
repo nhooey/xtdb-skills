@@ -1,0 +1,1 @@
+                admin.ensureTopicExists(replicaTopic, autoCreateTopic)

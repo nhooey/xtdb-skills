@@ -16,7 +16,8 @@ git clone https://github.com/nhooey/xtdb-skills.git
 cp -r xtdb-skills/skills/* ~/.claude/skills/
 ```
 
-This repo also works as a [Claude Code plugin marketplace](https://docs.claude.com/en/docs/claude-code/plugins). Add it with:
+This repo also works as a [Claude Code plugin marketplace](https://docs.claude.com/en/docs/claude-code/plugins).
+Add it with:
 
 ```sh
 /plugin install xtdb-skills --marketplace nhooey/xtdb-skills   # Claude Code 2.1.275+
@@ -25,20 +26,12 @@ This repo also works as a [Claude Code plugin marketplace](https://docs.claude.c
 
 ### Install via Nix flake
 
-The repo is also a Nix flake built with [`nhooey/agent-skills-nix`](https://github.com/nhooey/agent-skills-nix). The top-level flake aggregates every skill under `skills/`.
-
-The default `nix run` is a **read-only preview** — it lists what would be installed and where, without touching your filesystem. To actually install, use the explicit `#install` app.
+The repo is also a Nix flake built with [`nhooey/agent-skills-nix`](https://github.com/nhooey/agent-skills-nix).
+The top-level flake aggregates every skill under `skills/` into `packages.<system>.default` (`agent-skills-nhooey-xtdb-all`) plus per-skill packages.
 
 ```sh
-# Preview what would be installed (no side effects)
-nix run github:nhooey/xtdb-skills -- --scope=personal
-
-# Actually install
-nix run github:nhooey/xtdb-skills#install -- --scope=personal   # into ~/.claude/skills/
-nix run github:nhooey/xtdb-skills#install -- --scope=project    # into <project>/.claude/skills/
-
-# Or build a derivation containing the skill files (no install side-effect)
-nix build github:nhooey/xtdb-skills                             # all skills, symlinkJoined
+# Build the aggregate skill bundle derivation
+nix build github:nhooey/xtdb-skills
 ```
 
 Home Manager users can install the aggregate declaratively with `agent-skills-nix`'s `homeManagerModules.default`; see its README.
@@ -48,67 +41,75 @@ Home Manager users can install the aggregate declaratively with `agent-skills-ni
 `nix develop` (or direnv) enters the `xtdb-skills` devShell.
 Project AI skills are declared in `.agents/skills.yaml` (`skill-collections` from `agent-skills-nixpkgs`) and reconciled with `nix run github:nhooey/agent-skills-nix#reconcile`.
 
-`nix fmt` formats with treefmt (nixfmt, shfmt, yamlfmt).
+`nix fmt` formats with treefmt (`nixfmt`, `shfmt`, `yamlfmt`, and one sentence per line in Markdown, excluding vendored `citena/snapshots/**`).
 
-`xtdb-skills` (`scripts/xtdb-skills.clj`) runs the repository's commands; `xtdb-skills --help` lists them, and each takes `--help`, and every one but `drift` takes `--dry-run`. Outside the dev shell, `nix run .#xtdb-skills --` runs the same tool.
+`xtdb-skills` (`scripts/xtdb-skills.clj`) runs the repository's commands; `xtdb-skills --help` lists them, each takes `--help`, and every one except `drift` takes `--dry-run`.
+Outside the dev shell, `nix run .#xtdb-skills --` runs the same tool.
 
-`xtdb-skills test` runs the unit tests, which need no XTDB, Docker or network. They cover:
+`xtdb-skills test` runs the unit tests, which need no XTDB, Docker or network.
+They cover:
 
 - the eval's row comparison, private-table rewriting and skill-block parsing (`evals/src/xtdb_eval/compare.clj`, tested in `evals/test/`)
 - the tag ordering and record merging in `scripts/eval-releases.clj`
-- the `xtdb-skills` tool's argument parsing, the commands it plans and the drift issue it writes
-- that each skill folder holds the skill its frontmatter names, every skill a skill names in backticks exists, and every eval suite points at its skill (`test/`)
+- the `xtdb-skills` tool's argument parsing, planned commands and drift report formatting
+- skill folder layout, frontmatter names, cross-skill references, and eval suite paths (`test/skills_test.clj`)
+- 1:1 parity between skill footnotes, `citena/ir.yaml`, `citena/ledgers/*.yaml`, `citena/sources.yaml`, and `evals/` (`test/citations_test.clj`)
 
-`nix flake check` runs them as `checks.<system>.unit-tests`.
+`nix flake check` runs them as `checks.<system>.unit-tests`, alongside `checks.<system>.citena-catalog` (offline JSON Schema validation and `citena verify --strict --public-only --target-release v2.2.0 --full-audit`) and mechanical skill checks from `agent-skills-nix`.
 
 `menu` lists the dev shell's commands:
 
 | Command | What it does |
 | --- | --- |
-| `xtdb-skills` | Run the unit tests, the evals and their XTDB node, the release sweep or the drift report (see [Measuring a skill](#measuring-a-skill)) |
-| `check` | `nix flake check`, the same checks CI runs |
-| `fmt` | `nix fmt` |
-| `update-flake` | Update every flake input and rewrite `flake.lock` |
-| `skill-citations` | Lock, verify or drift-check a skill's citations (see [Citing XTDB sources](#citing-xtdb-sources)) |
+| `check` | Run `nix flake check` |
+| `verify-citations` | Run offline `citena verify` across citations and observation ledgers |
+| `fmt` | Format repository files with `nix fmt` |
+| `xtdb-skills` | Run unit tests, evals and their XTDB node, release sweeps, ledger sync, or drift checks (see [Measuring a skill](#measuring-a-skill)) |
+| `update-flake` | Update root and `dev/` flake lockfiles |
 
 ## Skills in this repo
 
 | Name | Description | References | Link |
 | --- | --- | --- | --- |
-| xtdb-clojure | Write, read, and debug XTQL queries for XTDB 2.x; migrate XTDB 1 and early 2.x beta Datalog, APIs, and transaction ops (including conditional `ASSERT` writes); and run embedded, in-process XTDB 2.x nodes from Clojure (JVM options, servers, uberjar `META-INF/license` and `BufferLedger` conflicts, and `v06` storage across releases). | `xtql-queries.md`, `xtdb-1-to-2.md`, `embedded-node.md` | [skills/xtdb-clojure](skills/xtdb-clojure) |
-| xtdb-storage-growth | Diagnose XTDB 2.x storage growth by routing across history versions (put, patch, delete, erase, and `:system-time`), splitting volatile fields into separate tables, the write path (logs, live index, blocks, and level-0 files), and storage garbage collection (tuning, logs, caches, detached databases, and erased data on disk). | `erase-and-history.md`, `history-cost-design.md`, `storage-gc.md`, `write-path.md` | [skills/xtdb-storage-growth](skills/xtdb-storage-growth) |
+| `xtdb-clojure` | Write, read, and debug XTQL queries for XTDB 2.x; migrate XTDB 1 and early 2.x beta Datalog, APIs, and transaction ops (including conditional `ASSERT` writes); and run embedded, in-process XTDB 2.x nodes from Clojure (JVM options, servers, uberjar `META-INF/license` and `BufferLedger` conflicts, and `v06` storage across releases). | `xtql-queries.md`, `xtdb-1-to-2.md`, `embedded-node.md` | [skills/xtdb-clojure](skills/xtdb-clojure) |
+| `xtdb-storage-growth` | Diagnose XTDB 2.x storage growth by routing across history versions (put, patch, delete, erase, and `:system-time`), splitting volatile fields into separate tables, the write path (logs, live index, blocks, and level-0 files), and storage garbage collection (tuning, logs, caches, detached databases, and erased data on disk). | `erase-and-history.md`, `history-cost-design.md`, `storage-gc.md`, `write-path.md` | [skills/xtdb-storage-growth](skills/xtdb-storage-growth) |
 
-Both umbrella skills are pinned to XTDB v2.2.0.
-`xtdb-clojure` also cites `xtdb/xtdb` 1.24.5 for XTDB 1 behaviour, `apache/arrow-java` v19.0.0 for Arrow internals, and `clojure/tools.build` v0.10.10 for uberjar conflict handling; `xtdb-storage-growth` also cites `apache/kafka` 4.3.1 for Kafka retention defaults.
+Both umbrella skills are pinned to XTDB `v2.2.0`.
+`xtdb-clojure` also cites `xtdb/xtdb` `1.24.5` for XTDB 1 behaviour, `apache/arrow-java` `v19.0.0` for Arrow internals, and `clojure/tools.build` `v0.10.10` for uberjar conflict handling; `xtdb-storage-growth` also cites `apache/kafka` `4.3.1` for Kafka retention defaults.
 
 ## Citing XTDB sources
 
-Every claim in a skill carries a footnote, of one of two kinds, so a new XTDB release can be checked against only the parts the skill relies on:
+Every claim in a skill carries a footnote backed by the offline [`nhooey/citena`](https://github.com/nhooey/citena) catalog under `citena/` so a new XTDB release can be checked against only the passages the skills rely on:
 
-- **A span of the upstream docs or source at a Git tag.** `citations.edn` (written by hand) names the repo and tag, the paths to watch, and one `:cite` per footnote id with a path and an anchor: a Markdown `:heading`, the start of a top-level Clojure `:form`, or a unique `:line`. `citations.lock.json` (generated; JSON so Nix can read it) records the commit the tag resolved to, the hash of each cited file, and the lines and hash of each span.
-- **A span of a second upstream**, for a claim about software XTDB depends on, such as Kafka's defaults. The `:cite` adds its own `:source`, a map like the top-level one (`{:repo "apache/kafka" :tag "4.0.0"}`). The lock records that source's commit and file hashes under `"sources"`, keyed `repo@tag`, and the footnote names the repo beside the tag. `drift` and `bump` move only the skill's own source; a second source stays at its tag until its `:source` is edited and the skill re-locked.
-- **An observed result**, for behaviour no source states, such as a form XTDB silently ignores. An `:observed` entry names an example in the eval's `examples.edn`, which the eval re-runs against a live node; `:observed-on "XTDB"` makes its footnote read "Observed on XTDB …".
+- **Source catalog (`citena/sources.yaml` + `citena/snapshots/`):** Pins every upstream document and bounded code excerpt with SHA-256 digests, commit SHAs, public `git_file` witnesses, and `experiment` witnesses for each eval suite.
+  Markdown docs are stored verbatim (`mode: verbatim`) for CommonMark AST `heading_section` anchoring; non-Markdown source code spans are stored as bounded excerpts (`mode: excerpt`) alongside `upstream_sha256`.
+- **Citation IR (`citena/ir.yaml`):** Groups every skill's pinned citations (with `container`, `span`, `hashes`, and `release_range`) and observation nodes under `xtdb-clojure` and `xtdb-storage-growth`.
+- **Observation ledgers (`citena/ledgers/*.yaml`):** Records every empirical live-node observation with `observed_at`, `outcome: confirmed`, `artifact_hashes` pointing to `evals/<suite>/{examples,releases}.edn`, and SemVer `release_range.since`.
+- **Policy gate (`citena/citena.yaml`):** Enforces `drift.strict: true`, `policy.forbid_unused_witnesses: true`, and `policy.require_public: true`.
 
-The dev shell's `skill-citations` command does the work. It comes from [`nhooey/skill-authoring-skills`](https://github.com/nhooey/skill-authoring-skills), a flake input, whose README documents it in full:
+Common commands:
 
 ```sh
-skill-citations lock   skills/<skill>                # resolve anchors, write the lock, regenerate footnotes
-skill-citations verify skills/<skill>                # lock, footnotes and anchors agree at the pinned tag
-skill-citations drift  skills/<skill> --to latest    # each citation unchanged / changed / moved / missing, with diffs
-skill-citations bump   skills/<skill> --to <tag>     # move the pin after updating the passages drift named
-skill-citations pairs  skills/<skill>                # each citing passage beside what it cites, for a reviewer
+citena verify --strict --public-only --target-release v2.2.0 --full-audit   # offline schema/drift/ledger audit
+xtdb-skills verify                                                          # same offline audit via xtdb-skills
+xtdb-skills drift --to latest                                               # check primary xtdb/xtdb citations against latest 2.x tag
+xtdb-skills sync-ledgers                                                    # sync citena/ledgers/*.yaml from evals/*/releases.edn
+citena pin --file <path> --source-id <id> --match-mode raw_markdown ...     # compute verified hashes for new or updated anchors
 ```
 
-`nix flake check` runs `verify` for every skill with a lock, as `checks.<system>.citations-<skill>` from that flake's `lib.citationChecks`, fetching only the cited files at the locked commits.
-
-`xtdb-skills drift` runs `skill-citations drift --to latest` for each skill, pre-release tags included.
-`drift` skips the observed footnotes, so a bump also moves the eval's XTDB image and client to the new version and re-runs `xtdb-skills eval examples` and `xtdb-skills eval storage`.
+`nix flake check` validates every YAML manifest under `citena/` against `citena`'s exported Draft 2020-12 JSON Schemas, runs `citena verify --strict --public-only --target-release v2.2.0 --full-audit` offline as `checks.<system>.citena-catalog`, and asserts 1:1 footnote, ledger, and eval parity in `checks.<system>.unit-tests`.
+`citena` stays strictly inside `dev/flake.nix` so downstream consumers of the root flake never pull citation tooling.
 
 ## Measuring a skill
 
-A citation check proves a cited span is unchanged, not that the skill reads it correctly. `evals/` measures each skill against a real XTDB instead, with one suite directory per skill. It is Clojure and talks to the node through the XTDB client. Every suite has an `examples.edn` holding the expected result of every example in the skill plus the observations its footnotes cite; an example's `:setup` transactions run first, in tables private to that example. `xtdb-xtql-queries` also has `seed.edn`, its fixture as transactions, and `tasks.edn`, 60 tasks with their expected rows, 9 of the newest marked `:holdout` so no revision of the skill is tuned to them.
+A citation check proves a cited span is unchanged, not that the skill reads it correctly.
+`evals/` measures each skill against a real XTDB instead, with one suite directory per topic.
+It is Clojure and talks to the node through the XTDB client.
+Every suite has an `examples.edn` holding the expected result of every example in the skill plus the observations its footnotes cite; an example's `:setup` transactions run first, in tables private to that example.
+`xtdb-xtql-queries` also has `seed.edn`, its fixture as transactions, and `tasks.edn`, 60 tasks with their expected rows, 9 of the newest marked `:holdout` so no revision of the skill is tuned to them.
 
-`xtdb-skills node start` runs the eval's node in Docker, at the version `evals/deps.edn` pins for the client (`--port` and `--version` change them), and `xtdb-skills node stop` removes it. The `xtdb-skills eval` commands run `evals/` against it, on port 15432 unless `--port` or `XTDB_PORT` names another:
+`xtdb-skills node start` runs the eval's node in Docker, at the version `evals/deps.edn` pins for the client (`--port` and `--version` change them), and `xtdb-skills node stop` removes it.
+The `xtdb-skills eval` commands run `evals/` against it, on port 15432 unless `--port` or `XTDB_PORT` names another:
 
 | Command | What it does |
 | --- | --- |
@@ -118,27 +119,40 @@ A citation check proves a cited span is unchanged, not that the skill reads it c
 | `xtdb-skills eval examples SUITE...` | Run each suite's `examples.edn` |
 | `xtdb-skills eval storage SUITE` | Run the storage checks: `xtdb-storage-gc` about 2 minutes, `xtdb-write-path` under one, both with Docker; `xtdb-embedded-node` about a minute, without |
 
-`storage` starts nodes of its own. For `xtdb-storage-gc` it starts two, one with the garbage collector on and one with it off, writes the same rows to both, and compares their storage directories. For `xtdb-write-path` it starts one that cuts a block every 50 rows, writes in three steps, and lists the files each step leaves. For `xtdb-embedded-node` it starts nodes in its own JVM and in new ones, from Clojure node maps, and runs `clojure -M:uber` (`evals/src/xtdb_eval/uber.clj`), which builds uberjars of xtdb-core with tools.build in a JVM of its own. The `:eval` alias gives the JVM the options XTDB's docs give for an in-process node.
+`storage` starts nodes of its own.
+For `xtdb-storage-gc` it starts two, one with the garbage collector on and one with it off, writes the same rows to both, and compares their storage directories.
+For `xtdb-write-path` it starts one that cuts a block every 50 rows, writes in three steps, and lists the files each step leaves.
+For `xtdb-embedded-node` it starts nodes in its own JVM and in new ones, from Clojure node maps, and runs `clojure -M:uber` (`evals/src/xtdb_eval/uber.clj`), which builds uberjars of `xtdb-core` with `tools.build` in a JVM of its own.
+The `:eval` alias gives the JVM the options XTDB's docs give for an in-process node.
 
-`xtdb-skills releases SUITE...` (`scripts/eval-releases.clj`) runs suites against every XTDB 2.x tag that has an image and a client on Maven Central, betas and release candidates included (`--storage` for the storage suites, `--tags REGEX` to narrow it), and writes `evals/SUITE/releases.edn`. `skill-citations lock` turns that, and each cited span's history across tags, into the footnotes: "unchanged since v2.0.0-beta7", "holds on every tag the eval ran since …", and "differs in" or "fails on" for later tags off that line. Each skill's "Versions" section tells the agent to check the project's XTDB version against them.
+`xtdb-skills releases SUITE...` (`scripts/eval-releases.clj`) runs suites against every XTDB 2.x tag that has an image and a client on Maven Central, betas and release candidates included (`--storage` for the storage suites, `--tags REGEX` to narrow it), and writes `evals/SUITE/releases.edn`.
+`xtdb-skills sync-ledgers` updates `citena/ledgers/*.yaml` (`release_range.since` and `artifact_hashes`) and `eval-*` witness hashes in `citena/sources.yaml` from those results.
+Each skill's "Versions" section tells the agent to check the project's XTDB version against its footnotes.
 
 An example in `examples.edn` with `:tx` is a transaction that must fail with its `:expect-error`, and one with `:absent-vars` names client functions that must not resolve; `xtdb-1-to-2` uses both to show XTDB 2.2.0 rejecting XTDB 1 code.
 
-Every ```` ```clojure ```` block in the skill is preceded by `<!-- xtql-example: id… -->`, one id per top-level form; `examples` fails on an unmarked block, so a new example can't go untested. `skill-citations pairs` feeds a reviewer who checks each claim against only what it cites. That catches misreadings, while running queries catches errors in the sources themselves, such as the docs' `exists`.
+Every ```` ```clojure ```` block in the skill is preceded by `<!-- xtql-example: id… -->`, one id per top-level form; `examples` fails on an unmarked block, so a new example can't go untested.
+`citena pairs` emits claim-versus-pinned-source pairs for review.
+That catches misreadings, while running queries catches errors in the sources themselves, such as the docs' `exists`.
 
-On 2026-10-31, fresh answerers took all 60 tasks, three runs per model, each run either from memory or with the skill as of `9d2be2c`. None could read other files or run queries. Their answer files and the scores are in [`evals/xtdb-xtql-queries/answers-2026-10-31/`](evals/xtdb-xtql-queries/answers-2026-10-31/):
+On 2026-10-31, fresh answerers took all 60 tasks, three runs per model, each run either from memory or with the skill as of `9d2be2c`.
+None could read other files or run queries.
+Their answer files and the scores are in [`evals/xtdb-xtql-queries/answers-2026-10-31/`](evals/xtdb-xtql-queries/answers-2026-10-31/):
 
 | Model | From memory, per run | With the skill, per run | Held-out tasks, from memory | Held-out tasks, with the skill |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | Claude Opus 5.5 | 40, 40, 43 | 60, 60, 60 | 5, 5, 6 of 9 | 9, 9, 9 of 9 |
 | Claude Sonnet 5.5 | 35, 40, 40 | 58, 60, 59 | 5, 5, 5 of 9 | 9, 9, 9 of 9 |
 | Claude Haiku 5.5 | 26, 22, 34 | 48, 60, 60 | 3, 2, 5 of 9 | 6, 9, 9 of 9 |
 
-Of the 15 misses with the skill, 12 were one Haiku run wrapping every `aggregate`'s specs in a vector, which the skill rules out: `aggregate` takes its specs as separate arguments, never in a vector. The other 3 were 2 extra returned columns and a call to `starts-with?`, which XTDB v2.2.0 rejects for two strings ("not applicable to types utf8 and utf8"). From memory, all 9 runs failed the subquery tasks t09, t10, t31–t37 and t40, the nested-field tasks t22, t33, t41–t43, the parameter task t49 and `pull` task t59.
+Of the 15 misses with the skill, 12 were one Haiku run wrapping every `aggregate`'s specs in a vector, which the skill rules out: `aggregate` takes its specs as separate arguments, never in a vector.
+The other 3 were 2 extra returned columns and a call to `starts-with?`, which XTDB v2.2.0 rejects for two strings ("not applicable to types utf8 and utf8").
+From memory, all 9 runs failed the subquery tasks t09, t10, t31–t37 and t40, the nested-field tasks t22, t33, t41–t43, the parameter task t49 and `pull` task t59.
 
 ## Adding a new skill
 
-Each skill lives in its own folder under `skills/`, named with `lowercase-with-hyphens`. The folder must contain a `SKILL.md` whose YAML frontmatter `name` field matches the folder name.
+Each skill lives in its own folder under `skills/`, named with `lowercase-with-hyphens`.
+The folder must contain a `SKILL.md` whose YAML frontmatter `name` field matches the folder name.
 
 ```
 skills/

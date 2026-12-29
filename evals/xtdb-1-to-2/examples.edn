@@ -4,8 +4,8 @@
 ;; An example without :query, :tx or :absent-vars is one of the skill's
 ;; own: each ```clojure block in :skill is preceded by
 ;; `<!-- xtql-example: id… -->`, one id per top-level form. The rest are
-;; observations the skill cites as :observed footnotes (see its
-;; citations.edn): a :query or a :tx that XTDB 2.x must reject with an
+;; observations the skill cites as observed footnotes (tracked in
+;; citena/ledgers/xtdb-clojure.yaml): a :query or a :tx that XTDB 2.x must reject with an
 ;; error containing :expect-error, or :absent-vars, XTDB 1 API functions
 ;; that must not resolve in the XTDB 2.x client. A new XTDB release that
 ;; brings one of them back fails here.

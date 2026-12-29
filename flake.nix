@@ -2,30 +2,24 @@
   description = "xtdb-skills: XTDB 2.x agent skills for XTQL queries, XTDB 1-to-2 migration, embedded Clojure nodes, history, write path, and storage garbage collection";
 
   inputs = {
+    # Track nixos-unstable for current skill tooling and Nix packages.
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+
     flake-parts = {
       url = "github:hercules-ci/flake-parts";
       inputs.nixpkgs-lib.follows = "nixpkgs";
     };
+
     systems.url = "github:nix-systems/default";
+
     # `agent-skills-nix` is the builder library, not a skill — it turns skill
-    # directories into installable flakes and aggregates them.
+    # directories into installable derivations and aggregates them.
     agent-skills-nix = {
       url = "github:nhooey/agent-skills-nix";
       inputs = {
+        flake-parts.follows = "flake-parts";
         nixpkgs.follows = "nixpkgs";
         systems.follows = "systems";
-        flake-parts.follows = "flake-parts";
-      };
-    };
-    # The `skill-citations` tool and the `citations-<skill>` checks.
-    skill-authoring-skills = {
-      url = "github:nhooey/skill-authoring-skills";
-      inputs = {
-        nixpkgs.follows = "nixpkgs";
-        systems.follows = "systems";
-        flake-parts.follows = "flake-parts";
-        agent-skills-nix.follows = "agent-skills-nix";
       };
     };
   };
@@ -38,34 +32,37 @@
       ...
     }@inputs:
     let
-      # The skills this repo outputs: every skill under ./skills built into
-      # per-skill packages.  The `name`
-      # argument names the aggregate "all" bundle by owner + topic rather than
-      # letting it default to the owner-wide `agent-skills-nhooey-all`.  That
-      # owner-all is unresolvable — no single repo holds all of nhooey's skills
-      # — and collides across every nhooey repo under agent-skills-nixpkgs / nur-packages'
-      # last-write-wins `//` merge; the owner+topic name survives, mirroring
-      # git-skills's `agent-skills-nhooey-git-all`.  The aggregate carries the
-      # home-manager `isFlakeSkillsEnv` passthru itself, so `default` is
-      # directly installable — no hand-rolled pack needed.
+      # Rich Nix package descriptions kept out of startup SKILL.md frontmatter
+      # so autocomplete triggers stay compact while `nix search` metadata stays
+      # descriptive.
+      skillDescriptions = {
+        xtdb-clojure = "Write, read, and debug XTQL queries for XTDB 2.x; migrate XTDB 1 and early 2.x beta Datalog, APIs, and transaction ops (including conditional ASSERT writes); and run embedded, in-process XTDB 2.x nodes and uberjars from Clojure.";
+        xtdb-storage-growth = "Diagnose XTDB 2.x storage growth across history versions (put, patch, delete, erase, and :system-time), volatile-field table splits, write-path blocks and level-0 tries, storage garbage collection, caches, detached databases, and logs.";
+      };
+
+      # Every skill under ./skills built into per-skill packages plus the
+      # owner+topic aggregate `agent-skills-nhooey-xtdb-all` (also `default`).
       base = agent-skills-nix.lib.mkAllSkillsFlake {
         inherit nixpkgs;
         source = import ./source.nix;
         skillsDir = ./skills;
+        descriptions = skillDescriptions;
         name = "agent-skills-nhooey-xtdb-all";
       };
-
     in
     flake-parts.lib.mkFlake { inherit inputs; } {
-      systems = import inputs.systems;
-      # Partition development-only outputs (`checks`, `devShells`, `formatter`)
-      # into `./dev`, keeping `devshell`, `treefmt-nix`, and `document-skills`
-      # out of the root `flake.lock` for downstream consumers.
+      systems = agent-skills-nix.lib.defaultSystems;
+
+      # Partition development-only outputs (`apps`, `checks`, `devShells`,
+      # `formatter`) into `./dev`, keeping `citena`, `devshell`, `treefmt-nix`,
+      # and `document-skills` out of the root `flake.lock` for downstream
+      # consumers.
       imports = [
         inputs.flake-parts.flakeModules.partitions
       ];
 
       partitionedAttrs = {
+        apps = "dev";
         checks = "dev";
         devShells = "dev";
         formatter = "dev";
@@ -74,47 +71,17 @@
       partitions.dev = {
         extraInputsFlake = ./dev;
         module = {
-          imports = [ ./dev/flake-module.nix ];
+          imports = [
+            ./dev/flake-module.nix
+            inputs.agent-skills-nix.flakeModules.skillChecks
+          ];
         };
       };
 
       perSystem =
-        { pkgs, system, ... }:
-        let
-          inherit (inputs) skill-authoring-skills;
-          skill-citations = skill-authoring-skills.packages.${system}.skill-citations;
-
-          # The repository's commands (tests, the eval and its node, the
-          # release sweep, the drift report) as one Babashka tool. It acts
-          # on the checkout holding the current directory, so the copy in
-          # the store runs the working tree's evals and scripts.
-          xtdb-skills = pkgs.writeShellApplication {
-            name = "xtdb-skills";
-            runtimeInputs = [
-              pkgs.babashka
-              pkgs.clojure
-              pkgs.git
-              skill-citations
-            ];
-            text = ''exec bb ${./scripts/xtdb-skills.clj} "$@"'';
-          };
-        in
+        { system, ... }:
         {
-          packages = base.packages.${system} // {
-            inherit xtdb-skills;
-          };
-
-          # `skill-citations` and `xtdb-skills` are apps as well as dev-shell
-          # commands, so callers can run them at the versions this flake locks
-          # without entering the shell.
-          apps = {
-            inherit (skill-authoring-skills.apps.${system}) skill-citations;
-            xtdb-skills = {
-              type = "app";
-              program = "${xtdb-skills}/bin/xtdb-skills";
-              meta.description = "Run the xtdb-skills repository's commands";
-            };
-          };
+          packages = base.packages.${system};
         };
     };
 }

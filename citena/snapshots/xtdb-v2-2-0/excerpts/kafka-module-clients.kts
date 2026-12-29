@@ -1,0 +1,1 @@
+    api(libs.kafka.clients)
