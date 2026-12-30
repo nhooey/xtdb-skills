@@ -32,19 +32,17 @@
         "flake-parts": [
           "dev-flake-parts"
         ],
-        "nixpkgs": [
-          "dev-nixpkgs"
-        ],
+        "nixpkgs": "nixpkgs",
         "systems": [
           "dev-systems"
         ]
       },
       "locked": {
-        "lastModified": 1798532326,
-        "narHash": "sha256-UBerb+M5h0EE1OsLU1QBORfZnmBs96vga8OGKB8FwDQ=",
+        "lastModified": 1798621043,
+        "narHash": "sha256-3ET9DFII+YhDEk9Z0BWQd8A5AC/fkoKASlcqB65e3+Y=",
         "owner": "nhooey",
         "repo": "citena",
-        "rev": "ff009e179c1f7dc1d5690456e62bdc0ec41ba146",
+        "rev": "27bc68b65fc00c384f1a5f9070962530e2e82524",
         "type": "github"
       },
       "original": {
@@ -196,6 +194,22 @@
       "original": {
         "owner": "jlesquembre",
         "repo": "nix-fetcher-data",
+        "type": "github"
+      }
+    },
+    "nixpkgs": {
+      "locked": {
+        "lastModified": 1798271609,
+        "narHash": "sha256-RyqXT19cGiIB62mtaHsO+FqelbvC+LbF0q211xQyCxY=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "08188e72276848880a783b2a36619fe3766f3173",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
         "type": "github"
       }
     },

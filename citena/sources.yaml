@@ -54,7 +54,7 @@ sources:
     witness:
       witness_id: w-arrow-java-v19-0-0--flight-core-tcnative
       work_id: arrow-java-v19-0-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/apache/arrow-java.git
       rev: b410fb26d01c7cefc4c6e3443a53562164001371
       path: flight/flight-core/pom.xml
@@ -74,7 +74,7 @@ sources:
     witness:
       witness_id: w-arrow-java-v19-0-0--ledger-check-arrow
       work_id: arrow-java-v19-0-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/apache/arrow-java.git
       rev: b410fb26d01c7cefc4c6e3443a53562164001371
       path: memory/memory-core/src/main/java/org/apache/arrow/memory/BufferLedger.java
@@ -94,7 +94,7 @@ sources:
     witness:
       witness_id: w-arrow-java-v19-0-0--ledger-retain-arrow
       work_id: arrow-java-v19-0-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/apache/arrow-java.git
       rev: b410fb26d01c7cefc4c6e3443a53562164001371
       path: memory/memory-core/src/main/java/org/apache/arrow/memory/BufferLedger.java
@@ -229,7 +229,7 @@ sources:
     witness:
       witness_id: w-kafka-4-3-1--kafka-default-ms
       work_id: kafka-4-3-1
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/apache/kafka.git
       rev: 26b251a451ce941d3d7a55e6487bcb7f16b5ad48
       path: storage/src/main/java/org/apache/kafka/storage/internals/log/LogConfig.java
@@ -249,7 +249,7 @@ sources:
     witness:
       witness_id: w-kafka-4-3-1--kafka-hours
       work_id: kafka-4-3-1
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/apache/kafka.git
       rev: 26b251a451ce941d3d7a55e6487bcb7f16b5ad48
       path: storage/src/main/java/org/apache/kafka/storage/internals/log/LogConfig.java
@@ -269,7 +269,7 @@ sources:
     witness:
       witness_id: w-kafka-4-3-1--kafka-minutes-doc
       work_id: kafka-4-3-1
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/apache/kafka.git
       rev: 26b251a451ce941d3d7a55e6487bcb7f16b5ad48
       path: server-common/src/main/java/org/apache/kafka/server/config/ServerLogConfigs.java
@@ -289,7 +289,7 @@ sources:
     witness:
       witness_id: w-kafka-4-3-1--kafka-ms-doc
       work_id: kafka-4-3-1
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/apache/kafka.git
       rev: 26b251a451ce941d3d7a55e6487bcb7f16b5ad48
       path: server-common/src/main/java/org/apache/kafka/server/config/ServerLogConfigs.java
@@ -309,7 +309,7 @@ sources:
     witness:
       witness_id: w-kafka-4-3-1--kafka-synonyms
       work_id: kafka-4-3-1
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/apache/kafka.git
       rev: 26b251a451ce941d3d7a55e6487bcb7f16b5ad48
       path: server-common/src/main/java/org/apache/kafka/server/config/ServerTopicConfigSynonyms.java
@@ -329,7 +329,7 @@ sources:
     witness:
       witness_id: w-kafka-4-3-1--kafka-topic-ms
       work_id: kafka-4-3-1
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/apache/kafka.git
       rev: 26b251a451ce941d3d7a55e6487bcb7f16b5ad48
       path: storage/src/main/java/org/apache/kafka/storage/internals/log/LogConfig.java
@@ -349,7 +349,7 @@ sources:
     witness:
       witness_id: w-tools-build-v0-10-10--uber-default-ignore
       work_id: tools-build-v0-10-10
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/clojure/tools.build.git
       rev: deedd623574e3712687a657691c6b79f5026b3a1
       path: src/main/clojure/clojure/tools/build/tasks/uber.clj
@@ -369,7 +369,7 @@ sources:
     witness:
       witness_id: w-xtdb-1-24-5--v1-db
       work_id: xtdb-1-24-5
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: 75dc0901e2e3b805463a4523e544d9594c627b01
       path: core/src/xtdb/api.clj
@@ -389,7 +389,7 @@ sources:
     witness:
       witness_id: w-xtdb-1-24-5--v1-delete
       work_id: xtdb-1-24-5
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: 75dc0901e2e3b805463a4523e544d9594c627b01
       path: docs/language-reference/modules/ROOT/pages/datalog-transactions.adoc
@@ -409,7 +409,7 @@ sources:
     witness:
       witness_id: w-xtdb-1-24-5--v1-evict
       work_id: xtdb-1-24-5
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: 75dc0901e2e3b805463a4523e544d9594c627b01
       path: docs/language-reference/modules/ROOT/pages/datalog-transactions.adoc
@@ -429,7 +429,7 @@ sources:
     witness:
       witness_id: w-xtdb-1-24-5--v1-get-attr
       work_id: xtdb-1-24-5
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: 75dc0901e2e3b805463a4523e544d9594c627b01
       path: docs/language-reference/modules/ROOT/pages/datalog-queries.adoc
@@ -449,7 +449,7 @@ sources:
     witness:
       witness_id: w-xtdb-1-24-5--v1-history
       work_id: xtdb-1-24-5
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: 75dc0901e2e3b805463a4523e544d9594c627b01
       path: core/src/xtdb/api.clj
@@ -469,7 +469,7 @@ sources:
     witness:
       witness_id: w-xtdb-1-24-5--v1-match
       work_id: xtdb-1-24-5
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: 75dc0901e2e3b805463a4523e544d9594c627b01
       path: docs/language-reference/modules/ROOT/pages/datalog-transactions.adoc
@@ -489,7 +489,7 @@ sources:
     witness:
       witness_id: w-xtdb-1-24-5--v1-not
       work_id: xtdb-1-24-5
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: 75dc0901e2e3b805463a4523e544d9594c627b01
       path: docs/language-reference/modules/ROOT/pages/datalog-queries.adoc
@@ -509,7 +509,7 @@ sources:
     witness:
       witness_id: w-xtdb-1-24-5--v1-open-q
       work_id: xtdb-1-24-5
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: 75dc0901e2e3b805463a4523e544d9594c627b01
       path: core/src/xtdb/api.clj
@@ -529,7 +529,7 @@ sources:
     witness:
       witness_id: w-xtdb-1-24-5--v1-or
       work_id: xtdb-1-24-5
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: 75dc0901e2e3b805463a4523e544d9594c627b01
       path: docs/language-reference/modules/ROOT/pages/datalog-queries.adoc
@@ -549,7 +549,7 @@ sources:
     witness:
       witness_id: w-xtdb-1-24-5--v1-pull
       work_id: xtdb-1-24-5
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: 75dc0901e2e3b805463a4523e544d9594c627b01
       path: core/src/xtdb/api.clj
@@ -569,7 +569,7 @@ sources:
     witness:
       witness_id: w-xtdb-1-24-5--v1-pull-many
       work_id: xtdb-1-24-5
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: 75dc0901e2e3b805463a4523e544d9594c627b01
       path: core/src/xtdb/api.clj
@@ -589,7 +589,7 @@ sources:
     witness:
       witness_id: w-xtdb-1-24-5--v1-q
       work_id: xtdb-1-24-5
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: 75dc0901e2e3b805463a4523e544d9594c627b01
       path: core/src/xtdb/api.clj
@@ -609,7 +609,7 @@ sources:
     witness:
       witness_id: w-xtdb-1-24-5--v1-recursive-rules
       work_id: xtdb-1-24-5
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: 75dc0901e2e3b805463a4523e544d9594c627b01
       path: docs/language-reference/modules/ROOT/pages/datalog-queries.adoc
@@ -629,7 +629,7 @@ sources:
     witness:
       witness_id: w-xtdb-1-24-5--v1-rules
       work_id: xtdb-1-24-5
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: 75dc0901e2e3b805463a4523e544d9594c627b01
       path: docs/language-reference/modules/ROOT/pages/datalog-queries.adoc
@@ -649,7 +649,7 @@ sources:
     witness:
       witness_id: w-xtdb-1-24-5--v1-tx-fn-db
       work_id: xtdb-1-24-5
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: 75dc0901e2e3b805463a4523e544d9594c627b01
       path: docs/language-reference/modules/ROOT/pages/datalog-transactions.adoc
@@ -669,7 +669,7 @@ sources:
     witness:
       witness_id: w-xtdb-1-24-5--v1-tx-fn-speculative
       work_id: xtdb-1-24-5
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: 75dc0901e2e3b805463a4523e544d9594c627b01
       path: docs/language-reference/modules/ROOT/pages/datalog-transactions.adoc
@@ -689,7 +689,7 @@ sources:
     witness:
       witness_id: w-xtdb-1-24-5--v1-tx-fns
       work_id: xtdb-1-24-5
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: 75dc0901e2e3b805463a4523e544d9594c627b01
       path: docs/language-reference/modules/ROOT/pages/datalog-transactions.adoc
@@ -709,7 +709,7 @@ sources:
     witness:
       witness_id: w-xtdb-1-24-5--v1-with-tx
       work_id: xtdb-1-24-5
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: 75dc0901e2e3b805463a4523e544d9594c627b01
       path: core/src/xtdb/api.clj
@@ -729,7 +729,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--array-length-dimension
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: docs/src/content/docs/reference/main/stdlib/other.md
@@ -749,7 +749,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--arrow-version
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: gradle/libs.versions.toml
@@ -769,7 +769,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--assert-exists-removed
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: api/src/main/clojure/xtdb/tx_ops.clj
@@ -789,7 +789,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--assert-interval
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/kotlin/xtdb/indexer/ElectionDriver.kt
@@ -809,7 +809,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--assert-noop
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/kotlin/xtdb/indexer/ReplicaLogAppender.kt
@@ -829,7 +829,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--assert-not-exists-removed
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: api/src/main/clojure/xtdb/tx_ops.clj
@@ -849,7 +849,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--assert-timeout
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/kotlin/xtdb/indexer/ElectionDriver.kt
@@ -869,7 +869,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--atomic-txs
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: docs/src/content/docs/about/txs-in-xtdb.md
@@ -889,7 +889,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--block-file
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/kotlin/xtdb/indexer/BlockCutter.kt
@@ -909,7 +909,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--block-flusher
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/kotlin/xtdb/indexer/BlockFlusher.kt
@@ -929,7 +929,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--block-full
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/kotlin/xtdb/indexer/BlockCutter.kt
@@ -949,7 +949,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--block-gc
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/kotlin/xtdb/garbage_collector/BlockGarbageCollector.kt
@@ -969,7 +969,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--block-path
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/kotlin/xtdb/catalog/TableCatalog.kt
@@ -989,7 +989,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--block-signal
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/kotlin/xtdb/indexer/LeaderLogProcessor.kt
@@ -1009,7 +1009,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--boundary-order
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/kotlin/xtdb/indexer/BlockCutter.kt
@@ -1029,7 +1029,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--call-removed
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: api/src/main/clojure/xtdb/tx_ops.clj
@@ -1049,7 +1049,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--claim-leadership
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/kotlin/xtdb/indexer/LogProcessor.kt
@@ -1069,7 +1069,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--client-delete
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: api/src/main/clojure/xtdb/api.clj
@@ -1089,7 +1089,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--client-erase
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: api/src/main/clojure/xtdb/api.clj
@@ -1109,7 +1109,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--clj-compactor
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/clojure/xtdb/node.clj
@@ -1129,7 +1129,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--clj-config
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/clojure/xtdb/garbage_collector.clj
@@ -1149,7 +1149,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--clj-flight
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/clojure/xtdb/node.clj
@@ -1169,7 +1169,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--clj-gc
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/clojure/xtdb/node.clj
@@ -1189,7 +1189,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--clj-indexer
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/clojure/xtdb/node.clj
@@ -1209,7 +1209,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--clj-log
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/clojure/xtdb/node.clj
@@ -1229,7 +1229,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--clj-server
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/clojure/xtdb/node.clj
@@ -1249,7 +1249,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--clj-storage
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/clojure/xtdb/buffer_pool.clj
@@ -1269,7 +1269,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--compactor-config
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/kotlin/xtdb/api/CompactorConfig.kt
@@ -1289,7 +1289,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--compactor-factory
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/clojure/xtdb/compactor.clj
@@ -1309,7 +1309,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--compactor-publish
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/kotlin/xtdb/compactor/Compactor.kt
@@ -1329,7 +1329,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--compactor-threads
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/kotlin/xtdb/api/CompactorConfig.kt
@@ -1349,7 +1349,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--config-flight-default
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/kotlin/xtdb/api/Xtdb.kt
@@ -1369,7 +1369,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--config-log-default
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/kotlin/xtdb/api/Xtdb.kt
@@ -1389,7 +1389,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--config-server-default
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/kotlin/xtdb/api/Xtdb.kt
@@ -1409,7 +1409,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--config-storage-default
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/kotlin/xtdb/api/Xtdb.kt
@@ -1429,7 +1429,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--core-artifact
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: docs/src/content/docs/drivers/clojure.md
@@ -1449,7 +1449,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--core-flight-sql
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/build.gradle.kts
@@ -1469,7 +1469,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--create-table-only
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/antlr/xtdb/antlr/Sql.g4
@@ -1489,7 +1489,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--data-path
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/kotlin/xtdb/table/TableSlug.kt
@@ -1509,7 +1509,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--db-catalog
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/kotlin/xtdb/database/DatabaseCatalog.kt
@@ -1529,7 +1529,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--db-close
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/kotlin/xtdb/database/Database.kt
@@ -1549,7 +1549,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--db-config-log
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/kotlin/xtdb/database/Database.kt
@@ -1569,7 +1569,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--db-config-mode
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/kotlin/xtdb/database/Database.kt
@@ -1589,7 +1589,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--db-config-storage
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/kotlin/xtdb/database/Database.kt
@@ -1609,7 +1609,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--db-gc
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/kotlin/xtdb/indexer/GarbageCollector.kt
@@ -1629,7 +1629,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--db-open
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/kotlin/xtdb/database/DatabaseCatalog.kt
@@ -1649,7 +1649,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--delete-removed
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: api/src/main/clojure/xtdb/tx_ops.clj
@@ -1669,7 +1669,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--disk-cache-ratio
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/kotlin/xtdb/cache/DiskCache.kt
@@ -1689,7 +1689,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--disk-cache-size
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/kotlin/xtdb/cache/DiskCache.kt
@@ -1704,7 +1704,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--docs-about-dbs-in-xtdb
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: docs/src/content/docs/about/dbs-in-xtdb.md
@@ -1719,7 +1719,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--docs-about-time-in-xtdb
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: docs/src/content/docs/about/time-in-xtdb.md
@@ -1734,7 +1734,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--docs-ops-config
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: docs/src/content/docs/ops/config.md
@@ -1749,7 +1749,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--docs-ops-config-log
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: docs/src/content/docs/ops/config/log.md
@@ -1764,7 +1764,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--docs-ops-config-log-kafka
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: docs/src/content/docs/ops/config/log/kafka.md
@@ -1779,7 +1779,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--docs-quickstart-sql-overview
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: docs/src/content/docs/quickstart/sql-overview.mdx
@@ -1794,7 +1794,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--docs-reference-main-sql-txs
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: docs/src/content/docs/reference/main/sql/txs.md
@@ -1809,7 +1809,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--docs-reference-main-stdlib-predicates
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: docs/src/content/docs/reference/main/stdlib/predicates.md
@@ -1824,7 +1824,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--docs-reference-main-xtql-queries
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: docs/src/content/docs/reference/main/xtql/queries.md
@@ -1839,7 +1839,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--docs-reference-main-xtql-txs
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: docs/src/content/docs/reference/main/xtql/txs.md
@@ -1859,7 +1859,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--drop-l0
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/clojure/xtdb/trie_catalog.clj
@@ -1879,7 +1879,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--duration-serde
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: api/src/main/kotlin/xtdb/Serde.kt
@@ -1899,7 +1899,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--election-driver
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/kotlin/xtdb/indexer/LogProcessor.kt
@@ -1919,7 +1919,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--empty-block
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/kotlin/xtdb/indexer/BlockFlusher.kt
@@ -1939,7 +1939,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--erase-removed
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: api/src/main/clojure/xtdb/tx_ops.clj
@@ -1959,7 +1959,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--event-order
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/kotlin/xtdb/trie/EventRowPointer.kt
@@ -1979,7 +1979,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--execute-tx-throws
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: api/src/main/clojure/xtdb/api.clj
@@ -1999,7 +1999,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--finish-block
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/kotlin/xtdb/indexer/BlockCutter.kt
@@ -2019,7 +2019,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--flight-clj
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/clojure/xtdb/flight_sql.clj
@@ -2039,7 +2039,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--flight-host
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/kotlin/xtdb/api/FlightSqlConfig.kt
@@ -2059,7 +2059,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--flight-port-doc
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/kotlin/xtdb/api/FlightSqlConfig.kt
@@ -2079,7 +2079,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--flight-sql-lib
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: gradle/libs.versions.toml
@@ -2099,7 +2099,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--garbage-fn
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/clojure/xtdb/trie_catalog.clj
@@ -2119,7 +2119,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--garbage-tries
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/clojure/xtdb/trie_catalog.clj
@@ -2139,7 +2139,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--gc-all
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/kotlin/xtdb/database/Database.kt
@@ -2159,7 +2159,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--gc-await
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/kotlin/xtdb/indexer/LogProcessor.kt
@@ -2179,7 +2179,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--gc-config
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/kotlin/xtdb/api/GarbageCollectorConfig.kt
@@ -2199,7 +2199,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--gc-grace
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: dev/doc/gc.allium
@@ -2219,7 +2219,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--indexer-config
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/kotlin/xtdb/api/IndexerConfig.kt
@@ -2239,7 +2239,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--insert-into-removed
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: api/src/main/clojure/xtdb/tx_ops.clj
@@ -2259,7 +2259,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--jvm-opts-alias
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: docs/src/content/docs/drivers/clojure.md
@@ -2279,7 +2279,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--jvm-opts-jdk25
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: docs/src/content/docs/drivers/clojure.md
@@ -2299,7 +2299,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--jvm-opts-why
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: docs/src/content/docs/drivers/clojure.md
@@ -2319,7 +2319,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--kafka-module-clients
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: modules/kafka/build.gradle.kts
@@ -2339,7 +2339,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--kafka-replica-topic
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: modules/kafka/src/main/kotlin/xtdb/api/log/KafkaCluster.kt
@@ -2359,7 +2359,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--kafka-topic
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: modules/kafka/src/main/kotlin/xtdb/api/log/KafkaCluster.kt
@@ -2379,7 +2379,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--kafka-version
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: gradle/libs.versions.toml
@@ -2399,7 +2399,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--key-block
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/kotlin/xtdb/trie/Trie.kt
@@ -2419,7 +2419,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--key-format
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/kotlin/xtdb/trie/Trie.kt
@@ -2439,7 +2439,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--key-recency
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/kotlin/xtdb/trie/Trie.kt
@@ -2459,7 +2459,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--l0-key
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/kotlin/xtdb/trie/Trie.kt
@@ -2479,7 +2479,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--leader-add-tries
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/kotlin/xtdb/indexer/LeaderLogProcessor.kt
@@ -2499,7 +2499,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--leader-gc
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/kotlin/xtdb/indexer/LeaderLogProcessor.kt
@@ -2519,7 +2519,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--leader-gc-run
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/kotlin/xtdb/indexer/LeaderLogProcessor.kt
@@ -2539,7 +2539,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--ledger-package
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/java/org/apache/arrow/memory/BufferLedger.java
@@ -2559,7 +2559,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--ledger-retain-xtdb
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/java/org/apache/arrow/memory/BufferLedger.java
@@ -2579,7 +2579,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--lex-hex
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/kotlin/xtdb/util/StringUtil.kt
@@ -2599,7 +2599,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--live-table-l0
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/kotlin/xtdb/indexer/LiveTable.kt
@@ -2619,7 +2619,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--local-log
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/kotlin/xtdb/api/log/LocalLog.kt
@@ -2639,7 +2639,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--local-replica-log
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/kotlin/xtdb/api/log/LocalLog.kt
@@ -2659,7 +2659,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--log-factory
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/clojure/xtdb/log.clj
@@ -2679,7 +2679,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--log-in-memory
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/clojure/xtdb/log.clj
@@ -2699,7 +2699,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--log-kafka
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/clojure/xtdb/log.clj
@@ -2719,7 +2719,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--memory-cache-ratio
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/kotlin/xtdb/cache/MemoryCache.kt
@@ -2739,7 +2739,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--meta-path
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/kotlin/xtdb/table/TableSlug.kt
@@ -2759,7 +2759,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--no-rows
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/kotlin/xtdb/indexer/LiveTable.kt
@@ -2779,7 +2779,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--node-config
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/kotlin/xtdb/api/Xtdb.kt
@@ -2799,7 +2799,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--node-delete-erase
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/clojure/xtdb/adbc.clj
@@ -2819,7 +2819,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--plan-q
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: api/src/main/clojure/xtdb/api.clj
@@ -2839,7 +2839,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--polygon-erase
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/kotlin/xtdb/bitemporal/PolygonCalculator.kt
@@ -2859,7 +2859,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--primary-db
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/clojure/xtdb/db_catalog.clj
@@ -2879,7 +2879,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--put-fn-removed
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: api/src/main/clojure/xtdb/tx_ops.clj
@@ -2899,7 +2899,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--q-opts
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: api/src/main/clojure/xtdb/api.clj
@@ -2919,7 +2919,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--q-snapshot-time
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: api/src/main/clojure/xtdb/api.clj
@@ -2939,7 +2939,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--quiet-flush
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/kotlin/xtdb/indexer/BlockFlusher.kt
@@ -2959,7 +2959,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--read-only-compactor
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/kotlin/xtdb/database/Database.kt
@@ -2979,7 +2979,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--read-only-follows
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/kotlin/xtdb/indexer/LogProcessor.kt
@@ -2999,7 +2999,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--resolver-system-time
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/kotlin/xtdb/indexer/TxResolver.kt
@@ -3019,7 +3019,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--rollback-reads
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/kotlin/xtdb/api/storage/Storage.kt
@@ -3039,7 +3039,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--segment-merge
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/kotlin/xtdb/compactor/SegmentMerge.kt
@@ -3059,7 +3059,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--server-host
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/kotlin/xtdb/api/ServerConfig.kt
@@ -3079,7 +3079,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--server-nil
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/clojure/xtdb/pgwire.clj
@@ -3099,7 +3099,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--server-port
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/kotlin/xtdb/api/ServerConfig.kt
@@ -3119,7 +3119,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--signal-compactor
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/kotlin/xtdb/indexer/BlockCutter.kt
@@ -3139,7 +3139,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--single-partition-keys
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/kotlin/xtdb/api/storage/Storage.kt
@@ -3159,7 +3159,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--single-partition-layout
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/kotlin/xtdb/api/storage/Storage.kt
@@ -3179,7 +3179,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--snapshot-lifetime
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/kotlin/xtdb/trie/TrieCatalog.kt
@@ -3199,7 +3199,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--sql-op
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: api/src/main/clojure/xtdb/tx_ops.clj
@@ -3219,7 +3219,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--src-array-length
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/clojure/xtdb/expression.clj
@@ -3239,7 +3239,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--src-cardinality
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/clojure/xtdb/expression.clj
@@ -3259,7 +3259,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--src-character-length
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/clojure/xtdb/expression.clj
@@ -3279,7 +3279,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--src-from-opt-keys
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/clojure/xtdb/xtql.clj
@@ -3299,7 +3299,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--src-length-list
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/clojure/xtdb/expression.clj
@@ -3319,7 +3319,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--src-length-set
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/clojure/xtdb/expression.clj
@@ -3339,7 +3339,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--src-length-utf8
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/clojure/xtdb/expression.clj
@@ -3359,7 +3359,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--src-nth
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/clojure/xtdb/expression.clj
@@ -3379,7 +3379,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--src-parse-expr
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/clojure/xtdb/xtql.clj
@@ -3399,7 +3399,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--src-parse-temporal-filter
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/clojure/xtdb/xtql.clj
@@ -3419,7 +3419,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--src-recursive-cte
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/clojure/xtdb/sql.clj
@@ -3439,7 +3439,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--src-subquery-forms
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/clojure/xtdb/xtql.clj
@@ -3459,7 +3459,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--src-union-all
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/clojure/xtdb/xtql.clj
@@ -3479,7 +3479,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--src-unknown-clause
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/clojure/xtdb/xtql.clj
@@ -3499,7 +3499,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--src-unknown-op
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/clojure/xtdb/xtql.clj
@@ -3519,7 +3519,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--start-node
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/clojure/xtdb/node.clj
@@ -3539,7 +3539,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--storage-bump
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/kotlin/xtdb/api/storage/Storage.kt
@@ -3559,7 +3559,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--storage-root
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/kotlin/xtdb/api/storage/Storage.kt
@@ -3579,7 +3579,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--storage-version
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/kotlin/xtdb/api/storage/Storage.kt
@@ -3599,7 +3599,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--string-length
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: docs/src/content/docs/reference/main/stdlib/string.md
@@ -3619,7 +3619,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--submit-tx-opts
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: api/src/main/clojure/xtdb/api.clj
@@ -3639,7 +3639,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--supersede
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/clojure/xtdb/trie_catalog.clj
@@ -3659,7 +3659,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--system-logger
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/kotlin/xtdb/util/SystemLogger.kt
@@ -3679,7 +3679,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--template
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: api/src/main/clojure/xtdb/api.clj
@@ -3699,7 +3699,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--to-config
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/clojure/xtdb/node.clj
@@ -3719,7 +3719,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--trie-gc
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/kotlin/xtdb/garbage_collector/TrieGarbageCollector.kt
@@ -3739,7 +3739,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--trie-writer-data
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/kotlin/xtdb/trie/LiveTrieWriter.kt
@@ -3759,7 +3759,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--trie-writer-meta
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/kotlin/xtdb/trie/LiveTrieWriter.kt
@@ -3779,7 +3779,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--tx-rows
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/kotlin/xtdb/indexer/BlockCutter.kt
@@ -3799,7 +3799,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--txs-atomic
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: docs/src/content/docs/about/txs-in-xtdb.md
@@ -3819,7 +3819,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--unknown-key
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/clojure/xtdb/node.clj
@@ -3839,7 +3839,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--unknown-query-op
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/clojure/xtdb/xtql.clj
@@ -3859,7 +3859,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--unknown-query-type
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: api/src/main/clojure/xtdb/api.clj
@@ -3879,7 +3879,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--unknown-tx-op
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: api/src/main/clojure/xtdb/tx_ops.clj
@@ -3899,7 +3899,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--unknown-unify-clause
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/clojure/xtdb/xtql.clj
@@ -3919,7 +3919,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--update-removed
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: api/src/main/clojure/xtdb/tx_ops.clj
@@ -3939,7 +3939,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--xtdb-closeable
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/kotlin/xtdb/api/Xtdb.kt
@@ -3959,7 +3959,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--xtql-in-sql
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/antlr/xtdb/antlr/Sql.g4
@@ -3979,7 +3979,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--xtql-sql
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: api/src/main/clojure/xtdb/api.clj
@@ -3999,7 +3999,7 @@ sources:
     witness:
       witness_id: w-xtdb-v2-2-0--yaml-config
       work_id: xtdb-v2-2-0
-      kind: git_file
+      kind: vcs_file
       repo: https://github.com/xtdb/xtdb.git
       rev: c6c19623d90c658c15400fb46dc056f3735ed57b
       path: core/src/main/kotlin/xtdb/api/YamlSerde.kt

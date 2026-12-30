@@ -15,11 +15,12 @@
 
     dev-systems.url = "github:nix-systems/default";
 
+    # Keep `citena`'s own `nixpkgs` lock so `citena-graal` hits the Nix store
+    # cache instead of rebuilding GraalVM `native-image` on `dev-nixpkgs` skew.
     citena = {
       url = "github:nhooey/citena";
       inputs = {
         flake-parts.follows = "dev-flake-parts";
-        nixpkgs.follows = "dev-nixpkgs";
         systems.follows = "dev-systems";
       };
     };
