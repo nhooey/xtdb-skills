@@ -81,7 +81,7 @@ Both umbrella skills are pinned to XTDB `v2.2.0`.
 
 Every claim in a skill carries a footnote backed by the offline [`nhooey/citena`](https://github.com/nhooey/citena) catalog under `citena/` so a new XTDB release can be checked against only the passages the skills rely on:
 
-- **Source catalog (`citena/sources.yaml` + `citena/snapshots/`):** Pins every upstream document and bounded code excerpt with SHA-256 digests, commit SHAs, public `git_file` witnesses, and `experiment` witnesses for each eval suite.
+- **Source catalog (`citena/sources.yaml` + `citena/snapshots/`):** Pins every upstream document and bounded code excerpt with SHA-256 digests, commit SHAs, public `vcs_file` witnesses, and `experiment` witnesses for each eval suite.
   Markdown docs are stored verbatim (`mode: verbatim`) for CommonMark AST `heading_section` anchoring; non-Markdown source code spans are stored as bounded excerpts (`mode: excerpt`) alongside `upstream_sha256`.
 - **Citation IR (`citena/ir.yaml`):** Groups every skill's pinned citations (with `container`, `span`, `hashes`, and `release_range`) and observation nodes under `xtdb-clojure` and `xtdb-storage-growth`.
 - **Observation ledgers (`citena/ledgers/*.yaml`):** Records every empirical live-node observation with `observed_at`, `outcome: confirmed`, `artifact_hashes` pointing to `evals/<suite>/{examples,releases}.edn`, and SemVer `release_range.since`.
