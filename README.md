@@ -43,14 +43,14 @@ Project AI skills are declared in `.agents/skills.yaml` (`skill-collections` fro
 
 `nix fmt` formats with treefmt (`nixfmt`, `shfmt`, `yamlfmt`, and one sentence per line in Markdown, excluding vendored `citena/snapshots/**`).
 
-`xtdb-skills` (`scripts/xtdb-skills.clj`) runs the repository's commands; `xtdb-skills --help` lists them, each takes `--help`, and every one except `drift` takes `--dry-run`.
+`xtdb-skills` (`scripts/xtdb_skills.clj`) runs the repository's commands; `xtdb-skills --help` lists them, each takes `--help`, and every one except `drift` takes `--dry-run`.
 Outside the dev shell, `nix run .#xtdb-skills --` runs the same tool.
 
 `xtdb-skills test` runs the unit tests, which need no XTDB, Docker or network.
 They cover:
 
 - the eval's row comparison, private-table rewriting and skill-block parsing (`evals/src/xtdb_eval/compare.clj`, tested in `evals/test/`)
-- the tag ordering and record merging in `scripts/eval-releases.clj`
+- the tag ordering and record merging in `scripts/eval_releases.clj`
 - the `xtdb-skills` tool's argument parsing, planned commands and drift report formatting
 - skill folder layout, frontmatter names, cross-skill references, and eval suite paths (`test/skills_test.clj`)
 - 1:1 parity between skill footnotes, `citena/ir.yaml`, `citena/ledgers/*.yaml`, `citena/sources.yaml`, and `evals/` (`test/citations_test.clj`)
@@ -125,7 +125,7 @@ For `xtdb-write-path` it starts one that cuts a block every 50 rows, writes in t
 For `xtdb-embedded-node` it starts nodes in its own JVM and in new ones, from Clojure node maps, and runs `clojure -M:uber` (`evals/src/xtdb_eval/uber.clj`), which builds uberjars of `xtdb-core` with `tools.build` in a JVM of its own.
 The `:eval` alias gives the JVM the options XTDB's docs give for an in-process node.
 
-`xtdb-skills releases SUITE...` (`scripts/eval-releases.clj`) runs suites against every XTDB 2.x tag that has an image and a client on Maven Central, betas and release candidates included (`--storage` for the storage suites, `--tags REGEX` to narrow it), and writes `evals/SUITE/releases.edn`.
+`xtdb-skills releases SUITE...` (`scripts/eval_releases.clj`) runs suites against every XTDB 2.x tag that has an image and a client on Maven Central, betas and release candidates included (`--storage` for the storage suites, `--tags REGEX` to narrow it), and writes `evals/SUITE/releases.edn`.
 `xtdb-skills sync-ledgers` updates `citena/ledgers/*.yaml` (`release_range.since` and `artifact_hashes`) and `eval-*` witness hashes in `citena/sources.yaml` from those results.
 Each skill's "Versions" section tells the agent to check the project's XTDB version against its footnotes.
 
