@@ -27,11 +27,13 @@ nodes:
           file_sha256: sha256:8d5836c622280ce7f041f4997735c1b930cd5b3d4b082de93d56e939b0dab701
           quote_sha256: sha256:69ce9da2e0031144812fc38e15be6ccdfc71dddaa8c853597f3dfc5efe1b2d7d
         span:
-          end: |2-
-                            :total-value (sum order-value)}))
-            ```
+          endSelector:
+            exact: |2-
+                              :total-value (sum order-value)}))
+              ```
           match_mode: raw_markdown
-          start: '### Aggregate'
+          startSelector:
+            exact: '### Aggregate'
       - path: docs/src/content/docs/reference/main/xtql/queries.md
         mode: cite
         release_range:
@@ -50,11 +52,13 @@ nodes:
           file_sha256: sha256:8d5836c622280ce7f041f4997735c1b930cd5b3d4b082de93d56e939b0dab701
           quote_sha256: sha256:fe0c3d4ea562e99a2cc30191a6d4a24f2f80515b41b81e7ad6c4de34822d098e
         span:
-          end: |2-
-                (return person sibling))
-            ```
+          endSelector:
+            exact: |2-
+                  (return person sibling))
+              ```
           match_mode: raw_markdown
-          start: '## Arguments'
+          startSelector:
+            exact: '## Arguments'
       - id: xtdb-clojure:array-length-dimension
         source_id: xtdb-v2-2-0--array-length-dimension
         mode: cite
@@ -86,9 +90,11 @@ nodes:
         mode: cite
         verification_status: verified
         span:
-          end: '                                     "see the release notes for more information."]))))'
+          endSelector:
+            exact: '                                     "see the release notes for more information."]))))'
           match_mode: raw_markdown
-          start: (defmethod parse-tx-op :assert-exists [_]
+          startSelector:
+            exact: (defmethod parse-tx-op :assert-exists [_]
         hashes:
           file_sha256: sha256:fb03ec95ea413cd6aa85c973699f681f7f6a48308c96518c3590e5f48bdb95e4
           quote_sha256: sha256:0a6409a50494820685ba3532f4e906e56ff9e7d0e9c60aca502ce8c1a649e5b5
@@ -100,9 +106,11 @@ nodes:
         mode: cite
         verification_status: verified
         span:
-          end: '                                     "see the release notes for more information."]))))'
+          endSelector:
+            exact: '                                     "see the release notes for more information."]))))'
           match_mode: raw_markdown
-          start: (defmethod parse-tx-op :assert-not-exists [_]
+          startSelector:
+            exact: (defmethod parse-tx-op :assert-not-exists [_]
         hashes:
           file_sha256: sha256:a39daf236b5038240889bab3bac17e06fc4f7ba70ee904ac979fea4c2e25a3d5
           quote_sha256: sha256:681bc203500f83f427b38c8eb68e31fa936ba504cbe64e2a7ecff0a1a25a97d4
@@ -140,9 +148,11 @@ nodes:
           file_sha256: sha256:8d5836c622280ce7f041f4997735c1b930cd5b3d4b082de93d56e939b0dab701
           quote_sha256: sha256:99dca7049aa9d243de822e5be7a2160de3a4af4891ba3e07571f35befe1070bb
         span:
-          end: Within unify operators, these output names (`first-name`, `last-name` etc.) create 'logic variables' which, if they are re-used within the same unify operator, will add a 'join condition' - see the [unify](#unify) operator for more details.
+          endSelector:
+            exact: Within unify operators, these output names (`first-name`, `last-name` etc.) create 'logic variables' which, if they are re-used within the same unify operator, will add a 'join condition' - see the [unify](#unify) operator for more details.
           match_mode: raw_markdown
-          start: '## Binding specs'
+          startSelector:
+            exact: '## Binding specs'
       - path: docs/src/content/docs/reference/main/stdlib/predicates.md
         mode: cite
         release_range:
@@ -161,17 +171,21 @@ nodes:
           file_sha256: sha256:5e42c091c5fbedfff041f10441e59c8e8d7934a4e7f83e17369bf7e73ee87f94
           quote_sha256: sha256:f092e0d7792943843cefb96eaa581778137229d29117041a93f315d144e5209f
         span:
-          end: ': NULL-safe comparison. Returns true if `expr1` and `expr2` are \[not\] distinct - two NULLs are considered not distinct from each other, unlike standard equality.'
+          endSelector:
+            exact: ': NULL-safe comparison. Returns true if `expr1` and `expr2` are \[not\] distinct - two NULLs are considered not distinct from each other, unlike standard equality.'
           match_mode: raw_markdown
-          start: '## Boolean functions'
+          startSelector:
+            exact: '## Boolean functions'
       - id: xtdb-clojure:call-removed
         source_id: xtdb-v2-2-0--call-removed
         mode: cite
         verification_status: verified
         span:
-          end: '                                     "see the release notes for more information."]))))'
+          endSelector:
+            exact: '                                     "see the release notes for more information."]))))'
           match_mode: raw_markdown
-          start: (defmethod parse-tx-op :call [_]
+          startSelector:
+            exact: (defmethod parse-tx-op :call [_]
         hashes:
           file_sha256: sha256:8a39c693548cb8afa9488f069e3e4e2229fb7dc776ebcfe50c38f34298dcae87
           quote_sha256: sha256:998a2521277ed3503745c5f25a6ec52be503f5c1df7fdf929dae31e407bce3bc
@@ -229,9 +243,11 @@ nodes:
         mode: cite
         verification_status: verified
         span:
-          end: '    (some? enabled?) (.enabled enabled?)))'
+          endSelector:
+            exact: '    (some? enabled?) (.enabled enabled?)))'
           match_mode: raw_markdown
-          start: (defmethod apply-config! :indexer [^Xtdb$Config config _ {:keys [rows-per-block page-limit log-limit flush-duration skip-txs enabled?]}]
+          startSelector:
+            exact: (defmethod apply-config! :indexer [^Xtdb$Config config _ {:keys [rows-per-block page-limit log-limit flush-duration skip-txs enabled?]}]
         hashes:
           file_sha256: sha256:9936f9e04757c879989ebc1f8d2514f1edf22f416e2aa73234206233f729102b
           quote_sha256: sha256:4c107afb836beed18967a32734edd662108d68ac2c7c42fc6ffbe7036210ad89
@@ -273,9 +289,11 @@ nodes:
         mode: cite
         verification_status: verified
         span:
-          end: '                     opts))'
+          endSelector:
+            exact: '                     opts))'
           match_mode: raw_markdown
-          start: (defmethod xtn/apply-config! ::storage [config _ [tag opts]]
+          startSelector:
+            exact: (defmethod xtn/apply-config! ::storage [config _ [tag opts]]
         hashes:
           file_sha256: sha256:0f99f60b71f3a7809fb0606d0c133129e5ede2da69542b5bcd03ca0713b49df5
           quote_sha256: sha256:e90fd6213d853d75c106e21ad5ee46b766955bdd116bdda5ccb550cb9ed9f8e1
@@ -385,9 +403,11 @@ nodes:
         mode: cite
         verification_status: verified
         span:
-          end: '                                     "see the release notes for more information."]))))'
+          endSelector:
+            exact: '                                     "see the release notes for more information."]))))'
           match_mode: raw_markdown
-          start: (defmethod parse-tx-op :delete [_]
+          startSelector:
+            exact: (defmethod parse-tx-op :delete [_]
         hashes:
           file_sha256: sha256:c84df131d43e84da93aa45126a49e121c2f7132b8f010ad741a497934060b021
           quote_sha256: sha256:0fdf5c7c05933f6d9beb94c48774d687fa4e1a3dd37fe686b649c6173e2d3b73
@@ -413,19 +433,23 @@ nodes:
           file_sha256: sha256:68c444c3aff1c1edfa66077a786588a49a814ad4e09ff6374b778bb60cdfe12a
           quote_sha256: sha256:9857d18b22dba04da092754941e908438cd32029e6e905c8573725bbed11dd15
         span:
-          end: |2-
-                (into [:erase-docs :my-table] (range 100))
-                ```
+          endSelector:
+            exact: |2-
+                  (into [:erase-docs :my-table] (range 100))
+                  ```
           match_mode: raw_markdown
-          start: '### `erase-docs`'
+          startSelector:
+            exact: '### `erase-docs`'
       - id: xtdb-clojure:erase-removed
         source_id: xtdb-v2-2-0--erase-removed
         mode: cite
         verification_status: verified
         span:
-          end: '                                     "see the release notes for more information."]))))'
+          endSelector:
+            exact: '                                     "see the release notes for more information."]))))'
           match_mode: raw_markdown
-          start: (defmethod parse-tx-op :erase [_]
+          startSelector:
+            exact: (defmethod parse-tx-op :erase [_]
         hashes:
           file_sha256: sha256:5f879fe63eb127343e444191d6956f0e28292b52c38ae09124a13d03c5cbfc2c
           quote_sha256: sha256:70b5c2a2c1420f805376d7c767ef560135138666acffebcba3d3b2f2e03509c3
@@ -463,17 +487,21 @@ nodes:
           file_sha256: sha256:8d5836c622280ce7f041f4997735c1b930cd5b3d4b082de93d56e939b0dab701
           quote_sha256: sha256:fb2cf8bd19deded4c9febc2482bac5fc5e899b6dd9fc18d4f087df6e69f74860
         span:
-          end: '- Variable expressions can refer to any variable in scope - within a `unify` clause, any logic variable; within any other operator, any column returned in the previous step.'
+          endSelector:
+            exact: '- Variable expressions can refer to any variable in scope - within a `unify` clause, any logic variable; within any other operator, any column returned in the previous step.'
           match_mode: raw_markdown
-          start: '## Expressions'
+          startSelector:
+            exact: '## Expressions'
       - id: xtdb-clojure:flight-clj
         source_id: xtdb-v2-2-0--flight-clj
         mode: cite
         verification_status: verified
         span:
-          end: '    (some? session-unclaimed-timeout) (.sessionUnclaimedTimeout (time/->duration session-unclaimed-timeout))))'
+          endSelector:
+            exact: '    (some? session-unclaimed-timeout) (.sessionUnclaimedTimeout (time/->duration session-unclaimed-timeout))))'
           match_mode: raw_markdown
-          start: (defmethod xtn/apply-config! :flight-sql [^Xtdb$Config config _ {:keys [host port transaction-idle-timeout prepared-statement-idle-timeout session-idle-timeout session-unclaimed-timeout]}]
+          startSelector:
+            exact: (defmethod xtn/apply-config! :flight-sql [^Xtdb$Config config _ {:keys [host port transaction-idle-timeout prepared-statement-idle-timeout session-idle-timeout session-unclaimed-timeout]}]
         hashes:
           file_sha256: sha256:481ff873ccdb0e96b16352fea074fc10a8ef1c08f24dae7c8c6f9a496b47a577
           quote_sha256: sha256:9cbbc9403471377c87fe19922195f6198dd56e921560ba818f73fda5a9a5189b
@@ -549,9 +577,11 @@ nodes:
           file_sha256: sha256:8d5836c622280ce7f041f4997735c1b930cd5b3d4b082de93d56e939b0dab701
           quote_sha256: sha256:3d1ba0f4a580117b998f7ab2f3f2a5f7a51d9d7c4aa88a14dc303b8bdd32edfe
         span:
-          end: Without any temporal filters, it is valid to just specify the binding specs without a map.
+          endSelector:
+            exact: Without any temporal filters, it is valid to just specify the binding specs without a map.
           match_mode: raw_markdown
-          start: '### From'
+          startSelector:
+            exact: '### From'
       - path: docs/src/content/docs/reference/main/xtql/queries.md
         mode: cite
         release_range:
@@ -570,17 +600,21 @@ nodes:
           file_sha256: sha256:8d5836c622280ce7f041f4997735c1b930cd5b3d4b082de93d56e939b0dab701
           quote_sha256: sha256:694fd883fd44ebd93ee66dbde6d3b727dc81ee9e1d28bee1df0ff61531d3b4b4
         span:
-          end: '    | Where | With | Without | Unnest'
+          endSelector:
+            exact: '    | Where | With | Without | Unnest'
           match_mode: raw_markdown
-          start: '## Operators'
+          startSelector:
+            exact: '## Operators'
       - id: xtdb-clojure:insert-into-removed
         source_id: xtdb-v2-2-0--insert-into-removed
         mode: cite
         verification_status: verified
         span:
-          end: '                                     "see the release notes for more information."]))))'
+          endSelector:
+            exact: '                                     "see the release notes for more information."]))))'
           match_mode: raw_markdown
-          start: (defmethod parse-tx-op :insert-into [_]
+          startSelector:
+            exact: (defmethod parse-tx-op :insert-into [_]
         hashes:
           file_sha256: sha256:9984e3aef97ad23e5b81e50bd917735effe27be4e0a3dec8025876002c636a80
           quote_sha256: sha256:ec981cedf36e08ee8a2e905f81c471ef2cbf1c0586318351d59c6aadbac78d77
@@ -606,9 +640,11 @@ nodes:
           file_sha256: sha256:8d5836c622280ce7f041f4997735c1b930cd5b3d4b082de93d56e939b0dab701
           quote_sha256: sha256:b34f5ba48c4af776d8d1fd875bfc78362c2675747afec99162c88cdb4b2fbd04
         span:
-          end: In this case, `customer-id` is specified multiple times, so this adds a join-condition constraint; `order-id` and `order-value` are not specified elsewhere within the unify, so these columns are simply returned.
+          endSelector:
+            exact: In this case, `customer-id` is specified multiple times, so this adds a join-condition constraint; `order-id` and `order-value` are not specified elsewhere within the unify, so these columns are simply returned.
           match_mode: raw_markdown
-          start: '### Joins - join, left join'
+          startSelector:
+            exact: '### Joins - join, left join'
       - id: xtdb-clojure:jvm-opts-alias
         source_id: xtdb-v2-2-0--jvm-opts-alias
         mode: cite
@@ -701,9 +737,11 @@ nodes:
         mode: cite
         verification_status: verified
         span:
-          end: '    instant-source-for-non-tx-msgs? (.useInstantSourceForNonTx)))'
+          endSelector:
+            exact: '    instant-source-for-non-tx-msgs? (.useInstantSourceForNonTx)))'
           match_mode: raw_markdown
-          start: (defmethod ->log-factory ::local [_ {:keys [path instant-src epoch instant-source-for-non-tx-msgs?]}]
+          startSelector:
+            exact: (defmethod ->log-factory ::local [_ {:keys [path instant-src epoch instant-source-for-non-tx-msgs?]}]
         hashes:
           file_sha256: sha256:603eee52a3d272c21120c73a5d77eeb38263b02905df14db6a9dd6b7c2decdd9
           quote_sha256: sha256:d7ce1dca1f7ea2834e0bb9c3a5c103f06977d3233f097487292162c7c4aa62e5
@@ -741,9 +779,11 @@ nodes:
         mode: cite
         verification_status: verified
         span:
-          end: '     (xtp/-plan-q connectable query args opts))))'
+          endSelector:
+            exact: '     (xtp/-plan-q connectable query args opts))))'
           match_mode: raw_markdown
-          start: (defn plan-q
+          startSelector:
+            exact: (defn plan-q
         hashes:
           file_sha256: sha256:c4444a0d030981b1da8b98659e67e6e144abed9f37ada788db3accc8a68f6499
           quote_sha256: sha256:af312bb4c7e98023fbee718ced4e8d5cc4a9066c2133b4bb02b6ac9464198358
@@ -755,9 +795,11 @@ nodes:
         mode: cite
         verification_status: verified
         span:
-          end: '                                     "see the release notes for more information."]))))'
+          endSelector:
+            exact: '                                     "see the release notes for more information."]))))'
           match_mode: raw_markdown
-          start: (defmethod parse-tx-op :put-fn [_]
+          startSelector:
+            exact: (defmethod parse-tx-op :put-fn [_]
         hashes:
           file_sha256: sha256:8cd3d1b47538b8a16bdba6511fc6d6e7a512270cf4616e6a131246e9f629eb50
           quote_sha256: sha256:a9c0dca6d4f3140215f1ce8bfdcd1e81f3e6541b3f2a31a5c6b2128a8a4e9497
@@ -769,9 +811,11 @@ nodes:
         mode: cite
         verification_status: verified
         span:
-          end: '   (into [] (plan-q node query opts))))'
+          endSelector:
+            exact: '   (into [] (plan-q node query opts))))'
           match_mode: raw_markdown
-          start: (defn q
+          startSelector:
+            exact: (defn q
         hashes:
           file_sha256: sha256:96510f5d25f82dcf43e23275c3a44c85013476da53b37df1db6b5f3e179c6fcb
           quote_sha256: sha256:5379c9a6167e65a37ae9216ed43cd6a54f11d339510a758ef72679649433b1e0
@@ -809,9 +853,11 @@ nodes:
           file_sha256: sha256:8d5836c622280ce7f041f4997735c1b930cd5b3d4b082de93d56e939b0dab701
           quote_sha256: sha256:87264a525afb54e7d63996ec1155b9ca5f996efe326ad104ed240f0aaa430568
         span:
-          end: These query options (in particular, `snapshot-token`, `current-time`, `default-tz` - together, the 'basis') allow for truly immutable, repeatable database snapshots - two queries run with the same basis will see exactly the same version of the whole database, regardless of any other transactions that have occurred in the meantime.
+          endSelector:
+            exact: These query options (in particular, `snapshot-token`, `current-time`, `default-tz` - together, the 'basis') allow for truly immutable, repeatable database snapshots - two queries run with the same basis will see exactly the same version of the whole database, regardless of any other transactions that have occurred in the meantime.
           match_mode: raw_markdown
-          start: '## Query options'
+          startSelector:
+            exact: '## Query options'
       - path: docs/src/content/docs/reference/main/xtql/queries.md
         mode: cite
         release_range:
@@ -831,11 +877,13 @@ nodes:
           file_sha256: sha256:8d5836c622280ce7f041f4997735c1b930cd5b3d4b082de93d56e939b0dab701
           quote_sha256: sha256:152f0856bfa3ceb6c69a847e6f15dc2b72984d62cf9bd12ceba2de0c80d6d63f
         span:
-          end: |2-
-                   (rel my-nested-rel [a b]))
-            ```
+          endSelector:
+            exact: |2-
+                     (rel my-nested-rel [a b]))
+              ```
           match_mode: raw_markdown
-          start: '### Rel(ation)'
+          startSelector:
+            exact: '### Rel(ation)'
       - id: xtdb-clojure:rollback-reads
         source_id: xtdb-v2-2-0--rollback-reads
         mode: cite
@@ -867,9 +915,11 @@ nodes:
         mode: cite
         verification_status: verified
         span:
-          end: '    (.setServer config nil)))'
+          endSelector:
+            exact: '    (.setServer config nil)))'
           match_mode: raw_markdown
-          start: (defmethod xtn/apply-config! ::server [^Xtdb$Config config, _ {:keys [port read-only-port num-threads ssl] :as server}]
+          startSelector:
+            exact: (defmethod xtn/apply-config! ::server [^Xtdb$Config config, _ {:keys [port read-only-port num-threads ssl] :as server}]
         hashes:
           file_sha256: sha256:9cf702acb4989b0c27e453cd019931380c0d9b602325f07359d2500f564d0e07
           quote_sha256: sha256:2dfc60b7bde837834595cadfc6205fe5ac5bce1e4b26b460c41edc3f2fe2ed5a
@@ -934,9 +984,11 @@ nodes:
           file_sha256: sha256:8d5836c622280ce7f041f4997735c1b930cd5b3d4b082de93d56e939b0dab701
           quote_sha256: sha256:a6f11152d40c83fe26ef9cd55ee9acbb33c784086ff0cfb62cf126b427dba6f3
         span:
-          end: '| [Unify](#unify) | Combines multiple input sources using Datalog-style unification |'
+          endSelector:
+            exact: '| [Unify](#unify) | Combines multiple input sources using Datalog-style unification |'
           match_mode: raw_markdown
-          start: '### Source operators'
+          startSelector:
+            exact: '### Source operators'
       - path: docs/src/content/docs/reference/main/sql/txs.md
         mode: cite
         release_range:
@@ -956,19 +1008,23 @@ nodes:
           file_sha256: sha256:71a104fc43f42fd9137c05c0d04932c30220cbee8fb77e4afcf4e64fffefa1ef
           quote_sha256: sha256:132a8a0462e299214ee51b7ef1361e9aeda96e3ba9b3542c1606de80bad5ad02
         span:
-          end: |2-
-                (3 rows)
-                ```
+          endSelector:
+            exact: |2-
+                  (3 rows)
+                  ```
           match_mode: raw_markdown
-          start: '### `ASSERT`'
+          startSelector:
+            exact: '### `ASSERT`'
       - id: xtdb-clojure:sql-op
         source_id: xtdb-v2-2-0--sql-op
         mode: cite
         verification_status: verified
         span:
-          end: '    {:op :sql, :sql sql, :arg-rows (when (seq arg-rows) (vec arg-rows))}))'
+          endSelector:
+            exact: '    {:op :sql, :sql sql, :arg-rows (when (seq arg-rows) (vec arg-rows))}))'
           match_mode: raw_markdown
-          start: (defmethod parse-tx-op :sql [[_ sql & arg-rows]]
+          startSelector:
+            exact: (defmethod parse-tx-op :sql [[_ sql & arg-rows]]
         hashes:
           file_sha256: sha256:af4d0271bc2cfa898c114457e1cd37d6b4189e0aaeca165007b402729d4784a2
           quote_sha256: sha256:f87d4ec28c0d36b27fa48bd9a8fec546feb2a8a0b416ac95eeffb263df86d926
@@ -980,9 +1036,11 @@ nodes:
         mode: cite
         verification_status: verified
         span:
-          end: '                     (.size ~arr)))})'
+          endSelector:
+            exact: '                     (.size ~arr)))})'
           match_mode: raw_markdown
-          start: (defmethod codegen-call [:array_length :list :i64] [_]
+          startSelector:
+            exact: (defmethod codegen-call [:array_length :list :i64] [_]
         hashes:
           file_sha256: sha256:b668bbdd056526add0693bf6729273fb3bf9d662e589bd131f21fa44a2eb1536
           quote_sha256: sha256:1a8c169bb96b5bb6bec2c449de1863f9ecdd8439e769ced519abf05cea9869b0
@@ -1085,9 +1143,11 @@ nodes:
         mode: cite
         verification_status: verified
         span:
-          end: '                             ~(f #xt/type :null nil)))))}))'
+          endSelector:
+            exact: '                             ~(f #xt/type :null nil)))))}))'
           match_mode: raw_markdown
-          start: (defmethod codegen-call [:nth :list :int] [{[^VectorType list-type _n-type] :arg-types}]
+          startSelector:
+            exact: (defmethod codegen-call [:nth :list :int] [{[^VectorType list-type _n-type] :arg-types}]
         hashes:
           file_sha256: sha256:ff1813dd1b190396f0b1531188456912a495db527374c230c15dd74ee4c0c9f5
           quote_sha256: sha256:8fcd677fd4e13447de43a1d25ba0b6a0ccbd6780bb43f5a73ba90bd559de97b2
@@ -1099,9 +1159,11 @@ nodes:
         mode: cite
         verification_status: verified
         span:
-          end: ;;TODO binding-spec-errs
+          endSelector:
+            exact: ;;TODO binding-spec-errs
           match_mode: raw_markdown
-          start: (defn parse-expr [expr {:keys [params] :as env}]
+          startSelector:
+            exact: (defn parse-expr [expr {:keys [params] :as env}]
         hashes:
           file_sha256: sha256:ecb644d73c51c9349c46072280c107e18d7ff4defc6645849cd4e4f53d35a840
           quote_sha256: sha256:4723e4d0458303f7ae568183f5873076bdbb3739cc76f0d444e97044038c198d
@@ -1113,9 +1175,11 @@ nodes:
         mode: cite
         verification_status: verified
         span:
-          end: '              (throw (err/incorrect :xtql/malformed-temporal-filter "Malformed temporal filter" (into ctx {:tag tag}))))))))))'
+          endSelector:
+            exact: '              (throw (err/incorrect :xtql/malformed-temporal-filter "Malformed temporal filter" (into ctx {:tag tag}))))))))))'
           match_mode: raw_markdown
-          start: (defn parse-temporal-filter [v k query env]
+          startSelector:
+            exact: (defn parse-temporal-filter [v k query env]
         hashes:
           file_sha256: sha256:b55475908a5e902c8ea188759df0d16d7df37d363afebee041049fce57376a07
           quote_sha256: sha256:0ab92bf066063790ac4ba48b0fd64bc5d6f0eeacaf487bff001dc8d3e03c5f67
@@ -1200,9 +1264,11 @@ nodes:
         mode: cite
         verification_status: verified
         span:
-          end: '     (xtp/-plan-q connectable query args opts))))'
+          endSelector:
+            exact: '     (xtp/-plan-q connectable query args opts))))'
           match_mode: raw_markdown
-          start: (defn plan-q
+          startSelector:
+            exact: (defn plan-q
         hashes:
           file_sha256: sha256:c4444a0d030981b1da8b98659e67e6e144abed9f37ada788db3accc8a68f6499
           quote_sha256: sha256:af312bb4c7e98023fbee718ced4e8d5cc4a9066c2133b4bb02b6ac9464198358
@@ -1214,9 +1280,11 @@ nodes:
         mode: cite
         verification_status: verified
         span:
-          end: '   (Xtdb/openNode (->config opts))))'
+          endSelector:
+            exact: '   (Xtdb/openNode (->config opts))))'
           match_mode: raw_markdown
-          start: (defn start-node
+          startSelector:
+            exact: (defn start-node
         hashes:
           file_sha256: sha256:95b739109ad8f4b2cfcb4e7f663fbf21958b78e04ba47d57d823b82148e54e8f
           quote_sha256: sha256:67e9ead9717006da46d503791e5fc6d3fd309a638171f786c92013c3abd0418c
@@ -1294,11 +1362,13 @@ nodes:
           file_sha256: sha256:8d5836c622280ce7f041f4997735c1b930cd5b3d4b082de93d56e939b0dab701
           quote_sha256: sha256:46fed6aa2e67a06a39ea4ceabd420067c6d09b84085b4a3d49725279bb05626a
         span:
-          end: |2-
-             :comments [{:comment "..."}, {:comment "..."}]}
-            ```
+          endSelector:
+            exact: |2-
+               :comments [{:comment "..."}, {:comment "..."}]}
+              ```
           match_mode: raw_markdown
-          start: '### Subqueries'
+          startSelector:
+            exact: '### Subqueries'
       - id: xtdb-clojure:subquery-forms
         source_id: xtdb-v2-2-0--src-subquery-forms
         mode: cite
@@ -1331,17 +1401,21 @@ nodes:
           file_sha256: sha256:8d5836c622280ce7f041f4997735c1b930cd5b3d4b082de93d56e939b0dab701
           quote_sha256: sha256:55da5cc000a5beaa303fd522ea840a32b4c9af14f6bf450bd885902113d7cc4f
         span:
-          end: '| [Unnest](#unnest) | Flattens an array within a column into individual rows |'
+          endSelector:
+            exact: '| [Unnest](#unnest) | Flattens an array within a column into individual rows |'
           match_mode: raw_markdown
-          start: '### Tail operators'
+          startSelector:
+            exact: '### Tail operators'
       - id: xtdb-clojure:template
         source_id: xtdb-v2-2-0--template
         mode: cite
         verification_status: verified
         span:
-          end: '  (backtick/quote-fn query))'
+          endSelector:
+            exact: '  (backtick/quote-fn query))'
           match_mode: raw_markdown
-          start: (defmacro template
+          startSelector:
+            exact: (defmacro template
         hashes:
           file_sha256: sha256:ad73962f342febfac46e6a728a27f6450bca55d6d4f7005afe8b37b43234f310
           quote_sha256: sha256:d92c43923a0a87159476c46c8ef09370bdcc90c1337efd218a587729c8e911cd
@@ -1368,17 +1442,21 @@ nodes:
           file_sha256: sha256:8d5836c622280ce7f041f4997735c1b930cd5b3d4b082de93d56e939b0dab701
           quote_sha256: sha256:11d25dac4355a5e5b899ce3f5861559b4213ee9484b5f7d41fc976653a99cc04
         span:
-          end: Without any temporal filters, it is valid to just specify the binding specs without a map.
+          endSelector:
+            exact: Without any temporal filters, it is valid to just specify the binding specs without a map.
           match_mode: raw_markdown
-          start: '#### Temporal filters'
+          startSelector:
+            exact: '#### Temporal filters'
       - id: xtdb-clojure:to-config
         source_id: xtdb-v2-2-0--to-config
         mode: cite
         verification_status: verified
         span:
-          end: '                                          opts)))))'
+          endSelector:
+            exact: '                                          opts)))))'
           match_mode: raw_markdown
-          start: (defn ->config ^xtdb.api.Xtdb$Config [opts]
+          startSelector:
+            exact: (defn ->config ^xtdb.api.Xtdb$Config [opts]
         hashes:
           file_sha256: sha256:2be83eba03d8ffe6271d0bdbcc22c0a7849a9ceacc102476bed9705f9bb249ee
           quote_sha256: sha256:e37a00ffd97fb4bcf66994d19a4b11e612d47de580b7ea00a55fd6ef3b3640cb
@@ -1403,11 +1481,13 @@ nodes:
           file_sha256: sha256:68c444c3aff1c1edfa66077a786588a49a814ad4e09ff6374b778bb60cdfe12a
           quote_sha256: sha256:e85d876a2e884c20557ab6302da6d4bdddd38eae50b429d87aee59d53db9fa86
         span:
-          end: |2-
-                (into [:erase-docs :my-table] (range 100))
-                ```
+          endSelector:
+            exact: |2-
+                  (into [:erase-docs :my-table] (range 100))
+                  ```
           match_mode: raw_markdown
-          start: '## Transaction operations'
+          startSelector:
+            exact: '## Transaction operations'
       - id: xtdb-clojure:txs-atomic
         source_id: xtdb-v2-2-0--txs-atomic
         mode: cite
@@ -1451,9 +1531,11 @@ nodes:
           file_sha256: sha256:8d5836c622280ce7f041f4997735c1b930cd5b3d4b082de93d56e939b0dab701
           quote_sha256: sha256:c015c7e37d12b8bb4c869df122618cdde368120d0ce90a36b1d39121234de9b2
         span:
-          end: '- The unify operator returns a relation containing a column for every logic variable bound in any of its clauses.'
+          endSelector:
+            exact: '- The unify operator returns a relation containing a column for every logic variable bound in any of its clauses.'
           match_mode: raw_markdown
-          start: '### Unify'
+          startSelector:
+            exact: '### Unify'
       - path: docs/src/content/docs/reference/main/xtql/queries.md
         mode: cite
         release_range:
@@ -1473,9 +1555,11 @@ nodes:
           file_sha256: sha256:8d5836c622280ce7f041f4997735c1b930cd5b3d4b082de93d56e939b0dab701
           quote_sha256: sha256:6420e9ba7ea248bbfaca1042562480f525434e96086213f703caf0d71c16f4d5
         span:
-          end: '| [With](#with) | Defines new logical variables in the unification |'
+          endSelector:
+            exact: '| [With](#with) | Defines new logical variables in the unification |'
           match_mode: raw_markdown
-          start: '### Unify clauses'
+          startSelector:
+            exact: '### Unify clauses'
       - id: xtdb-clojure:unknown-key
         source_id: xtdb-v2-2-0--unknown-key
         mode: cite
@@ -1562,19 +1646,23 @@ nodes:
           file_sha256: sha256:8d5836c622280ce7f041f4997735c1b930cd5b3d4b082de93d56e939b0dab701
           quote_sha256: sha256:7105620da32af615dfb344ae978c739815c5fcb50d74dffd6dff0a5d5de9228a
         span:
-          end: |2-
-             {:post-id 4, :tag "politics"}]
-            ```
+          endSelector:
+            exact: |2-
+               {:post-id 4, :tag "politics"}]
+              ```
           match_mode: raw_markdown
-          start: '### Unnest'
+          startSelector:
+            exact: '### Unnest'
       - id: xtdb-clojure:update-removed
         source_id: xtdb-v2-2-0--update-removed
         mode: cite
         verification_status: verified
         span:
-          end: '                                     "see the release notes for more information."]))))'
+          endSelector:
+            exact: '                                     "see the release notes for more information."]))))'
           match_mode: raw_markdown
-          start: (defmethod parse-tx-op :update [_]
+          startSelector:
+            exact: (defmethod parse-tx-op :update [_]
         hashes:
           file_sha256: sha256:f6187b267b0d90c65319f7078b060462ed5ca78e0060e82e8fa2c81bd7c02fb6
           quote_sha256: sha256:c1a42cd060899c4fa26786a201e22a2bebe02ce63cca12074229a43e9f06fbae
@@ -1663,9 +1751,11 @@ nodes:
         mode: cite
         verification_status: verified
         span:
-          end: '  (open-q* db q (object-array args)))'
+          endSelector:
+            exact: '  (open-q* db q (object-array args)))'
           match_mode: raw_markdown
-          start: (defn open-q
+          startSelector:
+            exact: (defn open-q
         hashes:
           file_sha256: sha256:d5979f3afd9aebcb9fbe15a4eb46a6a931907f9e574a17323f1e61e193017a10
           quote_sha256: sha256:5b3b5c74af4c2988f79752912cabd418e30cfd73ce940d4c8c0478a7008a07d8
@@ -1708,9 +1798,11 @@ nodes:
         mode: cite
         verification_status: verified
         span:
-          end: '  (q* db q (object-array args)))'
+          endSelector:
+            exact: '  (q* db q (object-array args)))'
           match_mode: raw_markdown
-          start: (defn q
+          startSelector:
+            exact: (defn q
         hashes:
           file_sha256: sha256:01abb8cd6d0f76d535528767de8826b97f43ea89d0b734c413b4ef2ba3d4c0db
           quote_sha256: sha256:c564be956639cd42dbeab6bc382634994ddcdac6aca532b0c471a3571668ae93
@@ -1800,11 +1892,13 @@ nodes:
           file_sha256: sha256:8d5836c622280ce7f041f4997735c1b930cd5b3d4b082de93d56e939b0dab701
           quote_sha256: sha256:3521fbcdffb5acc5a76b5da949753e12451872d6498cea9da1ba1be98fdb73ee
         span:
-          end: |2-
-             ...]
-            ```
+          endSelector:
+            exact: |2-
+               ...]
+              ```
           match_mode: raw_markdown
-          start: '### With'
+          startSelector:
+            exact: '### With'
       - id: xtdb-clojure:xtdb-closeable
         source_id: xtdb-v2-2-0--xtdb-closeable
         mode: cite
@@ -1836,9 +1930,11 @@ nodes:
         mode: cite
         verification_status: verified
         span:
-          end: '               (str/join ""))))'
+          endSelector:
+            exact: '               (str/join ""))))'
           match_mode: raw_markdown
-          start: (defn- xtql->sql [xtql]
+          startSelector:
+            exact: (defn- xtql->sql [xtql]
         hashes:
           file_sha256: sha256:eb52615fd84318f52432e9c5cb99babc47d26f6d9c4ed121caef47c7cc108325
           quote_sha256: sha256:69494f568053a55575e0212d11aa6d44d918551f2f695f0884f2ee8295023c74
@@ -2388,11 +2484,13 @@ nodes:
         mode: cite
         verification_status: verified
         span:
-          end: |2-
-                override fun electionTimeout() = Duration.INFINITE
-            }
+          endSelector:
+            exact: |2-
+                  override fun electionTimeout() = Duration.INFINITE
+              }
           match_mode: raw_markdown
-          start: class RealElectionDriver(
+          startSelector:
+            exact: class RealElectionDriver(
         hashes:
           file_sha256: sha256:3054ed73d112b7da6490ee045c902483573cf17c9114298492a981b8370088d0
           quote_sha256: sha256:1b379b52afd402214778a01af00a016834f5620524c258a4d781acd526800bca
@@ -2456,11 +2554,13 @@ nodes:
         mode: cite
         verification_status: verified
         span:
-          end: |2-
-                    checkBlockTimeout(Instant.now(), currentBlockTxId = tableCatalog.latestCompletedTx?.txId ?: -1)
-            }
+          endSelector:
+            exact: |2-
+                      checkBlockTimeout(Instant.now(), currentBlockTxId = tableCatalog.latestCompletedTx?.txId ?: -1)
+              }
           match_mode: raw_markdown
-          start: data class BlockFlusher(
+          startSelector:
+            exact: data class BlockFlusher(
         hashes:
           file_sha256: sha256:6d60587d3649fd71854897536b2226a6e4f4c5ba605297d6f8d36d904488737a
           quote_sha256: sha256:9a5cc66cc859b7ada0509aabaf842153803aafb947120105ac414902e478912d
@@ -2485,11 +2585,13 @@ nodes:
         mode: cite
         verification_status: verified
         span:
-          end: |2-
-                fun awaitNoGarbageBlocking() = runBlocking { awaitNoGarbage() }
-            }
+          endSelector:
+            exact: |2-
+                  fun awaitNoGarbageBlocking() = runBlocking { awaitNoGarbage() }
+              }
           match_mode: raw_markdown
-          start: class BlockGarbageCollector(
+          startSelector:
+            exact: class BlockGarbageCollector(
         hashes:
           file_sha256: sha256:75365dc83a09f746b71e6c3c95b878991023bc32ce3f28cc8a406eeba7c79918
           quote_sha256: sha256:9729f343752cb8bdf168dff5e6c06c534b97cc7af4a01f2122902326ea8e55d4
@@ -2553,11 +2655,13 @@ nodes:
           file_sha256: sha256:98c110eb1ccda6a27c91d0a5f66edfb9d3ece474f61f31f731daee323c48a9ee
           quote_sha256: sha256:7226f42f1a213e4804f1a6769e3be0b263ec5d62925c200e878280cb4c14a9c6
         span:
-          end: |2-
-              maxSizeRatio: 0.75 # default
-            ```
+          endSelector:
+            exact: |2-
+                maxSizeRatio: 0.75 # default
+              ```
           match_mode: raw_markdown
-          start: '## Caching'
+          startSelector:
+            exact: '## Caching'
       - id: xtdb-storage-growth:claim-leadership
         source_id: xtdb-v2-2-0--claim-leadership
         mode: cite
@@ -2576,9 +2680,11 @@ nodes:
         mode: cite
         verification_status: verified
         span:
-          end: '                                    doc-ids))))'
+          endSelector:
+            exact: '                                    doc-ids))))'
           match_mode: raw_markdown
-          start: (defn- delete-docs! [{:keys [table-name doc-ids valid-from valid-to]} conn]
+          startSelector:
+            exact: (defn- delete-docs! [{:keys [table-name doc-ids valid-from valid-to]} conn]
         hashes:
           file_sha256: sha256:40c6f3b7d362957462556a5fe96facb3dcd693cee2993196e7f553189bec070d
           quote_sha256: sha256:d2de91e90c45bb948ca09d103e312b571dad3d786035b17a9c3f77f79aebe2fb
@@ -2607,9 +2713,11 @@ nodes:
         mode: cite
         verification_status: verified
         span:
-          end: '                       garbage-lifetime (.garbageLifetime garbage-lifetime))))'
+          endSelector:
+            exact: '                       garbage-lifetime (.garbageLifetime garbage-lifetime))))'
           match_mode: raw_markdown
-          start: (defmethod xtn/apply-config! :xtdb/garbage-collector [^Xtdb$Config config _
+          startSelector:
+            exact: (defmethod xtn/apply-config! :xtdb/garbage-collector [^Xtdb$Config config _
         hashes:
           file_sha256: sha256:00ef2ae93e1e1cf88299b0f0ffb2921b7dc738f2f23f144aad1d6773f326b454
           quote_sha256: sha256:e7039cd5bd33f2ada030422e76692d35c64bcbc06860f9edad8a9f6eb52cee36
@@ -2621,9 +2729,11 @@ nodes:
         mode: cite
         verification_status: verified
         span:
-          end: '    (some? enabled?) (.enabled enabled?)))'
+          endSelector:
+            exact: '    (some? enabled?) (.enabled enabled?)))'
           match_mode: raw_markdown
-          start: (defmethod apply-config! :indexer [^Xtdb$Config config _ {:keys [rows-per-block page-limit log-limit flush-duration skip-txs enabled?]}]
+          startSelector:
+            exact: (defmethod apply-config! :indexer [^Xtdb$Config config _ {:keys [rows-per-block page-limit log-limit flush-duration skip-txs enabled?]}]
         hashes:
           file_sha256: sha256:9936f9e04757c879989ebc1f8d2514f1edf22f416e2aa73234206233f729102b
           quote_sha256: sha256:4c107afb836beed18967a32734edd662108d68ac2c7c42fc6ffbe7036210ad89
@@ -2648,9 +2758,11 @@ nodes:
         mode: cite
         verification_status: verified
         span:
-          end: '        Compactor/NOOP))))'
+          endSelector:
+            exact: '        Compactor/NOOP))))'
           match_mode: raw_markdown
-          start: (defn ->factory ^xtdb.compactor.Compactor$Factory []
+          startSelector:
+            exact: (defn ->factory ^xtdb.compactor.Compactor$Factory []
         hashes:
           file_sha256: sha256:9ef81a4c8c420754dd0fc79902c1d81b5ca7b619d0bfb01eb7f8163e607518ba
           quote_sha256: sha256:4a1076fcb4bab7a7d672024b2bf80c662350093e202533b639b1967f95caeb61
@@ -2779,11 +2891,13 @@ nodes:
         mode: cite
         verification_status: verified
         span:
-          end: |2-
-                }
-            }
+          endSelector:
+            exact: |2-
+                  }
+              }
           match_mode: raw_markdown
-          start: internal class GarbageCollector(
+          startSelector:
+            exact: internal class GarbageCollector(
         hashes:
           file_sha256: sha256:73e7a5a6e551b47a1d448ea4361528125750aa86d7e1d68165123f10cddf3963
           quote_sha256: sha256:6840a4036a9914a6eae19759fdefd5f8bae3ba1dbc0362387d3bbbe434ab4481
@@ -2821,9 +2935,11 @@ nodes:
           file_sha256: sha256:e16d4906a819c11e582dfd6b490a7caf12ba19085a405e64e38c68819bdd1786
           quote_sha256: sha256:a883317c629d077600f609d69a318ec938d12327282345eecc2ac0c2776555e7
         span:
-          end: '  A read-only cluster still indexes transactions locally so it can serve queries, but it won''t write blocks to the object store or compact — it pauses at block boundaries and picks up blocks written by another (read-write) cluster on the same database instead.'
+          endSelector:
+            exact: '  A read-only cluster still indexes transactions locally so it can serve queries, but it won''t write blocks to the object store or compact — it pauses at block boundaries and picks up blocks written by another (read-write) cluster on the same database instead.'
           match_mode: raw_markdown
-          start: '## Attaching/Detaching secondary databases (v2.1+)'
+          startSelector:
+            exact: '## Attaching/Detaching secondary databases (v2.1+)'
       - path: docs/src/content/docs/about/dbs-in-xtdb.md
         mode: cite
         release_range:
@@ -2843,9 +2959,11 @@ nodes:
           file_sha256: sha256:e16d4906a819c11e582dfd6b490a7caf12ba19085a405e64e38c68819bdd1786
           quote_sha256: sha256:98f02aaa33ba0f5885ba6e8b74fe69b407b6ce001cc88ba36d39b12c0ed0b60d
         span:
-          end: For more details on XTDB's storage and its optimisations, check out the ['Building a Bitemporal Index'](https://xtdb.com/blog/building-a-bitemp-index-3-storage) series.
+          endSelector:
+            exact: For more details on XTDB's storage and its optimisations, check out the ['Building a Bitemporal Index'](https://xtdb.com/blog/building-a-bitemp-index-3-storage) series.
           match_mode: raw_markdown
-          start: '### Node processing'
+          startSelector:
+            exact: '### Node processing'
       - path: docs/src/content/docs/about/dbs-in-xtdb.md
         mode: cite
         release_range:
@@ -2885,11 +3003,13 @@ nodes:
           file_sha256: sha256:68c444c3aff1c1edfa66077a786588a49a814ad4e09ff6374b778bb60cdfe12a
           quote_sha256: sha256:24a8ab84c40d932ba739296b9df8fd4eddefb539da4a298bbcda85be5e638393
         span:
-          end: |2-
-                (range 100))
-                ```
+          endSelector:
+            exact: |2-
+                  (range 100))
+                  ```
           match_mode: raw_markdown
-          start: '### `delete-docs`'
+          startSelector:
+            exact: '### `delete-docs`'
       - path: docs/src/content/docs/about/dbs-in-xtdb.md
         mode: cite
         release_range:
@@ -2941,9 +3061,11 @@ nodes:
         mode: cite
         verification_status: verified
         span:
-          end: '    (assoc tries :live (reduce disj live to-drop))))'
+          endSelector:
+            exact: '    (assoc tries :live (reduce disj live to-drop))))'
           match_mode: raw_markdown
-          start: (defn- drop-superseded-l0 [tries, ^long block-idx]
+          startSelector:
+            exact: (defn- drop-superseded-l0 [tries, ^long block-idx]
         hashes:
           file_sha256: sha256:d993214064a10fba1c72b18a1ea64c6195e9950d6660e73a7b95f1879fdfeb52
           quote_sha256: sha256:a5e7c30f253efd297b396dc05206e067196ce592c7872e4b54bbd96408979840
@@ -2955,11 +3077,13 @@ nodes:
         mode: cite
         verification_status: verified
         span:
-          end: |2-
-                override fun deserialize(decoder: Decoder): URL = URI(decoder.decodeString()).toURL()
-            }
+          endSelector:
+            exact: |2-
+                  override fun deserialize(decoder: Decoder): URL = URI(decoder.decodeString()).toURL()
+              }
           match_mode: raw_markdown
-          start: 'object DurationSerde : KSerializer<Duration> {'
+          startSelector:
+            exact: 'object DurationSerde : KSerializer<Duration> {'
         hashes:
           file_sha256: sha256:0948aa014184b5d6aa54bbeec0b6c2afebb1c412669561f93a54034fb8a11914
           quote_sha256: sha256:a52b833fa96268dfa0b501034e4b8167b793dce94835c61712bf104a50dec18e
@@ -3012,12 +3136,14 @@ nodes:
           file_sha256: sha256:3efbdaa952144ae19923873cf82a1bb29e8fcfd9e4b28a1e2a50a46e3f7d4c42
           quote_sha256: sha256:bffc4e3fbdcacbe49efd0572a21df4b660f2f1b047a6d69e5de931fdeb27486a
         span:
-          end: |-
-            Once restarted, nodes will begin writing to the new log generation, and prior log history will be disregarded.
+          endSelector:
+            exact: |-
+              Once restarted, nodes will begin writing to the new log generation, and prior log history will be disregarded.
 
-            :::
+              :::
           match_mode: raw_markdown
-          start: '#### Bumping an Epoch'
+          startSelector:
+            exact: '#### Bumping an Epoch'
       - path: docs/src/content/docs/quickstart/sql-overview.mdx
         mode: cite
         release_range:
@@ -3037,9 +3163,11 @@ nodes:
           file_sha256: sha256:ab1f914585b4bc1149437cd38879591234094a8c7d5cff7ca1315fa2aacde5c9
           quote_sha256: sha256:47f4cda4a1a2e2288a5e849a7879420e34cba5708d7dea29f7e734e37524a604
         span:
-          end: The ERASE is effective as soon as the transaction is committed - no longer accessible to an application - and under the hood the relevant data is guaranteed to be fully erased only once all background index processing has completed and the changes have been written to the remote object storage.
+          endSelector:
+            exact: The ERASE is effective as soon as the transaction is committed - no longer accessible to an application - and under the hood the relevant data is guaranteed to be fully erased only once all background index processing has completed and the changes have been written to the remote object storage.
           match_mode: raw_markdown
-          start: '### ERASE as ''hard'' delete'
+          startSelector:
+            exact: '### ERASE as ''hard'' delete'
       - path: docs/src/content/docs/reference/main/xtql/txs.md
         mode: cite
         release_range:
@@ -3059,21 +3187,25 @@ nodes:
           file_sha256: sha256:68c444c3aff1c1edfa66077a786588a49a814ad4e09ff6374b778bb60cdfe12a
           quote_sha256: sha256:9857d18b22dba04da092754941e908438cd32029e6e905c8573725bbed11dd15
         span:
-          end: |2-
-                (into [:erase-docs :my-table] (range 100))
-                ```
+          endSelector:
+            exact: |2-
+                  (into [:erase-docs :my-table] (range 100))
+                  ```
           match_mode: raw_markdown
-          start: '### `erase-docs`'
+          startSelector:
+            exact: '### `erase-docs`'
       - id: xtdb-storage-growth:event-order
         source_id: xtdb-v2-2-0--event-order
         mode: cite
         verification_status: verified
         span:
-          end: |2-
-                }
-            }
+          endSelector:
+            exact: |2-
+                  }
+              }
           match_mode: raw_markdown
-          start: 'class EventRowPointer(private val relReader: RelationReader, path: ByteArray) {'
+          startSelector:
+            exact: 'class EventRowPointer(private val relReader: RelationReader, path: ByteArray) {'
         hashes:
           file_sha256: sha256:e49bac70f56a8e9875b147c0ffb6931dc6e6e342703fb6110f08561346f332b3
           quote_sha256: sha256:956c882ac88dd33891f01505441f25366ae4fadbaf8ba457d3ae141cb562b448
@@ -3099,9 +3231,11 @@ nodes:
           file_sha256: sha256:e16d4906a819c11e582dfd6b490a7caf12ba19085a405e64e38c68819bdd1786
           quote_sha256: sha256:bdf7f60dcd803b0e573950cba8da19abad110849d45c4b858c01cc71f332cdd3
         span:
-          end: '  e.g. AWS S3, Azure Blob Storage, GCP Cloud Storage.'
+          endSelector:
+            exact: '  e.g. AWS S3, Azure Blob Storage, GCP Cloud Storage.'
           match_mode: raw_markdown
-          start: '### External stores'
+          startSelector:
+            exact: '### External stores'
       - id: xtdb-storage-growth:finish-block
         source_id: xtdb-v2-2-0--finish-block
         mode: cite
@@ -3199,11 +3333,13 @@ nodes:
         mode: cite
         verification_status: verified
         span:
-          end: |2-
-                fun garbageLifetime(garbageLifetime: Duration) = apply { this.garbageLifetime = garbageLifetime }
-            }
+          endSelector:
+            exact: |2-
+                  fun garbageLifetime(garbageLifetime: Duration) = apply { this.garbageLifetime = garbageLifetime }
+              }
           match_mode: raw_markdown
-          start: data class GarbageCollectorConfig(
+          startSelector:
+            exact: data class GarbageCollectorConfig(
         hashes:
           file_sha256: sha256:6766c3f7688c8c5f06b17d94e8de643885d5fd2cdc6cdf884a420923ce23257e
           quote_sha256: sha256:3460e5b6c7f3a5f8b3df6df64e92e183862497ec545d02461db7e48ecc194045
@@ -3229,11 +3365,13 @@ nodes:
           file_sha256: sha256:98c110eb1ccda6a27c91d0a5f66edfb9d3ece474f61f31f731daee323c48a9ee
           quote_sha256: sha256:9b4df6b19577990c9c461b925d2985c8e65b41c1895d2d21e1c5afa4588f04df
         span:
-          end: |2-
-              garbageLifetime: PT24H # default
-            ```
+          endSelector:
+            exact: |2-
+                garbageLifetime: PT24H # default
+              ```
           match_mode: raw_markdown
-          start: '### Garbage Collector'
+          startSelector:
+            exact: '### Garbage Collector'
       - id: xtdb-storage-growth:gc-grace
         source_id: xtdb-v2-2-0--gc-grace
         mode: cite
@@ -3252,11 +3390,13 @@ nodes:
         mode: cite
         verification_status: verified
         span:
-          end: |2-
-                }
-            }
+          endSelector:
+            exact: |2-
+                  }
+              }
           match_mode: raw_markdown
-          start: data class IndexerConfig(
+          startSelector:
+            exact: data class IndexerConfig(
         hashes:
           file_sha256: sha256:19f54ec51db8af3ebea2399474eb7b04368d35fab6ea7214810c14e696fed6f3
           quote_sha256: sha256:66a28d1eb1dc1078651f64277f953afd6b383049ab8e71e100f2ff1236467d18
@@ -3282,11 +3422,13 @@ nodes:
           file_sha256: sha256:98c110eb1ccda6a27c91d0a5f66edfb9d3ece474f61f31f731daee323c48a9ee
           quote_sha256: sha256:595f2900a80235bb286fe039794182dca1d26964c21f1db2f9adce7a05252a8e
         span:
-          end: |2-
-              skipTxs: []
-            ```
+          endSelector:
+            exact: |2-
+                skipTxs: []
+              ```
           match_mode: raw_markdown
-          start: '### Indexer'
+          startSelector:
+            exact: '### Indexer'
       - path: docs/src/content/docs/reference/main/xtql/queries.md
         mode: cite
         release_range:
@@ -3306,9 +3448,11 @@ nodes:
           file_sha256: sha256:8d5836c622280ce7f041f4997735c1b930cd5b3d4b082de93d56e939b0dab701
           quote_sha256: sha256:b34f5ba48c4af776d8d1fd875bfc78362c2675747afec99162c88cdb4b2fbd04
         span:
-          end: In this case, `customer-id` is specified multiple times, so this adds a join-condition constraint; `order-id` and `order-value` are not specified elsewhere within the unify, so these columns are simply returned.
+          endSelector:
+            exact: In this case, `customer-id` is specified multiple times, so this adds a join-condition constraint; `order-id` and `order-value` are not specified elsewhere within the unify, so these columns are simply returned.
           match_mode: raw_markdown
-          start: '### Joins - join, left join'
+          startSelector:
+            exact: '### Joins - join, left join'
       - id: xtdb-storage-growth:kafka-default-ms
         source_id: kafka-4-3-1--kafka-default-ms
         mode: cite
@@ -3397,9 +3541,11 @@ nodes:
           file_sha256: sha256:b4f7e14501e3dd54e1bf1c67175764a7197166919696c6691bc17c3dc673134e
           quote_sha256: sha256:e32df48f38a3b22088bda2ab9dec967b8a99c4e68292dc0c98a1c3b729e75f06
         span:
-          end: A write acknowledged before any follower holds it can be truncated away afterwards, which would let two nodes reach different conclusions about which of them leads a database — see [Leader election and fencing](#leader-election-and-fencing).
+          endSelector:
+            exact: A write acknowledged before any follower holds it can be truncated away afterwards, which would let two nodes reach different conclusions about which of them leads a database — see [Leader election and fencing](#leader-election-and-fencing).
           match_mode: raw_markdown
-          start: '## Settings'
+          startSelector:
+            exact: '## Settings'
       - path: docs/src/content/docs/ops/config/log/kafka.md
         mode: cite
         release_range:
@@ -3418,9 +3564,11 @@ nodes:
           file_sha256: sha256:b4f7e14501e3dd54e1bf1c67175764a7197166919696c6691bc17c3dc673134e
           quote_sha256: sha256:50e19e84488624a6ac91b4564f5cf80ab4c3a98a081e1d67fd5794ccfee79124
         span:
-          end: '        - `Describe` / `Read` / `Write` on **both** the source and replica topics.'
+          endSelector:
+            exact: '        - `Describe` / `Read` / `Write` on **both** the source and replica topics.'
           match_mode: raw_markdown
-          start: '## Setup'
+          startSelector:
+            exact: '## Setup'
       - id: xtdb-storage-growth:kafka-synonyms
         source_id: kafka-4-3-1--kafka-synonyms
         mode: cite
@@ -3437,12 +3585,14 @@ nodes:
         mode: cite
         verification_status: verified
         span:
-          end: |2-
-                    }
-                }
-            }
+          endSelector:
+            exact: |2-
+                      }
+                  }
+              }
           match_mode: raw_markdown
-          start: 'private fun AdminClient.ensureTopicExists(topic: String, autoCreate: Boolean) {'
+          startSelector:
+            exact: 'private fun AdminClient.ensureTopicExists(topic: String, autoCreate: Boolean) {'
         hashes:
           file_sha256: sha256:3a04baad21748a32f67a6436becb3f89c2bf3369417f4905a20337d0b4dd14c2
           quote_sha256: sha256:89ba5e9cc320a892856a5ef13fc6c00eb5ab18116287e16d951d27c761a39887
@@ -3616,11 +3766,13 @@ nodes:
         mode: cite
         verification_status: verified
         span:
-          end: |2-
-                }
-            }
+          endSelector:
+            exact: |2-
+                  }
+              }
           match_mode: raw_markdown
-          start: class LocalLog<M> @JvmOverloads constructor(
+          startSelector:
+            exact: class LocalLog<M> @JvmOverloads constructor(
         hashes:
           file_sha256: sha256:dd9ff1bb3b0b0516e88423be5afa1a43a311839562f45eb9d99eafcf49ef88cc
           quote_sha256: sha256:ce1f1282641cb3e97ac67cb064ec2ec3994ad63ad795acaf91a3a49b24c9845c
@@ -3658,9 +3810,11 @@ nodes:
           file_sha256: sha256:3efbdaa952144ae19923873cf82a1bb29e8fcfd9e4b28a1e2a50a46e3f7d4c42
           quote_sha256: sha256:3c7617566d7a58b50ad382fad9a23c91570ceb4a0426a265a3dd79d730e8454f
         span:
-          end: If configured as an in-process node, you can also specify an [InstantSource](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/InstantSource.html) implementation - this is used to override the local machine's clock when providing a system-time timestamp for each transaction.
+          endSelector:
+            exact: If configured as an in-process node, you can also specify an [InstantSource](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/InstantSource.html) implementation - this is used to override the local machine's clock when providing a system-time timestamp for each transaction.
           match_mode: raw_markdown
-          start: '## Local disk'
+          startSelector:
+            exact: '## Local disk'
       - path: docs/src/content/docs/ops/config/log.md
         mode: cite
         release_range:
@@ -3773,9 +3927,11 @@ nodes:
         mode: cite
         verification_status: verified
         span:
-          end: '             :else [(TxOp$Sql. sql (apply vw/open-args al arg-rows))]))))'
+          endSelector:
+            exact: '             :else [(TxOp$Sql. sql (apply vw/open-args al arg-rows))]))))'
           match_mode: raw_markdown
-          start: (defn- op->tx-ops
+          startSelector:
+            exact: (defn- op->tx-ops
         hashes:
           file_sha256: sha256:35a6365572ed63cedc4a09c127d4623e045836a934c8b7a8a00922aa4df3b6a0
           quote_sha256: sha256:0a4c4497ce2286c926fe23f9545a5561b493341be8b72f3fbc3b2013e9918434
@@ -3801,9 +3957,11 @@ nodes:
           file_sha256: sha256:e16d4906a819c11e582dfd6b490a7caf12ba19085a405e64e38c68819bdd1786
           quote_sha256: sha256:98f02aaa33ba0f5885ba6e8b74fe69b407b6ce001cc88ba36d39b12c0ed0b60d
         span:
-          end: For more details on XTDB's storage and its optimisations, check out the ['Building a Bitemporal Index'](https://xtdb.com/blog/building-a-bitemp-index-3-storage) series.
+          endSelector:
+            exact: For more details on XTDB's storage and its optimisations, check out the ['Building a Bitemporal Index'](https://xtdb.com/blog/building-a-bitemp-index-3-storage) series.
           match_mode: raw_markdown
-          start: '### Node processing'
+          startSelector:
+            exact: '### Node processing'
       - path: docs/src/content/docs/reference/main/xtql/txs.md
         mode: cite
         release_range:
@@ -3823,21 +3981,25 @@ nodes:
           file_sha256: sha256:68c444c3aff1c1edfa66077a786588a49a814ad4e09ff6374b778bb60cdfe12a
           quote_sha256: sha256:d72b24a16e5b63506b78371c7c9491a2669e2eefbbc6461f60d24bc497b023b5
         span:
-          end: |2-
-                {:xt/id n, :n-str (str n)}))))
-                ```
+          endSelector:
+            exact: |2-
+                  {:xt/id n, :n-str (str n)}))))
+                  ```
           match_mode: raw_markdown
-          start: '### `patch-docs`'
+          startSelector:
+            exact: '### `patch-docs`'
       - id: xtdb-storage-growth:polygon-erase
         source_id: xtdb-v2-2-0--polygon-erase
         mode: cite
         verification_status: verified
         span:
-          end: |2-
-                }
-            }
+          endSelector:
+            exact: |2-
+                  }
+              }
           match_mode: raw_markdown
-          start: 'class PolygonCalculator(private val queryBounds: TemporalBounds? = null) {'
+          startSelector:
+            exact: 'class PolygonCalculator(private val queryBounds: TemporalBounds? = null) {'
         hashes:
           file_sha256: sha256:44d1f3a91e4eb44fe45ad4abfdc8e3ee4052ae4d11223341191403f432eea819
           quote_sha256: sha256:8271b51c85126cd9b8f0b916b4ea399c81ba3333098ba4702c7832eafdb0018d
@@ -3918,12 +4080,14 @@ nodes:
         mode: cite
         verification_status: verified
         span:
-          end: |2-
-                    throw e
-                }
-            }
+          endSelector:
+            exact: |2-
+                      throw e
+                  }
+              }
           match_mode: raw_markdown
-          start: 'internal class SegmentMerge(private val al: BufferAllocator) : AutoCloseable {'
+          startSelector:
+            exact: 'internal class SegmentMerge(private val al: BufferAllocator) : AutoCloseable {'
         hashes:
           file_sha256: sha256:73eb670af8c549da726526263e4f2e188340dffde247f1e3f5cf9fbde866e80a
           quote_sha256: sha256:b68119d9197d41a1c4012feefa07b23d5d091f518721580ad7601267ce44a59b
@@ -3987,9 +4151,11 @@ nodes:
         mode: cite
         verification_status: verified
         span:
-          end: '   (xtp/-submit-tx connectable (parse-tx-ops tx-ops) tx-opts)))'
+          endSelector:
+            exact: '   (xtp/-submit-tx connectable (parse-tx-ops tx-ops) tx-opts)))'
           match_mode: raw_markdown
-          start: (defn submit-tx
+          startSelector:
+            exact: (defn submit-tx
         hashes:
           file_sha256: sha256:86fc76975645029d4b25db9e9277abf7a1ad127fd601133b648045dd70310c44
           quote_sha256: sha256:0d62238fab4418f34b1a718e4345326027fa31d44ca694f4f0a874a932ae0cda
@@ -4001,9 +4167,11 @@ nodes:
         mode: cite
         verification_status: verified
         span:
-          end: '        (assoc :garbage (into garbage new-garbage)))))'
+          endSelector:
+            exact: '        (assoc :garbage (into garbage new-garbage)))))'
           match_mode: raw_markdown
-          start: (defn- supersede-by-block-idx [tries, ^long block-idx {:keys [as-of]}]
+          startSelector:
+            exact: (defn- supersede-by-block-idx [tries, ^long block-idx {:keys [as-of]}]
         hashes:
           file_sha256: sha256:0bfec097a6404dae92b0bd993c0b2dd7f731201a227782ee3e34dc688d275e26
           quote_sha256: sha256:12b224e5e85ac44dc2a96d789c72d178d6fa278b0326279d1535c1511c39861a
@@ -4042,9 +4210,11 @@ nodes:
           file_sha256: sha256:2502c541c3f698128057c71242561ea6a695c6a795dafe01a356bbf7d89b5985
           quote_sha256: sha256:93a6078440ed36bb94faa26117e6c5475054ad0f65539eb9150f9ad9ef1626c9
         span:
-          end: You might also hear system-time referred to 'transaction time' or 'processing time'.
+          endSelector:
+            exact: You might also hear system-time referred to 'transaction time' or 'processing time'.
           match_mode: raw_markdown
-          start: '### System time'
+          startSelector:
+            exact: '### System time'
       - path: docs/src/content/docs/reference/main/xtql/queries.md
         mode: cite
         release_range:
@@ -4065,19 +4235,23 @@ nodes:
           file_sha256: sha256:8d5836c622280ce7f041f4997735c1b930cd5b3d4b082de93d56e939b0dab701
           quote_sha256: sha256:11d25dac4355a5e5b899ce3f5861559b4213ee9484b5f7d41fc976653a99cc04
         span:
-          end: Without any temporal filters, it is valid to just specify the binding specs without a map.
+          endSelector:
+            exact: Without any temporal filters, it is valid to just specify the binding specs without a map.
           match_mode: raw_markdown
-          start: '#### Temporal filters'
+          startSelector:
+            exact: '#### Temporal filters'
       - id: xtdb-storage-growth:trie-gc
         source_id: xtdb-v2-2-0--trie-gc
         mode: cite
         verification_status: verified
         span:
-          end: |2-
-                fun awaitNoGarbageBlocking() = runBlocking { awaitNoGarbage() }
-            }
+          endSelector:
+            exact: |2-
+                  fun awaitNoGarbageBlocking() = runBlocking { awaitNoGarbage() }
+              }
           match_mode: raw_markdown
-          start: class TrieGarbageCollector(
+          startSelector:
+            exact: class TrieGarbageCollector(
         hashes:
           file_sha256: sha256:884263c576a130ad547b25016da645af474510784e836650551aa4e0c77d7567
           quote_sha256: sha256:4d3bd4bacb509f2040855203e35faf56349217f18113eba4d281b75a10ec8c8d
@@ -4155,21 +4329,25 @@ nodes:
           file_sha256: sha256:8d5836c622280ce7f041f4997735c1b930cd5b3d4b082de93d56e939b0dab701
           quote_sha256: sha256:6420e9ba7ea248bbfaca1042562480f525434e96086213f703caf0d71c16f4d5
         span:
-          end: '| [With](#with) | Defines new logical variables in the unification |'
+          endSelector:
+            exact: '| [With](#with) | Defines new logical variables in the unification |'
           match_mode: raw_markdown
-          start: '### Unify clauses'
+          startSelector:
+            exact: '### Unify clauses'
       - id: xtdb-storage-growth:yaml-config
         source_id: xtdb-v2-2-0--yaml-config
         mode: cite
         verification_status: verified
         span:
-          end: |-
-            fun ingestNodeConfig(yamlString: String): IngestNode.Config {
-                val root = resolveEnvVars(YAML_SERDE.parseToYamlNode(yamlString))
-                return YAML_SERDE.decodeFromYamlNode(root)
-            }
+          endSelector:
+            exact: |-
+              fun ingestNodeConfig(yamlString: String): IngestNode.Config {
+                  val root = resolveEnvVars(YAML_SERDE.parseToYamlNode(yamlString))
+                  return YAML_SERDE.decodeFromYamlNode(root)
+              }
           match_mode: raw_markdown
-          start: 'fun nodeConfig(yamlString: String): Xtdb.Config {'
+          startSelector:
+            exact: 'fun nodeConfig(yamlString: String): Xtdb.Config {'
         hashes:
           file_sha256: sha256:5a7edee3f6f6f895e056bd7a990c378672a70e251c4227feef7268cb61557d74
           quote_sha256: sha256:356805578a66690fa63c6a0431dd5a22bd2bd1134e023cc22b1700d2545d040c
