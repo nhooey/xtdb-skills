@@ -219,7 +219,7 @@ the checkout; `version` is the client version evals/deps.edn pins."
                         "--target-release" (or (:target-release opts) default-target-release)
                         "--full-audit" "--format" "human"]
                   :dir root}
-      ["sync-ledgers"] {:cmd (cond-> ["bb" (str (fs/path root "scripts" "sync-ledgers.clj"))]
+      ["sync-ledgers"] {:cmd (cond-> ["bb" (str (fs/path root "scripts" "sync_ledgers.clj"))]
                                (:check opts) (conj "--check"))
                         :dir root}
       ["node" "start"] {:cmd ["docker" "run" "-d" "--rm" "--name" container
@@ -227,7 +227,7 @@ the checkout; `version` is the client version evals/deps.edn pins."
                               (str "ghcr.io/xtdb/xtdb:" (or (:version opts) version))]
                         :dir root}
       ["node" "stop"] {:cmd ["docker" "stop" container] :dir root}
-      ["releases"] {:cmd (cond-> (into ["bb" (str (fs/path root "scripts" "eval-releases.clj"))] args)
+      ["releases"] {:cmd (cond-> (into ["bb" (str (fs/path root "scripts" "eval_releases.clj"))] args)
                            (:storage opts) (conj "--storage")
                            (:tags opts) (conj "--tags" (:tags opts)))
                     :dir root :env port-env}

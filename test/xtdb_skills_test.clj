@@ -3,9 +3,8 @@
             [clojure.string :as str]
             [clojure.test :refer [deftest is testing]]))
 
-;; The tool has no namespace file of its own name; load it without running
-;; it (its -main runs only when bb runs the file itself).
-(load-file (str (fs/path (fs/parent (fs/parent (fs/absolutize *file*))) "scripts" "xtdb-skills.clj")))
+;; Load the tool without running it (its -main runs only when bb runs the file itself).
+(load-file (str (fs/path (fs/parent (fs/parent (fs/absolutize *file*))) "scripts" "xtdb_skills.clj")))
 
 (def parse (resolve 'xtdb-skills/parse))
 (def plan (resolve 'xtdb-skills/plan))
@@ -82,7 +81,7 @@
       (is (= "ghcr.io/xtdb/xtdb:2.1.0" (last (:cmd (p ["node" "start" "--version" "2.1.0"])))))
       (is (some #{"15432:5432"} (:cmd (p ["node" "start"])))))
     (testing "releases passes its options to the release script"
-      (is (= ["bb" "/r/scripts/eval-releases.clj" "s" "--storage" "--tags" "v2"]
+      (is (= ["bb" "/r/scripts/eval_releases.clj" "s" "--storage" "--tags" "v2"]
              (:cmd (p ["releases" "s" "--storage" "--tags" "v2"])))))
     (testing "verify runs offline citena full audit"
       (is (= {:cmd ["citena" "verify" "--strict" "--public-only" "--target-release" "v2.2.0" "--full-audit" "--format" "human"]
@@ -92,9 +91,9 @@
               :dir "/r"}
              (p ["verify" "--target-release" "v2.3.0"]))))
     (testing "sync-ledgers runs the ledger sync script"
-      (is (= {:cmd ["bb" "/r/scripts/sync-ledgers.clj"] :dir "/r"}
+      (is (= {:cmd ["bb" "/r/scripts/sync_ledgers.clj"] :dir "/r"}
              (p ["sync-ledgers"])))
-      (is (= {:cmd ["bb" "/r/scripts/sync-ledgers.clj" "--check"] :dir "/r"}
+      (is (= {:cmd ["bb" "/r/scripts/sync_ledgers.clj" "--check"] :dir "/r"}
              (p ["sync-ledgers" "--check"]))))
     (testing "test runs the bb task from the checkout"
       (is (= {:cmd ["bb" "test"] :dir "/r"} (p ["test"]))))))

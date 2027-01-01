@@ -3,7 +3,7 @@
 ;; `artifact_hashes` in `citena/sources.yaml` from `evals/*/examples.edn` and
 ;; `evals/*/releases.edn`.
 ;;
-;;   bb scripts/sync-ledgers.clj [--check]
+;;   bb scripts/sync_ledgers.clj [--check]
 ;;
 ;; With `--check`, verifies that every observation ledger entry and experiment
 ;; witness matches the current eval suites on disk and exits 1 on drift.
@@ -158,7 +158,7 @@
     (if (seq unknown)
       (do
         (binding [*out* *err*]
-          (println "usage: bb scripts/sync-ledgers.clj [--check]"))
+          (println "usage: bb scripts/sync_ledgers.clj [--check]"))
         2)
       (check-or-sync! root check?))))
 

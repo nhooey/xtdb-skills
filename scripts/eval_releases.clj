@@ -2,7 +2,7 @@
 ;; Run eval suites against every XTDB 2.x tag, and record which examples
 ;; hold on which tags, so a skill's observed footnotes can say since when.
 ;;
-;;   bb scripts/eval-releases.clj SUITE... [--tags REGEX] [--storage]
+;;   bb scripts/eval_releases.clj SUITE... [--tags REGEX] [--storage]
 ;;
 ;; For each tag of xtdb/xtdb (betas and release candidates included) it
 ;; runs `examples` (or, with --storage, `storage`) from evals/ with the
@@ -147,31 +147,39 @@
     {:tags (in-order tags)
      :results (into (sorted-map) (for [[id r] results :when (seq r)] [id (in-order r)]))}))
 
-(def usage "usage: bb scripts/eval-releases.clj SUITE... [--tags REGEX] [--storage]")
+(def cli-spec
+  {:storage {:coerce :boolean :desc "Run the storage suites instead of the examples"}
+   :tags {:coerce :string :desc "Only run tags matching this regex"}
+   :help {:alias :h :coerce :boolean :desc "Print usage and exit"}})
+
+(def usage "usage: bb scripts/eval_releases.clj SUITE... [--tags REGEX] [--storage]")
 
 (defn parse-args
-  "`args` as {:suites [...] :storage bool :tags regex-string-or-nil}, or
-  {:error msg} for an unknown option, --tags without a value, or no suite.
-  babashka.cli stops reading options at the first suite after one, so
-  each run of options between suites is parsed in turn."
+  "`args` as {:suites [...] :storage bool :tags regex-string-or-nil}, {:help true},
+  or {:error msg} for an unknown option, --tags without a value, or no suite."
   [args]
   (try
-    (loop [args args suites [] opts {}]
-      (let [{o :opts more :args} (cli/parse-args args {:spec {:storage {:coerce :boolean}
-                                                              :tags {:coerce :string}}
-                                                       :restrict true})
-            [names rest-args] (split-with #(not (str/starts-with? % "-")) more)
-            suites (into suites names)
-            opts (merge opts o)]
-        (cond (= rest-args args) {:error (str "Unexpected argument: " (first args))}
-              (seq rest-args) (recur rest-args suites opts)
-              (empty? suites) {:error "expected at least one SUITE"}
-              :else {:suites suites :storage (boolean (:storage opts)) :tags (:tags opts)})))
+    (let [{:keys [suites storage tags help]}
+          (cli/parse-opts args {:spec (assoc cli-spec :suites {:coerce [:string]})
+                                :args->opts (repeat :suites)
+                                :restrict true
+                                :no-keyword-opts true})
+          bad-arg (first (filter #(str/starts-with? % "-") suites))]
+      (cond
+        help {:help true}
+        bad-arg {:error (str "Unexpected argument: " bad-arg)}
+        (empty? suites) {:error "expected at least one SUITE"}
+        :else {:suites (vec suites) :storage (boolean storage) :tags tags}))
     (catch clojure.lang.ExceptionInfo e
       {:error (ex-message e)})))
 
 (defn -main [args]
-  (let [{:keys [error suites storage] tag-regex :tags} (parse-args args)
+  (let [{:keys [help error suites storage] tag-regex :tags} (parse-args args)
+        _ (when help
+            (println usage)
+            (println)
+            (println (cli/format-opts {:spec cli-spec}))
+            (System/exit 0))
         _ (when error
             (binding [*out* *err*]
               (println (str "eval-releases: " error))
@@ -209,7 +217,7 @@
             {:keys [tags results]} (if (and tag-filter (fs/exists? f))
                                      (merge-record (edn/read-string (slurp f)) rec (map :tag every-tag))
                                      rec)]
-        (spit f (str ";; Written by scripts/eval-releases.clj: each tag's status, and each example's\n"
+        (spit f (str ";; Written by scripts/eval_releases.clj: each tag's status, and each example's\n"
                      ";; result on every tag it ran on. `xtdb-skills sync-ledgers` syncs citena/ledgers/.\n"
                      (pr-str {:tags tags :results results})
                      "\n"))

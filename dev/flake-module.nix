@@ -49,7 +49,7 @@
           pkgs.clojure
           pkgs.git
         ];
-        text = ''exec bb ${../scripts/xtdb-skills.clj} "$@"'';
+        text = ''exec bb ${../scripts/xtdb_skills.clj} "$@"'';
       };
     in
     {
@@ -177,7 +177,7 @@
             category = "dev";
             name = "xtdb-skills";
             help = "Run unit tests, evals and their XTDB node, release sweeps, ledger sync, or drift checks";
-            command = ''exec bb "$PRJ_ROOT/scripts/xtdb-skills.clj" "$@"'';
+            command = ''exec bb "$PRJ_ROOT/scripts/xtdb_skills.clj" "$@"'';
           }
 
           # maintenance

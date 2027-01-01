@@ -8,7 +8,7 @@
 
 (def ^:private root (fs/parent (fs/parent (fs/absolutize *file*))))
 
-(load-file (str (fs/path root "scripts" "sync-ledgers.clj")))
+(load-file (str (fs/path root "scripts" "sync_ledgers.clj")))
 
 (def ^:private load-suite-facts (resolve 'sync-ledgers/load-suite-facts))
 (def ^:private expected-ledger-entry (resolve 'sync-ledgers/expected-ledger-entry))

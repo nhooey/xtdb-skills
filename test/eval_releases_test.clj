@@ -2,9 +2,8 @@
   (:require [babashka.fs :as fs]
             [clojure.test :refer [deftest is testing]]))
 
-;; The script has no namespace file of its own name; load it without running
-;; it (its -main runs only when bb runs the file itself).
-(load-file (str (fs/path (fs/parent (fs/parent (fs/absolutize *file*))) "scripts" "eval-releases.clj")))
+;; Load the script without running it (its -main runs only when bb runs the file itself).
+(load-file (str (fs/path (fs/parent (fs/parent (fs/absolutize *file*))) "scripts" "eval_releases.clj")))
 
 (def order-tags (resolve 'eval-releases/order-tags))
 (def merge-record (resolve 'eval-releases/merge-record))
@@ -100,3 +99,7 @@
 
 (deftest parse-args-rejects-a-bare-dash
   (is (= {:error "Unexpected argument: -"} (parse-args ["a" "-"]))))
+
+(deftest parse-args-handles-help
+  (is (= {:help true} (parse-args ["--help"])))
+  (is (= {:help true} (parse-args ["-h"]))))
